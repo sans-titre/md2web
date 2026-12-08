@@ -40,14 +40,6 @@ cd my-site
 md2web preview
 \`\`\`
 
-The package carries its own Node: no runtime to install. The tools it calls
-(vips, avifenc, lftp, curl, bsdtar, ssh) come from your distribution, as its
-dependencies. Tested on clean Debian 12 and Ubuntu 24.04;
-\`sha256sum -c SHA256SUMS\` checks the download,
-\`gh attestation verify md2web_${version}_amd64.deb -R sans-titre/md2web\` where
-it was built.
-
 Your first page: [the client's guide](${repo}/blob/${tag}/docs/client-guide.md);
 a designer starts at [their first hour](${repo}/blob/${tag}/docs/designer-guide.md).
-Everything this version holds: [CHANGELOG](${repo}/blob/${tag}/CHANGELOG.md).
 EOF

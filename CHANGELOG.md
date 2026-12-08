@@ -10,8 +10,6 @@ Each version opens on a short summary: the release page shows it.
 
 ## [0.1.0] - 2026-12-08
 
-The first release of md2web. Its commands may still change.
-
 md2web turns plain texts into a light website. The designer declares what a
 text may hold beyond plain writing and draws it in CSS; the client writes,
 previews and sends the site; whatever the designer did not declare is

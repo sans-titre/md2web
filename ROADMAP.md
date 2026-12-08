@@ -153,15 +153,14 @@ For whoever gets the link of a release page and installs md2web from it, with
 no one to ask: the page says in a few lines what md2web is and does, then how
 to install it; the trials that led there stay in git.
 
-1. **The CI green**, as it is.
-2. **A release note read in a minute**: each version of `CHANGELOG.md`
-   opens on a short summary for whoever installs it; the release page
-   shows that summary and the install, never a list of commits. A tag with
-   no section of its own in the changelog is refused before anything is
-   built.
-3. **v0.1.0**: md2web's first release, and its `CHANGELOG.md`.
-4. **Public**: the repository made public once its whole history is read
-   for private data, then tagged.
+1. **The CI green**, delivered, as it is.
+2. **A release note read in a minute**, delivered: each version
+   of `CHANGELOG.md` opens on a short summary for whoever installs it; the
+   release page shows that summary and the install, never a list of
+   commits. A tag with no section of its own in the changelog is refused
+   before anything is built.
+3. **v0.1.0**, delivered: md2web's first release, and its `CHANGELOG.md`.
+4. **Public**, delivered, then tagged.
 
 Shared out: the main agent alone, a small jump in both repositories.
 
