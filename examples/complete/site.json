@@ -1,0 +1,14 @@
+{
+  "id": "0360eeda-387d-459c-a9ee-4e46191466ba",
+  "authorType": "Organization",
+  "country": "CH",
+  "url": "https://example.org",
+  "languages": {
+    "en": "en_GB",
+    "de": "de_CH",
+    "fr": "fr_CH",
+    "it": "it_CH"
+  },
+  "allowAiTraining": false,
+  "pageWeightLimitKB": 512
+}

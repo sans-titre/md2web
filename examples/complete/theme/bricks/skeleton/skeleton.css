@@ -1,0 +1,39 @@
+/* A starting point: readable, nothing more. The engine's own rules (the
+   inactive languages hidden, a cropped image) come before this file; the
+   site's values it reads are set in theme/style.css. */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+  line-height: 1.5;
+  max-width: var(--width-text);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: var(--space-l) var(--space-m);
+  display: flex;
+  flex-direction: column;
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+a { color: inherit; }
+img { max-width: 100%; height: auto; }
+
+h1, h2, h3, h4 { font-family: var(--font-heading); }
+h1 { font-size: var(--size-title); line-height: 1.2; }
+body > header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-m); margin-bottom: calc(3 * var(--space-m)); }
+.site-name { font-weight: 700; text-decoration: none; }
+nav ul, footer ul { display: flex; gap: var(--space-m); list-style: none; }
+nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 0.2em; }
+main { flex: 1; }
+/* The space between the blocks of a page and of a text: a default that any
+   rule of the theme overrides (:where), a figure's for one. */
+:where(main, .description) > * + * { margin-top: var(--space-m); }
+
+body > footer { display: flex; flex-wrap: wrap; gap: var(--space-m); align-items: baseline; margin-top: var(--space-xl); font-size: var(--size-small); }
+body > footer p { margin-right: auto; }
+body > footer a { text-decoration: none; color: var(--color-muted); text-transform: uppercase; }
+body > footer ul a { text-transform: none; }
+body > footer a[aria-current] { color: var(--color-text); text-decoration: underline; text-underline-offset: 0.2em; }

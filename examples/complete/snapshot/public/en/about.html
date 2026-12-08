@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Studio Quattro has no staff: it is a fictional studio, written to show what a site built with the engine looks like.">
+  <title>About — Studio Quattro</title>
+  <link rel="canonical" href="https://example.org/en/about">
+  <link rel="alternate" hreflang="en" href="https://example.org/en/about">
+  <link rel="alternate" hreflang="de" href="https://example.org/de/ueber-uns">
+  <link rel="alternate" hreflang="fr" href="https://example.org/fr/a-propos">
+  <link rel="alternate" hreflang="it" href="https://example.org/it/chi-siamo">
+  <link rel="alternate" hreflang="x-default" href="https://example.org/en/about">
+  <link rel="alternate" type="text/markdown" href="/en/about.md">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="About">
+  <meta property="og:description" content="Studio Quattro has no staff: it is a fictional studio, written to show what a site built with the engine looks like.">
+  <meta property="og:url" content="https://example.org/en/about">
+  <meta property="og:site_name" content="Studio Quattro">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="de_CH">
+  <meta property="og:locale:alternate" content="fr_CH">
+  <meta property="og:locale:alternate" content="it_CH">
+  <meta property="og:image" content="https://example.org/share-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="About">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="preload" href="/fonts/AtkinsonHyperlegible-Regular.32010990.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/AtkinsonHyperlegible-Bold.05dadf00.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+  line-height: 1.5;
+  max-width: var(--width-text);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: var(--space-l) var(--space-m);
+  display: flex;
+  flex-direction: column;
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+a { color: inherit; }
+img { max-width: 100%; height: auto; }
+
+h1, h2, h3, h4 { font-family: var(--font-heading); }
+h1 { font-size: var(--size-title); line-height: 1.2; }
+body > header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-m); margin-bottom: calc(3 * var(--space-m)); }
+.site-name { font-weight: 700; text-decoration: none; }
+nav ul, footer ul { display: flex; gap: var(--space-m); list-style: none; }
+nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 0.2em; }
+main { flex: 1; }
+
+:where(main, .description) > * + * { margin-top: var(--space-m); }
+
+body > footer { display: flex; flex-wrap: wrap; gap: var(--space-m); align-items: baseline; margin-top: var(--space-xl); font-size: var(--size-small); }
+body > footer p { margin-right: auto; }
+body > footer a { text-decoration: none; color: var(--color-muted); text-transform: uppercase; }
+body > footer ul a { text-transform: none; }
+body > footer a[aria-current] { color: var(--color-text); text-decoration: underline; text-underline-offset: 0.2em; }
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  src: url('/fonts/AtkinsonHyperlegible-Regular.32010990.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: optional;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  src: url('/fonts/AtkinsonHyperlegible-Bold.05dadf00.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: optional;
+}
+
+:root {
+
+  --color-text: #111;
+  --color-background: #fff;
+  --color-muted: color-mix(in srgb, var(--color-text) 60%, var(--color-background));
+
+  --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --font-heading: var(--font-body);
+  --size-body: 1.125rem;
+  --size-small: 0.9rem;
+  --size-title: 2rem;
+
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+  --space-xl: 4rem;
+
+  --width-text: 40rem;
+  --width-wide: 64rem;
+}
+
+:root { color-scheme: light dark; }
+
+@media (prefers-color-scheme: dark) {
+  :root { --color-text: #eee; --color-background: #111; }
+}
+
+:where(.page, .list, .not-found) article > * + * { margin-top: var(--space-m); }
+
+figure { margin: calc(1.5 * var(--space-m)) 0; }
+figure img { display: block; width: 100%; }
+figcaption { font-size: var(--size-small); color: var(--color-muted); margin-top: 0.4rem; }
+  </style>
+  <script type="speculationrules">
+    {
+      "prerender": [
+        {
+          "where": {
+            "href_matches": "/*"
+          },
+          "eagerness": "moderate"
+        }
+      ]
+    }
+  </script>
+</head>
+<body class="page page-about">
+  <header>
+    <a class="site-name" href="/en">Studio Quattro</a>
+    <nav>
+      <ul>
+        <li><a href="/en/projects">Projects</a></li>
+        <li><a href="/en/people">People</a></li>
+        <li><a href="/en/about" aria-current="page">About</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>About</h1>
+      <p>Studio Quattro has no staff: it is a fictional studio, written to show what a site built with the engine looks like.</p>
+      <p>It would suit a real one: a few projects, a page about who is behind them, a landing that says what they do. Each text is written once per language, one block after the other, in the same file.</p>
+      <p>What it has made so far:</p>
+      <ul>
+      <li><em>Alpine Timetable</em>, posters for a mountain railway;</li>
+      <li><em>Bread and Salt</em>, a book about a bakery;</li>
+      <li><em>Night Lines</em>, signs for the buses &amp; trams that run after midnight.</li>
+      </ul>
+      <blockquote>
+      <p>Written like any text of a site: paragraphs, a list, a quote.</p>
+      </blockquote>
+    </article>
+  </main>
+  <footer>
+    <p>Studio Quattro © 2026</p>
+    <ul>
+      <li><a href="/en/legal">Legal notice</a></li>
+    </ul>
+    <a href="/en/about" hreflang="en" lang="en" aria-label="English" aria-current="true">en</a>
+    <a href="/de/ueber-uns" hreflang="de" lang="de" aria-label="Deutsch">de</a>
+    <a href="/fr/a-propos" hreflang="fr" lang="fr" aria-label="Français">fr</a>
+    <a href="/it/chi-siamo" hreflang="it" lang="it" aria-label="Italiano">it</a>
+  </footer>
+</body>
+</html>

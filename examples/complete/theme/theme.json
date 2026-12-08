@@ -1,0 +1,47 @@
+{
+  "frame": "skeleton",
+  "home": "landing",
+  "imageWidths": [
+    800,
+    1600
+  ],
+  "pages": {
+    "projects": {
+      "list": "list",
+      "entry": "project"
+    },
+    "people": {
+      "list": "list",
+      "entry": "person"
+    },
+    "about.md": "page",
+    "legal.md": "page"
+  },
+  "notFound": "not-found",
+  "words": {
+    "projects": {
+      "en": "Projects",
+      "de": "Projekte",
+      "fr": "Projets",
+      "it": "Progetti"
+    },
+    "people": {
+      "en": "People",
+      "de": "Personen",
+      "fr": "Personnes",
+      "it": "Persone"
+    },
+    "pageMissing": {
+      "en": "This page does not exist.",
+      "de": "Diese Seite gibt es nicht.",
+      "fr": "Cette page n'existe pas.",
+      "it": "Questa pagina non esiste."
+    },
+    "backHome": {
+      "en": "Back to home",
+      "de": "Zurück zur Startseite",
+      "fr": "Retour à l'accueil",
+      "it": "Torna alla pagina iniziale"
+    }
+  }
+}

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Linden Joinery — a fictional joinery workshop, and the example site a designer starts from: one language, a list of pieces with their pictures, and a theme of one style sheet.">
+  <title>Work — Linden Joinery</title>
+  <link rel="canonical" href="https://example.org/work">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Work">
+  <meta property="og:description" content="Linden Joinery — a fictional joinery workshop, and the example site a designer starts from: one language, a list of pieces with their pictures, and a theme of one style sheet.">
+  <meta property="og:url" content="https://example.org/work">
+  <meta property="og:site_name" content="Linden Joinery">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:image" content="https://example.org/share-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Work">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="preload" href="/fonts/AtkinsonHyperlegible-Regular.32010990.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/AtkinsonHyperlegible-Bold.05dadf00.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  src: url('/fonts/AtkinsonHyperlegible-Regular.32010990.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: optional;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  src: url('/fonts/AtkinsonHyperlegible-Bold.05dadf00.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: optional;
+}
+
+:root {
+
+  --color-text: #111;
+  --color-background: #fff;
+  --color-muted: color-mix(in srgb, var(--color-text) 60%, var(--color-background));
+
+  --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --font-heading: var(--font-body);
+  --size-body: 1.125rem;
+  --size-small: 0.9rem;
+  --size-title: 2rem;
+
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+  --space-xl: 4rem;
+
+  --width-text: 40rem;
+}
+
+:root { color-scheme: light dark; }
+
+@media (prefers-color-scheme: dark) {
+  :root { --color-text: #eee; --color-background: #111; }
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+  line-height: 1.5;
+  max-width: var(--width-text);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: var(--space-l) var(--space-m);
+  display: flex;
+  flex-direction: column;
+  background: var(--color-background);
+  color: var(--color-text);
+}
+main { flex: 1; }
+
+a { color: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-m);
+  margin-bottom: calc(3 * var(--space-m));
+}
+.site-name { font-weight: 700; text-decoration: none; }
+
+nav ul, footer ul { display: flex; flex-wrap: wrap; gap: var(--space-m); list-style: none; }
+nav a, footer a { text-decoration: none; }
+[aria-current="page"] { text-decoration: underline; text-underline-offset: 0.2em; }
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-m);
+  align-items: baseline;
+  margin-top: var(--space-xl);
+  font-size: var(--size-small);
+}
+footer p { margin-right: auto; }
+
+article { display: flow-root; }
+article > * { margin-bottom: var(--space-m); }
+article > h2 { margin-top: var(--space-l); clear: both; }
+h1, h2, h3, h4 { font-family: var(--font-heading); }
+h1 { font-size: var(--size-title); line-height: 1.2; }
+article ul { padding-left: 1.25rem; }
+
+.home article > p:first-of-type { font-size: 1.25rem; }
+
+article > figure { margin-block: var(--space-l); }
+figcaption { margin-top: 0.4rem; font-size: var(--size-small); color: var(--color-muted); }
+
+.entries { margin-top: var(--space-l); padding-left: 0; list-style: none; }
+.entries li { margin-bottom: var(--space-l); }
+.entries a { display: block; text-decoration: none; }
+.entries img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.entries span { display: block; margin-top: var(--space-s); font-weight: 700; }
+.entries a:hover span, .entries a:focus-visible span { text-decoration: underline; }
+
+.not-found h1 { font-size: 4rem; line-height: 1; }
+
+@media (min-width: 40rem) {
+  .right { float: right; width: 45%; margin: var(--space-m) 0 var(--space-m) var(--space-l); }
+}
+
+.hours { padding: var(--space-m) 0; border-block: 1px solid var(--color-muted); }
+.hours ul { padding-left: 0; list-style: none; }
+.hours li + li { margin-top: var(--space-s); }
+  </style>
+  <script type="speculationrules">
+    {
+      "prerender": [
+        {
+          "where": {
+            "href_matches": "/*"
+          },
+          "eagerness": "moderate"
+        }
+      ]
+    }
+  </script>
+</head>
+<body class="list page-work">
+  <header>
+    <a class="site-name" href="/">Linden Joinery</a>
+    <nav>
+      <ul>
+        <li><a href="/services">Services</a></li>
+        <li><a href="/work" aria-current="page">Work</a></li>
+        <li><a href="/about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>Work</h1>
+      <p>Three pieces from the workshop, each made to measure for one room and the person who lives in it.</p>
+      <ul class="entries">
+        <li>
+          <a href="/work/shelf">
+            <img
+              src="/medias/work/shelf/shelf-800w.6e97f1bf.avif"
+              srcset="/medias/work/shelf/shelf-800w.6e97f1bf.avif 800w, /medias/work/shelf/shelf-1600w.9b8a605f.avif 1600w"
+              sizes="(min-width: 40rem) 40rem, 100vw"
+              width="1600"
+              height="1200"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              alt="">
+            <span>Alcove shelf</span>
+          </a>
+        </li>
+        <li>
+          <a href="/work/bench">
+            <img
+              src="/medias/work/bench/bench-800w.f49a5084.avif"
+              srcset="/medias/work/bench/bench-800w.f49a5084.avif 800w, /medias/work/bench/bench-1600w.4929230f.avif 1600w"
+              sizes="(min-width: 40rem) 40rem, 100vw"
+              width="1600"
+              height="1200"
+              loading="eager"
+              fetchpriority="auto"
+              decoding="async"
+              alt="">
+            <span>Hall bench</span>
+          </a>
+        </li>
+        <li>
+          <a href="/work/table">
+            <img
+              src="/medias/work/table/table-800w.3499d5aa.avif"
+              srcset="/medias/work/table/table-800w.3499d5aa.avif 800w, /medias/work/table/table-1600w.b82a45f0.avif 1600w"
+              sizes="(min-width: 40rem) 40rem, 100vw"
+              width="1600"
+              height="1200"
+              loading="eager"
+              fetchpriority="auto"
+              decoding="async"
+              alt="">
+            <span>Kitchen table</span>
+          </a>
+        </li>
+      </ul>
+    </article>
+  </main>
+  <footer>
+    <p>Linden Joinery © 2026</p>
+    <ul>
+      <li><a href="/legal">Legal notice</a></li>
+    </ul>
+  </footer>
+</body>
+</html>

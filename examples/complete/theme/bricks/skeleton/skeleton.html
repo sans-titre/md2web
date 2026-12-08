@@ -1,0 +1,19 @@
+<!-- The engine's frame (engine/bricks/frame/frame.html) and one thing more,
+     the language menu, which the engine's frame has not. The links of the nav
+     and of the footer are the client's (content/site.md), put in by the
+     engine's own pieces. The engine writes the rest: the <head> and the
+     <body> element, whose classes (kind, page name, the page's brick name)
+     the CSS aims at (docs/bricks.md). -->
+<header>
+  <a class="site-name" href="/">{{site.title}}</a>
+  {{> frame-nav page.navigationMenu}}
+</header>
+<main>
+  {{page.content}}
+</main>
+<footer>
+  <p>{{site.footer}}</p>
+  {{> frame-footer-links page.footerMenu}}
+  <!-- One button per language (language.html, beside this file). -->
+  {{> language page.languages}}
+</footer>

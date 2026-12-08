@@ -1,0 +1,12 @@
+<!-- The engine's figure: an image alone on its line. Filled in by the engine
+     (engine/lib/markdown.js): the image (see ../img/img.html, the <img>
+     itself), {{class}} (its {words}), {{style}} and {{caption}}. A value
+     that is not there takes its attribute away, or its line. An image that
+     is a link gets the engine's <a> around the whole brick. The image asks
+     for the column the CSS names (--width-text) at most, the screen's whole
+     width below it or with none: never blurred, never the largest file for
+     a column of text. -->
+<figure class="{{class}}" style="{{style}}">
+  {{> img sizes="{{image.fit}}"}}
+  <figcaption>{{caption}}</figcaption>
+</figure>

@@ -1,0 +1,10 @@
+{
+  "files": {
+    "includes": ["**/*.js", "!**/vendor"]
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  }
+}

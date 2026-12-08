@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Studio Quattro è uno studio di design fittizio, a Zurigo, che fa tutto in quattro lingue: inglese, tedesco, francese e italiano.">
+  <title>Studio Quattro</title>
+  <link rel="canonical" href="https://example.org/it">
+  <link rel="alternate" hreflang="en" href="https://example.org/en">
+  <link rel="alternate" hreflang="de" href="https://example.org/de">
+  <link rel="alternate" hreflang="fr" href="https://example.org/fr">
+  <link rel="alternate" hreflang="it" href="https://example.org/it">
+  <link rel="alternate" hreflang="x-default" href="https://example.org/en">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Studio Quattro">
+  <meta property="og:description" content="Studio Quattro è uno studio di design fittizio, a Zurigo, che fa tutto in quattro lingue: inglese, tedesco, francese e italiano.">
+  <meta property="og:url" content="https://example.org/it">
+  <meta property="og:site_name" content="Studio Quattro">
+  <meta property="og:locale" content="it_CH">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:locale:alternate" content="de_CH">
+  <meta property="og:locale:alternate" content="fr_CH">
+  <meta property="og:image" content="https://example.org/share-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Studio Quattro">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Studio Quattro",
+      "url": "https://example.org/it",
+      "description": "Studio Quattro — uno studio di design fittizio, e il sito di esempio fornito con il motore.",
+      "inLanguage": "it",
+      "author": {
+        "@type": "Organization",
+        "name": "Studio Quattro",
+        "url": "https://example.org/it",
+        "slogan": "Design grafico in quattro lingue",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Zurigo",
+          "addressCountry": "CH"
+        }
+      }
+    }
+  </script>
+
+  <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="preload" href="/fonts/AtkinsonHyperlegible-Regular.32010990.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/AtkinsonHyperlegible-Bold.05dadf00.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+  line-height: 1.5;
+  max-width: var(--width-text);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: var(--space-l) var(--space-m);
+  display: flex;
+  flex-direction: column;
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+a { color: inherit; }
+img { max-width: 100%; height: auto; }
+
+h1, h2, h3, h4 { font-family: var(--font-heading); }
+h1 { font-size: var(--size-title); line-height: 1.2; }
+body > header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-m); margin-bottom: calc(3 * var(--space-m)); }
+.site-name { font-weight: 700; text-decoration: none; }
+nav ul, footer ul { display: flex; gap: var(--space-m); list-style: none; }
+nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 0.2em; }
+main { flex: 1; }
+
+:where(main, .description) > * + * { margin-top: var(--space-m); }
+
+body > footer { display: flex; flex-wrap: wrap; gap: var(--space-m); align-items: baseline; margin-top: var(--space-xl); font-size: var(--size-small); }
+body > footer p { margin-right: auto; }
+body > footer a { text-decoration: none; color: var(--color-muted); text-transform: uppercase; }
+body > footer ul a { text-transform: none; }
+body > footer a[aria-current] { color: var(--color-text); text-decoration: underline; text-underline-offset: 0.2em; }
+.entries { list-style: none; }
+body:has(.entries img) { max-width: var(--width-wide); }
+body:has(.entries img) .description { max-width: var(--width-text); }
+.entries:has(img) { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-l) var(--space-m); margin-top: var(--space-l); }
+@media (max-width: 40rem) { .entries:has(img) { grid-template-columns: 1fr; } }
+.entries:has(img) a { text-decoration: none; }
+.entries img { display: block; width: 100%; margin-bottom: var(--space-s); }
+.entries:has(img) .title { font-weight: 700; }
+.entries .year { margin-left: var(--space-s); color: var(--color-muted); }
+figure.video { margin: calc(1.5 * var(--space-m)) 0; }
+figure.video figcaption { font-size: var(--size-small); color: var(--color-muted); margin-top: 0.4rem; }
+
+.video-facade { display: block; position: relative; }
+.video-facade img { display: block; width: 100%; }
+.video-facade::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 1.5rem 0 1.5rem 2.6rem;
+  border-color: transparent transparent transparent #fff;
+  filter: drop-shadow(0 0 0.4rem rgba(0, 0, 0, 0.6));
+}
+figure.video iframe { display: block; width: 100%; border: 0; }
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  src: url('/fonts/AtkinsonHyperlegible-Regular.32010990.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: optional;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  src: url('/fonts/AtkinsonHyperlegible-Bold.05dadf00.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: optional;
+}
+
+:root {
+
+  --color-text: #111;
+  --color-background: #fff;
+  --color-muted: color-mix(in srgb, var(--color-text) 60%, var(--color-background));
+
+  --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --font-heading: var(--font-body);
+  --size-body: 1.125rem;
+  --size-small: 0.9rem;
+  --size-title: 2rem;
+
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+  --space-xl: 4rem;
+
+  --width-text: 40rem;
+  --width-wide: 64rem;
+}
+
+:root { color-scheme: light dark; }
+
+@media (prefers-color-scheme: dark) {
+  :root { --color-text: #eee; --color-background: #111; }
+}
+
+:where(.page, .list, .not-found) article > * + * { margin-top: var(--space-m); }
+
+figure { margin: calc(1.5 * var(--space-m)) 0; }
+figure img { display: block; width: 100%; }
+figcaption { font-size: var(--size-small); color: var(--color-muted); margin-top: 0.4rem; }
+  </style>
+  <script type="speculationrules">
+    {
+      "prerender": [
+        {
+          "where": {
+            "href_matches": "/*"
+          },
+          "eagerness": "moderate"
+        }
+      ]
+    }
+  </script>
+</head>
+<body class="home page-home landing">
+  <script>
+(function () {
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.video-facade').forEach(function (a) {
+      a.addEventListener('click', function (event) {
+        event.preventDefault();
+        const img = a.querySelector('img');
+        const player = document.createElement('iframe');
+        const src = new URL(a.dataset.embed);
+        src.searchParams.set('autoplay', '1');
+        player.src = src.href;
+        player.allow = 'autoplay; fullscreen; picture-in-picture';
+        player.allowFullscreen = true;
+        player.title = img.alt;
+        player.style.aspectRatio = img.getAttribute('width') + ' / ' + img.getAttribute('height');
+        a.replaceWith(player);
+      });
+    });
+  });
+})();
+  </script>
+  <header>
+    <a class="site-name" href="/it">Studio Quattro</a>
+    <nav>
+      <ul>
+        <li><a href="/it/progetti">Progetti</a></li>
+        <li><a href="/it/persone">Persone</a></li>
+        <li><a href="/it/chi-siamo">Chi siamo</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <h1>Studio Quattro</h1>
+    <div class="description">
+      <p>Studio Quattro è uno studio di design fittizio, a Zurigo, che fa tutto in quattro lingue: inglese, tedesco, francese e italiano.</p>
+      <p>Ogni pagina di questo sito esiste in tutte e quattro, ciascuna a un indirizzo proprio: scegli una lingua in fondo alla pagina, e la stessa pagina si apre in quella.</p>
+      <p>Più in basso, un film dello studio. Non c’entra niente con il design, ma è sotto licenza libera e si carica solo quando si preme play.</p>
+      <figure class="video">
+        <a class="video-facade" href="https://vimeo.com/1084537" data-embed="https://player.vimeo.com/video/1084537?app_id=122963&amp;dnt=1">
+          <img
+            src="/medias/home/453fbb7c4ce31523-800w.1a7b382b.avif"
+            srcset="/medias/home/453fbb7c4ce31523-800w.1a7b382b.avif 800w, /medias/home/453fbb7c4ce31523-1600w.be87ea18.avif 1600w"
+            sizes="auto, (max-width: 40rem) calc(100vw - 2rem), 608px"
+            width="1920"
+            height="1080"
+            loading="lazy"
+            fetchpriority="auto"
+            decoding="async"
+            alt="Big Buck Bunny">
+        </a>
+        <figcaption>Big Buck Bunny, della Blender Foundation, CC BY 3.0.</figcaption>
+      </figure>
+      <p>Guarda i <a href="/it/progetti">progetti</a> o leggi <a href="/it/chi-siamo">chi siamo</a>.</p>
+    </div>
+    <h2>Progetti</h2>
+    <ul class="entries">
+      <li>
+        <a href="/it/progetti/orario-alpino">
+          <img
+            src="/medias/projects/alpine-timetable/alpine-timetable-800w.251d40ff.avif"
+            srcset="/medias/projects/alpine-timetable/alpine-timetable-800w.251d40ff.avif 800w, /medias/projects/alpine-timetable/alpine-timetable-1600w.94bbff4a.avif 1600w"
+            sizes="(min-width: 40rem) 40rem, 100vw"
+            width="1600"
+            height="1200"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            alt="">
+          <span class="title">Orario alpino</span><span class="year">2026</span>
+        </a>
+      </li>
+      <li>
+        <a href="/it/progetti/pane-e-sale">
+          <img
+            src="/medias/projects/bread-and-salt/bread-and-salt-800w.585885a2.avif"
+            srcset="/medias/projects/bread-and-salt/bread-and-salt-800w.585885a2.avif 800w, /medias/projects/bread-and-salt/bread-and-salt-1600w.9ed95700.avif 1600w"
+            sizes="(min-width: 40rem) 40rem, 100vw"
+            width="1600"
+            height="1200"
+            loading="eager"
+            fetchpriority="auto"
+            decoding="async"
+            alt="">
+          <span class="title">Pane e sale</span><span class="year">2025</span>
+        </a>
+      </li>
+      <li>
+        <a href="/it/progetti/linee-notturne">
+          <img
+            src="/medias/projects/night-lines/night-lines-800w.e2986edc.avif"
+            srcset="/medias/projects/night-lines/night-lines-800w.e2986edc.avif 800w, /medias/projects/night-lines/night-lines-1600w.3861c1ed.avif 1600w"
+            sizes="(min-width: 40rem) 40rem, 100vw"
+            width="1600"
+            height="1200"
+            loading="eager"
+            fetchpriority="auto"
+            decoding="async"
+            alt="">
+          <span class="title">Linee notturne</span><span class="year">2024</span>
+        </a>
+      </li>
+    </ul>
+  </main>
+  <footer>
+    <p>Studio Quattro © 2026</p>
+    <ul>
+      <li><a href="/it/note-legali">Note legali</a></li>
+    </ul>
+    <a href="/en" hreflang="en" lang="en" aria-label="English">en</a>
+    <a href="/de" hreflang="de" lang="de" aria-label="Deutsch">de</a>
+    <a href="/fr" hreflang="fr" lang="fr" aria-label="Français">fr</a>
+    <a href="/it" hreflang="it" lang="it" aria-label="Italiano" aria-current="true">it</a>
+  </footer>
+</body>
+</html>

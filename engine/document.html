@@ -1,0 +1,57 @@
+<!-- document.html — the page around the frame (engine/lib/document.js): its
+     <head>, the <body> element and its classes. The engine's alone, never a
+     theme's: nothing here is design, and a head every theme repeats is a head
+     every theme can get wrong. Read as a theme's brick is (comments dropped,
+     a {{key}} alone on its line takes the line's indentation). -->
+<!doctype html>
+<html lang="{{page.lang}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="{{page.description}}">
+  <title>{{page.title}}</title>
+  <link rel="canonical" href="{{page.url}}">
+  {{page.robots}}
+  {{page.alternates}}
+
+  <!-- Open Graph: the preview card anything a link gets pasted into builds
+       for it (messaging apps, social platforms). Their scrapers fetch the
+       page server-side and never run JS, so all of this is static, absolute
+       and in the language of the page. The og:locale:alternate lines say it
+       also exists in the others. Kept above the inlined <style>: a scraper
+       reading only the head of the response still gets it. -->
+  <meta property="og:type" content="{{page.type}}">
+  <meta property="og:title" content="{{page.name}}">
+  <meta property="og:description" content="{{page.description}}">
+  <meta property="og:url" content="{{page.url}}">
+  <meta property="og:site_name" content="{{site.title}}">
+  <meta property="og:locale" content="{{page.locale}}">
+  {{page.locales}}
+  <meta property="og:image" content="{{page.image.url}}">
+  <meta property="og:image:type" content="{{page.image.type}}">
+  <meta property="og:image:width" content="{{page.image.width}}">
+  <meta property="og:image:height" content="{{page.image.height}}">
+  <meta property="og:image:alt" content="{{page.image.alt}}">
+  <!-- name=, not property=: Twitter's dialect never adopted RDFa. This single
+       line is enough, the rest falls back to og:*. -->
+  <meta name="twitter:card" content="summary_large_image">
+  {{page.data}}
+
+  <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  {{> preload site.fonts}}
+  <style>
+{{site.styles}}
+  </style>
+  <script type="speculationrules">
+    {{site.speculation}}
+  </script>
+</head>
+<body class="{{body.class}}">
+<!-- The JavaScript of the bricks the page uses (their .js files), in one
+     <script> and at the left edge, as the files have it; nothing when they
+     have none. -->
+{{site.script}}
+  {{body.frame}}
+</body>
+</html>

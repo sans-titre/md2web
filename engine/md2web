@@ -1,0 +1,32 @@
+#!/bin/sh
+# engine/md2web — the md2web command, as a developer types it in a site's
+# folder: `make install` links it as ~/.local/bin/md2web (engine/make/cli.mk).
+# The package's own, /usr/bin/md2web, is written by dev/deb/ and falls back on
+# the installed engine for a site that holds none (docs/architecture.md).
+#
+# It runs the engine of the site it is typed in (engine/cli.js), never the one
+# it was installed from. Where: on this machine when Node is there, or with
+# NATIVE=1; otherwise in the site's engine container, which make keeps up (the
+# same one as make site: engine/make/site.mk), so that md2web and make give
+# the same thing. make, not this script, knows the container and its image.
+
+if [ ! -f engine/cli.js ] || [ ! -f Makefile ]; then
+  case "${LC_ALL:-${LC_MESSAGES:-$LANG}}" in
+    fr*) echo "md2web : à lancer dans le dossier d'un site (son engine/ et son Makefile)." >&2 ;;
+    *) echo "md2web: run it in a site's folder (its engine/ and its Makefile)." >&2 ;;
+  esac
+  exit 2
+fi
+
+if [ -n "$NATIVE" ] || command -v node >/dev/null 2>&1; then
+  exec node engine/cli.js "$@"
+fi
+
+# make readies the container, telling what it does on stderr, and names it on
+# stdout, alone.
+engine=$(make cli-engine) || exit 2
+
+# A terminal on both ends: -it, so that Ctrl+C reaches the CLI (preview
+# --watch). Otherwise -i alone, which keeps stdout and stderr apart.
+if [ -t 0 ] && [ -t 1 ]; then flags=-it; else flags=-i; fi
+exec docker exec $flags "$engine" node engine/cli.js "$@"

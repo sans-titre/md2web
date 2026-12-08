@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Un livre de cuisine de dix recettes à quatre ingrédients ou moins, mis en page pour que la page reste ouverte sur le plan de travail.">
+  <title>Pain et sel — Studio Quattro</title>
+  <link rel="canonical" href="https://example.org/fr/projets/pain-et-sel">
+  <link rel="alternate" hreflang="en" href="https://example.org/en/projects/bread-and-salt">
+  <link rel="alternate" hreflang="de" href="https://example.org/de/projekte/brot-und-salz">
+  <link rel="alternate" hreflang="fr" href="https://example.org/fr/projets/pain-et-sel">
+  <link rel="alternate" hreflang="it" href="https://example.org/it/progetti/pane-e-sale">
+  <link rel="alternate" hreflang="x-default" href="https://example.org/en/projects/bread-and-salt">
+  <link rel="alternate" type="text/markdown" href="/fr/projets/pain-et-sel.md">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pain et sel">
+  <meta property="og:description" content="Un livre de cuisine de dix recettes à quatre ingrédients ou moins, mis en page pour que la page reste ouverte sur le plan de travail.">
+  <meta property="og:url" content="https://example.org/fr/projets/pain-et-sel">
+  <meta property="og:site_name" content="Studio Quattro">
+  <meta property="og:locale" content="fr_CH">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:locale:alternate" content="de_CH">
+  <meta property="og:locale:alternate" content="it_CH">
+  <meta property="og:image" content="https://example.org/medias/projects/bread-and-salt/bread-and-salt-share.83c0478b.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pain et sel">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="preload" href="/fonts/AtkinsonHyperlegible-Regular.32010990.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/AtkinsonHyperlegible-Bold.05dadf00.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+  line-height: 1.5;
+  max-width: var(--width-text);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: var(--space-l) var(--space-m);
+  display: flex;
+  flex-direction: column;
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+a { color: inherit; }
+img { max-width: 100%; height: auto; }
+
+h1, h2, h3, h4 { font-family: var(--font-heading); }
+h1 { font-size: var(--size-title); line-height: 1.2; }
+body > header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-m); margin-bottom: calc(3 * var(--space-m)); }
+.site-name { font-weight: 700; text-decoration: none; }
+nav ul, footer ul { display: flex; gap: var(--space-m); list-style: none; }
+nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 0.2em; }
+main { flex: 1; }
+
+:where(main, .description) > * + * { margin-top: var(--space-m); }
+
+body > footer { display: flex; flex-wrap: wrap; gap: var(--space-m); align-items: baseline; margin-top: var(--space-xl); font-size: var(--size-small); }
+body > footer p { margin-right: auto; }
+body > footer a { text-decoration: none; color: var(--color-muted); text-transform: uppercase; }
+body > footer ul a { text-transform: none; }
+body > footer a[aria-current] { color: var(--color-text); text-decoration: underline; text-underline-offset: 0.2em; }
+.facts > div { display: flex; gap: var(--space-m); }
+.facts dt { font-weight: 700; min-width: 8rem; }
+.links { list-style: none; }
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  src: url('/fonts/AtkinsonHyperlegible-Regular.32010990.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: optional;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  src: url('/fonts/AtkinsonHyperlegible-Bold.05dadf00.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: optional;
+}
+
+:root {
+
+  --color-text: #111;
+  --color-background: #fff;
+  --color-muted: color-mix(in srgb, var(--color-text) 60%, var(--color-background));
+
+  --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --font-heading: var(--font-body);
+  --size-body: 1.125rem;
+  --size-small: 0.9rem;
+  --size-title: 2rem;
+
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+  --space-xl: 4rem;
+
+  --width-text: 40rem;
+  --width-wide: 64rem;
+}
+
+:root { color-scheme: light dark; }
+
+@media (prefers-color-scheme: dark) {
+  :root { --color-text: #eee; --color-background: #111; }
+}
+
+:where(.page, .list, .not-found) article > * + * { margin-top: var(--space-m); }
+
+figure { margin: calc(1.5 * var(--space-m)) 0; }
+figure img { display: block; width: 100%; }
+figcaption { font-size: var(--size-small); color: var(--color-muted); margin-top: 0.4rem; }
+  </style>
+  <script type="speculationrules">
+    {
+      "prerender": [
+        {
+          "where": {
+            "href_matches": "/*"
+          },
+          "eagerness": "moderate"
+        }
+      ]
+    }
+  </script>
+</head>
+<body class="entry in-projects page-bread-and-salt project">
+  <header>
+    <a class="site-name" href="/fr">Studio Quattro</a>
+    <nav>
+      <ul>
+        <li><a href="/fr/projets" aria-current="page">Projets</a></li>
+        <li><a href="/fr/personnes">Personnes</a></li>
+        <li><a href="/fr/a-propos">À propos</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>Pain et sel</h1>
+      <div class="description">
+        <p>Un livre de cuisine de dix recettes à quatre ingrédients ou moins, mis en page pour que la page reste ouverte sur le plan de travail.</p>
+        <figure>
+          <img
+            src="/medias/projects/bread-and-salt/bread-and-salt-800w.585885a2.avif"
+            srcset="/medias/projects/bread-and-salt/bread-and-salt-800w.585885a2.avif 800w, /medias/projects/bread-and-salt/bread-and-salt-1600w.9ed95700.avif 1600w"
+            sizes="auto, (min-width: 40rem) 40rem, 100vw"
+            width="1600"
+            height="1200"
+            loading="lazy"
+            fetchpriority="auto"
+            decoding="async"
+            alt="Un dégradé de couleurs doux, à la place du livre">
+        </figure>
+        <dl class="facts">
+          <div><dt>Client</dt><dd>une boulangerie</dd></div>
+          <div><dt>Format</dt><dd>un livre de 96 pages</dd></div>
+          <div><dt>Recettes</dt><dd>dix</dd></div>
+        </dl>
+      </div>
+      <h2>Personnes</h2>
+      <ul class="links">
+        <li><a href="/fr/personnes/luca-moretti">Luca Moretti</a></li>
+      </ul>
+    </article>
+  </main>
+  <footer>
+    <p>Studio Quattro © 2026</p>
+    <ul>
+      <li><a href="/fr/mentions-legales">Mentions légales</a></li>
+    </ul>
+    <a href="/en/projects/bread-and-salt" hreflang="en" lang="en" aria-label="English">en</a>
+    <a href="/de/projekte/brot-und-salz" hreflang="de" lang="de" aria-label="Deutsch">de</a>
+    <a href="/fr/projets/pain-et-sel" hreflang="fr" lang="fr" aria-label="Français" aria-current="true">fr</a>
+    <a href="/it/progetti/pane-e-sale" hreflang="it" lang="it" aria-label="Italiano">it</a>
+  </footer>
+</body>
+</html>

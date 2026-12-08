@@ -1,0 +1,175 @@
+.TH MD2WEB 1 "" "md2web" "User Commands"
+.SH NAME
+md2web \- build, check, preview and send a site written in Markdown
+.SH SYNOPSIS
+.B md2web
+.I command
+.RI [ options ]
+.br
+.B md2web
+.RB ( \-h | \-\-help | \-\-version )
+.br
+.B md2web
+.I command
+.B \-\-help
+.SH DESCRIPTION
+.B md2web
+builds a site written in Markdown: its
+.I content/
+and its
+.I theme/
+in CSS, into
+.IR public/ .
+It runs from the site's folder, with the engine the site holds in
+.I engine/
+or, when it holds none, the installed one. Installed by
+.B make install
+from a checkout, it runs on this machine when Node is there, otherwise in the
+site's engine container in Docker, the one
+.B make site
+uses.
+.PP
+Options go anywhere;
+.B \-\-port 8000
+is also written
+.BR \-\-port=8000 .
+Help and wrong uses are in the language of the system; what an action says is
+in the site's first language.
+.SH COMMANDS
+.TP
+.BI new " folder " "\fR[\fB\-\-from \fIblank\fR|\fIlinden\fR|\fIquattro\fR]"
+A new site in
+.IR folder ,
+made from an example (linden by default): its theme, its content to write over,
+its settings with an id of its own. Installed, that is all, the installed engine
+builds it. In md2web's own checkout, the engine is added as git subtrees too,
+which needs git.
+.TP
+.B build
+The site built into
+.IR public/ .
+.TP
+.BR check " [" \-\-summary ]
+Every built page checked by the W3C validator, which must be on the machine:
+the package has none.
+.B \-\-summary
+also writes
+.IR summary.md ,
+the line each page says about itself.
+.TP
+.BR preview " [" \-\-port
+.IR n ]
+.RB [ \-\-watch ]
+The site built and shown on this machine, port 8000 by default; it runs on
+when the command ends.
+.B \-\-watch
+builds it again at each save, until Ctrl+C.
+.TP
+.B stop
+The preview stopped.
+.TP
+.B status
+Whether the preview runs, and where.
+.TP
+.BR rehearse " [" \-\-port
+.IR n ]
+.RB [ \-\-ftp\-port
+.IR n ]
+The site sent to a local server, to prove a send.
+.TP
+.BR send " [" \-\-go ]
+What sending the site to its host would change: how many files would be sent
+and removed.
+Nothing is sent without
+.BR \-\-go .
+.TP
+.BI copy " folder"
+The content kept as a .zip in
+.IR folder .
+.TP
+.BI restore " file.zip"
+The content put back from a copy.
+.TP
+.BR "font add" " [" \-\-weights
+.IR list ]
+.RB [ \-\-italic " | " \-\-no\-italic ]
+.I name
+A free font fetched once, by its name, from Fontsource (Google Fonts and other
+open fonts), and kept in
+.IR theme/fonts/ :
+the regular and the bold, upright and italic, those the font has, one woff2
+file per subset, its licence, and
+.IR name .css,
+the
+.B @font-face
+rules to paste where the CSS declares its fonts. Nothing else in the theme is
+changed, and the site needs no network afterwards. A name of several words goes
+in quotes. Instead of a name, the address fonts.google.com gives, in quotes: the
+families it names, several making several fonts, each with the variants it
+chose, and the address is kept nowhere. In a terminal, a name alone lists the
+variants the font has and asks which to keep: their numbers, Enter alone keeping
+the regular and the bold.
+.B \-\-weights
+(300,700) and
+.BR \-\-italic " or " \-\-no\-italic
+give them instead, without a question. A font already there is replaced. Only a
+font under OFL-1.1, Apache-2.0 or MIT is taken.
+.SH OPTIONS
+.TP
+.B \-\-json
+What happens told as lines of JSON on stdout, for an interface.
+.TP
+.B \-\-verbose
+For a developer: what the tools print, also.
+.TP
+.BR \-h ", " \-\-help
+What the command, or the one named, does and its options, then stop.
+.TP
+.B \-\-version
+The engine's version, then stop.
+.TP
+.B \-\-
+The end of the options: every argument after it is taken as is.
+.SH FILES
+.TP
+.I /usr/lib/md2web/
+The installed engine, the Node that runs it and the examples a new site is made
+from.
+.TP
+.I .cache/
+In the site's folder: the converted images and what the preview keeps.
+.SH ENVIRONMENT
+.TP
+.B NATIVE
+Set: the engine of a checkout's install runs on this machine, never in Docker.
+.TP
+.BR SEND_URL ", " SEND_TARGET ", " SEND_USER ", " SEND_PASSWORD
+Where
+.B send
+goes, and as whom: never on the command line.
+.SH EXIT STATUS
+.TP
+.B 0
+Done.
+.TP
+.B 1
+Not done: refused or failed, told on stderr.
+.TP
+.B 2
+A wrong use, or a tool missing.
+.SH EXAMPLES
+.TP
+.B md2web preview \-\-watch
+See the site at http://localhost:8000 while writing it.
+.TP
+.B md2web send
+Say what a send would change; then
+.B md2web send \-\-go
+sends it.
+.TP
+.B md2web font add Inter
+Keep Inter in the theme; the rules to paste are in
+.IR theme/fonts/inter.css .
+.SH SEE ALSO
+.BR make (1),
+.BR md2pdf (1)

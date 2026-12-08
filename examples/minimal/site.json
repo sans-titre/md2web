@@ -1,0 +1,11 @@
+{
+  "id": "d3914fbf-cc35-4665-8a5d-279668ed81de",
+  "authorType": "Organization",
+  "country": "GB",
+  "url": "https://example.org",
+  "languages": {
+    "en": "en_GB"
+  },
+  "allowAiTraining": false,
+  "pageWeightLimitKB": 512
+}

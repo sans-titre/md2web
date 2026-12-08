@@ -1,0 +1,10 @@
+<!-- A video: its preview, a link to it until video.js swaps in the player
+     (a click on .video-facade, data-embed). The same values as image.html,
+     the image being the preview, and {{video.href}} (the video's page) and
+     {{video.embed}} (its player). -->
+<figure class="video {{class}}" style="{{style}}">
+  <a class="video-facade" href="{{video.href}}" data-embed="{{video.embed}}">
+    {{> img sizes="(max-width: 40rem) calc(100vw - 2rem), 608px"}}
+  </a>
+  <figcaption>{{caption}}</figcaption>
+</figure>

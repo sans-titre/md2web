@@ -1,0 +1,10 @@
+./.htaccess
+./404.html
+./favicon.png
+./favicon.svg
+./fonts/AtkinsonHyperlegible-Regular.32010990.woff2
+./index.html
+./llms.txt
+./robots.txt
+./share-card.png
+./sitemap.xml

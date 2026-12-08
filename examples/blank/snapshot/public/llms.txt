@@ -1,0 +1,3 @@
+# Blank
+
+> Blank, the smallest example site that ships with md2web: one language, one page, its home.

@@ -1,0 +1,16 @@
+<!-- The engine's frame: what goes inside <body>. The engine writes the rest
+     (engine/document.html): the <head>, the <body> element and its classes.
+     The HTML says what a thing is, never how it looks: a theme's CSS dresses
+     it, and a theme that wants other HTML has a brick of this name
+     (docs/bricks.md). The links are the client's, in content/site.md. -->
+<header>
+  <a class="site-name" href="/">{{site.title}}</a>
+  {{> frame-nav page.navigationMenu}}
+</header>
+<main>
+  {{page.content}}
+</main>
+<footer>
+  <p>{{site.footer}}</p>
+  {{> frame-footer-links page.footerMenu}}
+</footer>

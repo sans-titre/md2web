@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Everything is made in the workshop, from solid wood, to a drawing agreed with the person it is for.">
+  <title>Services — Linden Joinery</title>
+  <link rel="canonical" href="https://example.org/services">
+  <link rel="alternate" type="text/markdown" href="/services.md">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Services">
+  <meta property="og:description" content="Everything is made in the workshop, from solid wood, to a drawing agreed with the person it is for.">
+  <meta property="og:url" content="https://example.org/services">
+  <meta property="og:site_name" content="Linden Joinery">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:image" content="https://example.org/share-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Services">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="preload" href="/fonts/AtkinsonHyperlegible-Regular.32010990.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/AtkinsonHyperlegible-Bold.05dadf00.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  src: url('/fonts/AtkinsonHyperlegible-Regular.32010990.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: optional;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  src: url('/fonts/AtkinsonHyperlegible-Bold.05dadf00.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: optional;
+}
+
+:root {
+
+  --color-text: #111;
+  --color-background: #fff;
+  --color-muted: color-mix(in srgb, var(--color-text) 60%, var(--color-background));
+
+  --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --font-heading: var(--font-body);
+  --size-body: 1.125rem;
+  --size-small: 0.9rem;
+  --size-title: 2rem;
+
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+  --space-xl: 4rem;
+
+  --width-text: 40rem;
+}
+
+:root { color-scheme: light dark; }
+
+@media (prefers-color-scheme: dark) {
+  :root { --color-text: #eee; --color-background: #111; }
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+  line-height: 1.5;
+  max-width: var(--width-text);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: var(--space-l) var(--space-m);
+  display: flex;
+  flex-direction: column;
+  background: var(--color-background);
+  color: var(--color-text);
+}
+main { flex: 1; }
+
+a { color: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-m);
+  margin-bottom: calc(3 * var(--space-m));
+}
+.site-name { font-weight: 700; text-decoration: none; }
+
+nav ul, footer ul { display: flex; flex-wrap: wrap; gap: var(--space-m); list-style: none; }
+nav a, footer a { text-decoration: none; }
+[aria-current="page"] { text-decoration: underline; text-underline-offset: 0.2em; }
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-m);
+  align-items: baseline;
+  margin-top: var(--space-xl);
+  font-size: var(--size-small);
+}
+footer p { margin-right: auto; }
+
+article { display: flow-root; }
+article > * { margin-bottom: var(--space-m); }
+article > h2 { margin-top: var(--space-l); clear: both; }
+h1, h2, h3, h4 { font-family: var(--font-heading); }
+h1 { font-size: var(--size-title); line-height: 1.2; }
+article ul { padding-left: 1.25rem; }
+
+.home article > p:first-of-type { font-size: 1.25rem; }
+
+article > figure { margin-block: var(--space-l); }
+figcaption { margin-top: 0.4rem; font-size: var(--size-small); color: var(--color-muted); }
+
+.entries { margin-top: var(--space-l); padding-left: 0; list-style: none; }
+.entries li { margin-bottom: var(--space-l); }
+.entries a { display: block; text-decoration: none; }
+.entries img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.entries span { display: block; margin-top: var(--space-s); font-weight: 700; }
+.entries a:hover span, .entries a:focus-visible span { text-decoration: underline; }
+
+.not-found h1 { font-size: 4rem; line-height: 1; }
+
+@media (min-width: 40rem) {
+  .right { float: right; width: 45%; margin: var(--space-m) 0 var(--space-m) var(--space-l); }
+}
+
+.hours { padding: var(--space-m) 0; border-block: 1px solid var(--color-muted); }
+.hours ul { padding-left: 0; list-style: none; }
+.hours li + li { margin-top: var(--space-s); }
+  </style>
+  <script type="speculationrules">
+    {
+      "prerender": [
+        {
+          "where": {
+            "href_matches": "/*"
+          },
+          "eagerness": "moderate"
+        }
+      ]
+    }
+  </script>
+</head>
+<body class="page page-services">
+  <header>
+    <a class="site-name" href="/">Linden Joinery</a>
+    <nav>
+      <ul>
+        <li><a href="/services" aria-current="page">Services</a></li>
+        <li><a href="/work">Work</a></li>
+        <li><a href="/about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>Services</h1>
+      <p>Everything is made in the workshop, from solid wood, to a drawing agreed with the person it is for.</p>
+      <h2>Furniture</h2>
+      <p>Tables, benches, shelves and beds, drawn with you and built in ash, oak or walnut. One piece at a time, from a first sketch to the oil on the last surface.</p>
+      <h2>Fittings</h2>
+      <p>Staircases, doors, window seats and fitted wardrobes, measured on site, so that they meet the walls as they are and not as the plans say.</p>
+      <h2>Repairs</h2>
+      <p>A drawer that sticks, a chair that rocks, a table top that has split. Bring it in, or send a photograph first.</p>
+    </article>
+  </main>
+  <footer>
+    <p>Linden Joinery © 2026</p>
+    <ul>
+      <li><a href="/legal">Legal notice</a></li>
+    </ul>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,21 @@
+figure.video { margin: calc(1.5 * var(--space-m)) 0; }
+figure.video figcaption { font-size: var(--size-small); color: var(--color-muted); margin-top: 0.4rem; }
+
+/* The video facade: the preview with a play mark, swapped for the host's
+   player on a click (video.js). The mark is white whatever the site's
+   colours: it stands on a picture, not on the page. */
+.video-facade { display: block; position: relative; }
+.video-facade img { display: block; width: 100%; }
+.video-facade::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 1.5rem 0 1.5rem 2.6rem;
+  border-color: transparent transparent transparent #fff;
+  filter: drop-shadow(0 0 0.4rem rgba(0, 0, 0, 0.6));
+}
+figure.video iframe { display: block; width: 100%; border: 0; }

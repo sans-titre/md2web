@@ -1,0 +1,4 @@
+/* {8%} and the like: a white frame around the picture, --padding wide. With
+   a ratio too, the picture is cropped inside the frame. White whatever the
+   site's colours: a mount, as a print has. */
+.padding img { padding: var(--padding); background: #fff; box-sizing: border-box; }

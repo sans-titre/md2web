@@ -1,0 +1,62 @@
+# engine/docker/Dockerfile.apache — the OVH hosting, small and local.
+#
+# The image does two things, and the second is the one that matters:
+#
+#   - it SERVES the site the way a visitor receives it (extensionless URLs only
+#     exist through .htaccess: a server that returns files as they sit on disk
+#     shows a different site);
+#   - it RECEIVES it the way OVH will, over FTP, from the build container. No
+#     mounted volume, no COPY at deploy time: the sequence played against
+#     localhost is the one that will be played against the OVH host.
+#
+# The site copied below is a DECOY. It stands in for whatever occupies the
+# hosting before the first send: with nothing in the web root, a send has
+# nothing to overwrite, and what a first send does to a folder already in use
+# would never be rehearsed. We find it again afterwards: what disappeared is
+# what a first send erases in production.
+#
+# Build context = engine/docker/.
+#   docker build -f engine/docker/Dockerfile.apache -t <project>-apache engine/docker/
+
+# Version pinned from a probe of the OVH shared hosting (2026-09-07): the
+# X-Probe-Version steps 2.4.26 and 2.4.41 answer, 2.4.52 does not — so
+# 2.4.41 <= OVH < 2.4.52. 2.4.51 is the most recent tag that fits that range.
+FROM httpd:2.4.51-alpine@sha256:c5f6e7bbe1576597694da12d4dd1a244a249f9b5f91c1891b349c812543a63bc
+
+# A .htaccess is inert twice over by default: mod_rewrite is not loaded, and
+# AllowOverride None tells Apache not to even read the file.
+#
+# The five modules uncommented here are exactly those the probe found on OVH
+# (X-Probe-Mod) that the stock image ships disabled:
+# rewrite, deflate, expires, negotiation, speling. The rest of OVH's list
+# (headers, filter, env, mime, dir, autoindex, version, setenvif) is already on
+# in the stock conf.
+#
+# replica.conf carries the config that .ovhconfig environment=production adds on
+# the real server — AllowOverride, the iso-8859-1 default charset, the mod_expires
+# TTLs, the mod_deflate gzip. It is Included last so its <Directory> block wins.
+RUN for m in rewrite deflate expires negotiation speling; do \
+      sed -i "s|^#LoadModule ${m}_module|LoadModule ${m}_module|" conf/httpd.conf; \
+    done \
+ && echo 'Include conf/replica.conf' >> conf/httpd.conf
+COPY apache/replica.conf /usr/local/apache2/conf/replica.conf
+
+# The FTP server, and the user whose home IS the web root: that is what makes a
+# send land in the right place with no path to remember.
+RUN apk add --no-cache vsftpd=3.0.5-r1 openssl=1.1.1w-r1 \
+ && adduser -D -H -h /usr/local/apache2/htdocs deploy \
+ && echo 'deploy:deploy' | chpasswd \
+ && mkdir -p /var/run/vsftpd/empty \
+ && openssl req -x509 -nodes -days 3650 -newkey rsa:2048 -subj /CN=localhost \
+      -keyout /etc/vsftpd/local.pem -out /etc/vsftpd/local.pem >/dev/null 2>&1 \
+ && chmod 600 /etc/vsftpd/local.pem
+COPY apache/vsftpd.conf /etc/vsftpd/vsftpd.conf
+
+COPY apache/preexisting/ /usr/local/apache2/htdocs/
+RUN chown -R deploy /usr/local/apache2/htdocs
+
+EXPOSE 80 21 30000-30009
+
+# Two servers, no supervisor: vsftpd goes to the background, Apache holds the
+# foreground and therefore the life of the container.
+CMD ["sh", "-c", "vsftpd /etc/vsftpd/vsftpd.conf & exec httpd-foreground"]

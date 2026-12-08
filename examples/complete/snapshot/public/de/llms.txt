@@ -1,0 +1,29 @@
+# Studio Quattro
+
+> Studio Quattro — ein fiktives Designstudio und die Beispielseite, die mit der Engine mitgeliefert wird.
+
+Ein fiktives Designstudio, auf Englisch, Deutsch, Französisch und Italienisch. Jeder Link unten führt zur Markdown-Fassung einer Seite dieser Website.
+
+- [English](https://example.org/llms.txt)
+- [Français](https://example.org/fr/llms.txt)
+- [Italiano](https://example.org/it/llms.txt)
+
+## Projekte
+
+- [Alpenfahrplan](https://example.org/de/projekte/alpenfahrplan.md): Eine Plakatserie, die den Fahrplan einer Bergbahn in eine Landschaft verwandelt: Jede Linie ist ein Grat, jede Haltestelle ein Gipfel.
+- [Brot und Salz](https://example.org/de/projekte/brot-und-salz.md): Ein Kochbuch mit zehn Rezepten mit höchstens vier Zutaten, so gesetzt, dass die Seite auf der Arbeitsfläche offen liegen bleibt.
+- [Nachtlinien](https://example.org/de/projekte/nachtlinien.md): Beschilderung für einen Nachtzug-Bahnsteig, lesbar um drei Uhr morgens für jemanden, der gerade aufgewacht ist.
+
+## Personen
+
+- [Anna Berger](https://example.org/de/personen/anna-berger.md): Anna zeichnet die Buchstaben und die Raster: Sie hat mit Bahnfahrplänen angefangen und nie ganz aufgehört.
+- [Claire Dubois](https://example.org/de/personen/claire-dubois.md): Claire arbeitet an Schildern, an denen, die man im Vorbeigehen liest, im Dunkeln oder in Eile.
+- [Luca Moretti](https://example.org/de/personen/luca-moretti.md): Luca macht die Bücher: Papier, Bindung und die langen Gespräche mit der Druckerei.
+
+## Über uns
+
+- [Über uns](https://example.org/de/ueber-uns.md): Studio Quattro hat keine Angestellten: Es ist ein fiktives Studio, geschrieben, um zu zeigen, wie eine mit der Engine gebaute Website aussieht.
+
+## Impressum
+
+- [Impressum](https://example.org/de/impressum.md): Studio Quattro ist ein fiktives Studio: Diese Website ist ein Beispiel, von keinem Unternehmen herausgegeben, und verkauft nichts.

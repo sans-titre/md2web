@@ -1,0 +1,11 @@
+<!-- The engine's list: a folder's page, its own text (its file beside the
+     folder, if it holds one) and its entries, by title. It says they are a
+     list; a theme's CSS makes them a grid, a column of titles or a wall of
+     pictures. -->
+<article>
+  <h1>{{title}}</h1>
+  {{text}}
+  <ul class="entries">
+    {{> list-entry entries}}
+  </ul>
+</article>

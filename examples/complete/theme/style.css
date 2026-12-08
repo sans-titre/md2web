@@ -1,0 +1,71 @@
+/* The designer's sheet: carried by every page, after the CSS of every brick,
+   so a rule here changes any brick without touching its folder, and nothing
+   comes after it (docs/designer-workflow.md).
+
+   At the top, the site's values, named by their role: every brick reads
+   them, so a brick copied from another site takes this one's colours, type
+   and spacing at once. Below, the night mode; then this site's own rules. */
+
+/* Atkinson Hyperlegible (theme/fonts/): the URLs are rewritten to the hashed
+   files at build time. optional: a font that is late is not swapped in. */
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  src: url('/fonts/AtkinsonHyperlegible-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: optional;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  src: url('/fonts/AtkinsonHyperlegible-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: optional;
+}
+
+:root {
+  /* Colours: the text, the background, and the text that steps back (a
+     year, a caption, the footer), made from the two. */
+  --color-text: #111;
+  --color-background: #fff;
+  --color-muted: color-mix(in srgb, var(--color-text) 60%, var(--color-background));
+
+  /* Type: the text's font and the headings', and three sizes. */
+  --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --font-heading: var(--font-body);
+  --size-body: 1.125rem;
+  --size-small: 0.9rem;
+  --size-title: 2rem;
+
+  /* Spacing, from the smallest to the largest. */
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+  --space-xl: 4rem;
+
+  /* Widths: the column a text is read in, and a page with a grid. */
+  --width-text: 40rem;
+  --width-wide: 64rem;
+}
+
+/* Night mode. A reader whose system is set to dark sees the site dark, with no
+   script and nothing stored: it follows the system, as a phone goes dark at
+   night. It sets the two colours above; `color-scheme` lets the browser
+   darken what is its own (scrollbars, form controls). To drop it, delete
+   this block: the site is then light. */
+:root { color-scheme: light dark; }
+
+@media (prefers-color-scheme: dark) {
+  :root { --color-text: #eee; --color-background: #111; }
+}
+
+/* The engine's bricks have no folder in this theme: their look is this sheet's.
+   A text, a folder's page and the 404 are an article, a space between its
+   blocks; the pages of an entry (project, person) are bricks of this theme,
+   which space theirs themselves. */
+:where(.page, .list, .not-found) article > * + * { margin-top: var(--space-m); }
+
+/* An image alone on its line, with its caption under it. */
+figure { margin: calc(1.5 * var(--space-m)) 0; }
+figure img { display: block; width: 100%; }
+figcaption { font-size: var(--size-small); color: var(--color-muted); margin-top: 0.4rem; }

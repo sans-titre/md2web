@@ -1,0 +1,17 @@
+<!-- The image itself, shared by every brick that shows one: {{> img sizes="…"}}.
+     It sees the image of the brick that calls it, the parts of the image type
+     ({{image.src}} {{image.srcset}} {{image.width}} {{image.height}}
+     {{image.alt}}, {{image.loading}} lazy or eager, {{image.priority}} high
+     or auto, {{image.auto}} "auto, " on a lazy one, {{image.fit}} the
+     column the CSS names at most: docs/bricks.md); {{sizes}} is the
+     caller's own: the place it takes, sizes="{{image.fit}}" for the column. -->
+<img
+  src="{{image.src}}"
+  srcset="{{image.srcset}}"
+  sizes="{{image.auto}}{{sizes}}"
+  width="{{image.width}}"
+  height="{{image.height}}"
+  loading="{{image.loading}}"
+  fetchpriority="{{image.priority}}"
+  decoding="async"
+  alt="{{image.alt}}">

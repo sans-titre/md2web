@@ -1,0 +1,1 @@
+Decoy: a folder not in public/, to be gone after a deploy.

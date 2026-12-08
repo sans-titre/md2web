@@ -1,0 +1,10 @@
+/public/
+/dist/
+summary.md
+.cache/
+
+# Where this site is sent: its host, its login, its pinned host key. Never in
+# the repository; deploy/targets.example.mk is the model to copy.
+deploy/.env
+deploy/known_hosts
+deploy/targets.mk

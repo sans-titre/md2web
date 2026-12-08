@@ -1,0 +1,10 @@
+{
+  "id": "443074c2-acb0-4f79-affe-33fb6f1b4ce0",
+  "country": "GB",
+  "url": "https://example.org",
+  "languages": {
+    "en": "en_GB"
+  },
+  "allowAiTraining": false,
+  "pageWeightLimitKB": 512
+}

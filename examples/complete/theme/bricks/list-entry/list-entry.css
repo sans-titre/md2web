@@ -1,0 +1,15 @@
+/* The entries of a list: a column of titles, the people's. With pictures (the
+   projects, on their page and on the home), a grid, two columns, one on a
+   phone (the images ask for the text's column at most, --width-text, which
+   a column of the grid never passes, so the columns are the CSS's alone). The page that holds one is wider, the text
+   beside it keeping the width it reads at. The width of a phone is written as
+   it is: a media query reads no variable. */
+.entries { list-style: none; }
+body:has(.entries img) { max-width: var(--width-wide); }
+body:has(.entries img) .description { max-width: var(--width-text); }
+.entries:has(img) { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-l) var(--space-m); margin-top: var(--space-l); }
+@media (max-width: 40rem) { .entries:has(img) { grid-template-columns: 1fr; } }
+.entries:has(img) a { text-decoration: none; }
+.entries img { display: block; width: 100%; margin-bottom: var(--space-s); }
+.entries:has(img) .title { font-weight: 700; }
+.entries .year { margin-left: var(--space-s); color: var(--color-muted); }

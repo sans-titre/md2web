@@ -1,0 +1,29 @@
+# Studio Quattro
+
+> Studio Quattro — a fictional design studio, and the example site that ships with the engine.
+
+A fictional design studio, in English, German, French and Italian. Every link below is the Markdown version of a page of this site.
+
+- [Deutsch](https://example.org/de/llms.txt)
+- [Français](https://example.org/fr/llms.txt)
+- [Italiano](https://example.org/it/llms.txt)
+
+## Projects
+
+- [Alpine Timetable](https://example.org/en/projects/alpine-timetable.md): A series of posters that turns the timetable of a mountain railway into a landscape: each line is a ridge, each stop a summit.
+- [Bread and Salt](https://example.org/en/projects/bread-and-salt.md): A cookbook of ten recipes with four ingredients or fewer, laid out so the page stays open on the counter.
+- [Night Lines](https://example.org/en/projects/night-lines.md): Signage for a night-train platform, readable at three in the morning by someone who has just woken up.
+
+## People
+
+- [Anna Berger](https://example.org/en/people/anna-berger.md): Anna draws the letters and the grids: she started on railway timetables and never quite stopped.
+- [Claire Dubois](https://example.org/en/people/claire-dubois.md): Claire works on signs, the ones read in passing, in the dark or in a hurry.
+- [Luca Moretti](https://example.org/en/people/luca-moretti.md): Luca makes the books: paper, binding, and the long talks with the printer.
+
+## About
+
+- [About](https://example.org/en/about.md): Studio Quattro has no staff: it is a fictional studio, written to show what a site built with the engine looks like.
+
+## Legal notice
+
+- [Legal notice](https://example.org/en/legal.md): Studio Quattro is a fictional studio: this site is an example, published by no company and selling nothing.

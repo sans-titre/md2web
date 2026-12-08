@@ -1,0 +1,29 @@
+# Studio Quattro
+
+> Studio Quattro — uno studio di design fittizio, e il sito di esempio fornito con il motore.
+
+Uno studio di design fittizio, in inglese, tedesco, francese e italiano. Ogni link qui sotto porta alla versione Markdown di una pagina di questo sito.
+
+- [English](https://example.org/llms.txt)
+- [Deutsch](https://example.org/de/llms.txt)
+- [Français](https://example.org/fr/llms.txt)
+
+## Progetti
+
+- [Orario alpino](https://example.org/it/progetti/orario-alpino.md): Una serie di manifesti che trasforma l’orario di una ferrovia di montagna in un paesaggio: ogni linea è una cresta, ogni fermata una vetta.
+- [Pane e sale](https://example.org/it/progetti/pane-e-sale.md): Un libro di cucina con dieci ricette da quattro ingredienti al massimo, impaginato perché la pagina resti aperta sul piano di lavoro.
+- [Linee notturne](https://example.org/it/progetti/linee-notturne.md): La segnaletica di un binario per treni notturni, leggibile alle tre del mattino da chi si è appena svegliato.
+
+## Persone
+
+- [Anna Berger](https://example.org/it/persone/anna-berger.md): Anna disegna le lettere e le griglie: ha cominciato con gli orari dei treni e non ha mai davvero smesso.
+- [Claire Dubois](https://example.org/it/persone/claire-dubois.md): Claire lavora alla segnaletica, quella che si legge di passaggio, al buio o di fretta.
+- [Luca Moretti](https://example.org/it/persone/luca-moretti.md): Luca fa i libri: la carta, la rilegatura e le lunghe chiacchierate con il tipografo.
+
+## Chi siamo
+
+- [Chi siamo](https://example.org/it/chi-siamo.md): Studio Quattro non ha dipendenti: è uno studio fittizio, scritto per mostrare com’è fatto un sito costruito con il motore.
+
+## Note legali
+
+- [Note legali](https://example.org/it/note-legali.md): Studio Quattro è uno studio fittizio: questo sito è un esempio, pubblicato da nessuna azienda, e non vende niente.

@@ -1,0 +1,67 @@
+# engine/docker/Dockerfile.build — BUILD image (never deployed).
+#
+# Provides the build chain: Node + avifenc (libavif-bin) + vips + lftp. lftp is
+# here rather than in a third image because deploying is the last step of a
+# build, not a separate trade: the same container that writes public/ sends it —
+# to the local Apache for the rehearsal, to OVH for real.
+#
+# libvips-tools resizes the image masters into the srcset ladder (avifenc only
+# encodes, it cannot scale). vipsthumbnail shrinks to each target width, avifenc
+# turns the result into AVIF — one encoder, one set of quality knobs, see
+# engine/lib/images.js.
+#
+# openssh-client and sshpass ride along because OVH turns out to refuse FTPS:
+# its FEAT listing advertises AUTH TLS, and the server then answers "500 This
+# security scheme is not implemented". So production goes over SFTP, which lftp
+# delegates to ssh — and ssh only takes a password from a terminal, hence
+# sshpass.
+# curl (+ the CA roots it needs for https) fetches a PeerTube or Vimeo video's
+# preview, once (engine/lib/video.js). git: md2web --version reads the
+# engine's commit.
+#
+# The W3C's validator (vnu, md2web check) is a Java program: a Java runtime
+# from Debian, and vnu.jar with its launcher copied from the validator's own
+# image, pinned by digest. Every site's image has the same layers, which
+# Docker keeps once: the validator weighs once on a machine, not per site.
+#
+# Run with the repo mounted as a volume (see engine/make/build.mk): it runs
+# the site's build.js, converts images to AVIF and writes public/ (+ the
+# .cache/avif cache) directly onto the host. The host thus has NO build
+# tooling installed — just Docker. avifenc lives ONLY in this image.
+#
+#   docker build -f engine/docker/Dockerfile.build -t my-site-build engine/docker/
+#   docker run --rm -v "$PWD":/app -w /app my-site-build   (→ node build.js)
+
+FROM node:26-trixie-slim@sha256:e4db4c914bf8ad241bd24804fc25d272d89bad97e68cdc8a1414862790a02c39
+
+# The base image is pinned by digest; the packages below are not pinned one by
+# one, the usual practice: Debian keeps a release's versions to security fixes,
+# and a pkg=version line breaks the build as soon as the mirrors drop that
+# version. Error-Mode=any fails the build on an index apt could not fetch,
+# rather than installing older packages without a word.
+RUN apt-get -o APT::Update::Error-Mode=any update \
+ && apt-get install -y --no-install-recommends libavif-bin libvips-tools lftp openssh-client sshpass curl ca-certificates libarchive-tools git default-jre-headless \
+ && rm -rf /var/lib/apt/lists/*
+
+# The static checks (make lint, make format). They live in the image, not in
+# the repository: the project itself has no dependency and no package.json.
+# Biome is a single binary, checked against its published checksum. It is
+# fetched with curl, not ADD: a download that fails (the host answers 504 now
+# and then) must fail as such and be tried again, where ADD would take the error
+# page for the file and report a checksum mismatch. TypeScript checks the
+# JavaScript through its JSDoc and its inference, and compiles nothing;
+# @types/node gives it the types of Node's own modules, at the major of the
+# base image.
+RUN curl --fail --silent --show-error --location --retry 5 --retry-all-errors \
+      --output /usr/local/bin/biome \
+      https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.6/biome-linux-x64 \
+ && echo "69ca8e9ff548091b2bfbd178d6f73142b483a5257b07854de702c68fb7f8c06b  /usr/local/bin/biome" | sha256sum --check - \
+ && chmod 755 /usr/local/bin/biome
+RUN npm install --global --ignore-scripts --no-audit --no-fund typescript@7.0.2 @types/node@26.6.6
+
+# "latest" follows every commit of the validator: the digest is what pins it.
+COPY --from=ghcr.io/validator/validator:latest@sha256:8f21030474e68e06905cfa801b37376e99c0e37867c653c5b6cd7e2dcaf3f503 /vnu.jar /vnu.jar
+COPY --from=ghcr.io/validator/validator:latest@sha256:8f21030474e68e06905cfa801b37376e99c0e37867c653c5b6cd7e2dcaf3f503 /usr/local/bin/vnu /usr/local/bin/vnu
+
+WORKDIR /app
+CMD ["node", "build.js"]

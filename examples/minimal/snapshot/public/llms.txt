@@ -1,0 +1,23 @@
+# Linden Joinery
+
+> Linden Joinery — a fictional joinery workshop, and the example site a designer starts from: one language, a list of pieces with their pictures, and a theme of one style sheet.
+
+A fictional joinery workshop, in English. Every link below is the Markdown version of a page of this site.
+
+## About
+
+- [About](https://example.org/about.md): Linden Joinery has no staff: it is a fictional workshop, written to show what a small site built with the engine looks like when it is in one language.
+
+## Legal notice
+
+- [Legal notice](https://example.org/legal.md): Linden Joinery is a fictional workshop: this site is an example, published by no company and selling nothing.
+
+## Services
+
+- [Services](https://example.org/services.md): Everything is made in the workshop, from solid wood, to a drawing agreed with the person it is for.
+
+## Work
+
+- [Alcove shelf](https://example.org/work/shelf.md): Shelves for an alcove that was never quite square.
+- [Hall bench](https://example.org/work/bench.md): A bench for a narrow hall.
+- [Kitchen table](https://example.org/work/table.md): A table for six, made from boards cut out of one tree, so that the grain runs unbroken across the top.

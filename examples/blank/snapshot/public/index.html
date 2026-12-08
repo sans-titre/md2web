@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The least a site holds: this text, its home, and a theme of one style sheet.">
+  <title>Blank</title>
+  <link rel="canonical" href="https://example.org/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Blank">
+  <meta property="og:description" content="The least a site holds: this text, its home, and a theme of one style sheet.">
+  <meta property="og:url" content="https://example.org/">
+  <meta property="og:site_name" content="Blank">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:image" content="https://example.org/share-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Blank">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Blank",
+      "url": "https://example.org/",
+      "description": "Blank, the smallest example site that ships with md2web: one language, one page, its home.",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "name": "Jane Doe",
+        "url": "https://example.org/",
+        "jobTitle": "The least a site holds",
+        "homeLocation": {
+          "@type": "Place",
+          "name": "Bristol",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Bristol",
+            "addressCountry": "GB"
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="preload" href="/fonts/AtkinsonHyperlegible-Regular.32010990.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  src: url('/fonts/AtkinsonHyperlegible-Regular.32010990.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+body {
+  font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  max-width: 40rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  line-height: 1.5;
+}
+  </style>
+  <script type="speculationrules">
+    {
+      "prerender": [
+        {
+          "where": {
+            "href_matches": "/*"
+          },
+          "eagerness": "moderate"
+        }
+      ]
+    }
+  </script>
+</head>
+<body class="home page-home">
+  <header>
+    <a class="site-name" href="/">Blank</a>
+  </header>
+  <main>
+    <article>
+      <h1>Blank</h1>
+      <p>The least a site holds: this text, its home, and a theme of one style sheet.</p>
+    </article>
+  </main>
+  <footer>
+    <p>Blank © 2026</p>
+  </footer>
+</body>
+</html>

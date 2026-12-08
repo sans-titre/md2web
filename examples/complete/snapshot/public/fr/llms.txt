@@ -1,0 +1,29 @@
+# Studio Quattro
+
+> Studio Quattro — un studio de design fictif, et le site d'exemple livré avec le moteur.
+
+Un studio de design fictif, en anglais, allemand, français et italien. Chaque lien ci-dessous mène à la version Markdown d'une page de ce site.
+
+- [English](https://example.org/llms.txt)
+- [Deutsch](https://example.org/de/llms.txt)
+- [Italiano](https://example.org/it/llms.txt)
+
+## Projets
+
+- [Horaire alpin](https://example.org/fr/projets/horaire-alpin.md): Une série d’affiches qui transforme l’horaire d’un chemin de fer de montagne en paysage : chaque ligne est une crête, chaque arrêt un sommet.
+- [Pain et sel](https://example.org/fr/projets/pain-et-sel.md): Un livre de cuisine de dix recettes à quatre ingrédients ou moins, mis en page pour que la page reste ouverte sur le plan de travail.
+- [Lignes de nuit](https://example.org/fr/projets/lignes-de-nuit.md): La signalétique d’un quai de train de nuit, lisible à trois heures du matin par quelqu’un qui vient de se réveiller.
+
+## Personnes
+
+- [Anna Berger](https://example.org/fr/personnes/anna-berger.md): Anna dessine les lettres et les grilles : elle a commencé par des horaires de train et ne s’est jamais vraiment arrêtée.
+- [Claire Dubois](https://example.org/fr/personnes/claire-dubois.md): Claire travaille sur la signalétique, celle qu’on lit en passant, dans le noir ou pressé.
+- [Luca Moretti](https://example.org/fr/personnes/luca-moretti.md): Luca fait les livres : le papier, la reliure, et les longues discussions avec l’imprimeur.
+
+## À propos
+
+- [À propos](https://example.org/fr/a-propos.md): Studio Quattro n’a aucun employé : c’est un studio fictif, écrit pour montrer à quoi ressemble un site construit avec le moteur.
+
+## Mentions légales
+
+- [Mentions légales](https://example.org/fr/mentions-legales.md): Studio Quattro est un studio fictif : ce site est un exemple, publié par aucune entreprise, et ne vend rien.

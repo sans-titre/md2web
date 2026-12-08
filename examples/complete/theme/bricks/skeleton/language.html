@@ -1,0 +1,9 @@
+<!-- One language of the menu, {{> language languages}} in skeleton.html: put
+     in once per language of site.json, for the page being written.
+     {{code}} ("de"), {{name}} (the language's name in itself, "Deutsch"),
+     {{href}} (the same page in that language) and {{current}} (true on the
+     language of the page, else not there: the attribute goes). The eye reads the code, set in capitals by
+     skeleton.css; a screen reader says the name, in that language's voice
+     (lang), instead of spelling "D E". hreflang says which language the page
+     the link leads to is in. -->
+<a href="{{href}}" hreflang="{{code}}" lang="{{code}}" aria-label="{{name}}" aria-current="{{current}}">{{code}}</a>

@@ -1,0 +1,17 @@
+/* The site's one sheet: its font, declared and set. The engine writes the
+   HTML (docs/bricks.md, "The engine's bricks"); this file is all the theme
+   there is. */
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  src: url('/fonts/AtkinsonHyperlegible-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+body {
+  font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  max-width: 40rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  line-height: 1.5;
+}

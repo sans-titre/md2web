@@ -1,0 +1,187 @@
+# engine/docker/apache/.htaccess — the URL contract, enforced by the server.
+#
+# Scope: URL shape, content types, HTTPS, languages. The generator emits one
+# form — a language first, no extension, no trailing slash
+# (/de/projekte/nachtlinien) — and never writes a link that carries ".html".
+# This file is what makes that form resolvable: on disk the page really is
+# de/projekte/nachtlinien.html.
+#
+# A template: the build writes in the site's own host (site.json) and, where
+# a line says "the build writes", the languages' part (engine/lib/htaccess.js).
+#
+# Still deliberately absent, pending work of its own:
+#   - HSTS, once HTTPS is settled for good (a year of "HTTPS only" cannot be
+#     taken back from browsers that saw it)
+#   - a CSP: the inlined <style> and <script> need their hashes from the build
+
+# --- Content types OVH does not know ----------------------------------------
+# Measured on the shared hosting: no Content-Type on avif or woff2 (probe,
+# 2026-09-07). svg is added on the same
+# precedent — the favicon is served as one.
+AddType image/avif .avif
+# An animated image is a WebP (engine/lib/images.js).
+AddType image/webp .webp
+AddType font/woff2 .woff2
+AddType image/svg+xml .svg
+# The Markdown copy of each page (engine/lib/llms.js). AddDefaultCharset only
+# covers text/plain and text/html, so the charset is stated here.
+AddType "text/markdown; charset=utf-8" .md
+
+# OVH serves iso-8859-1 by default; every page the generator writes is utf-8.
+AddDefaultCharset utf-8
+
+<IfModule mod_dir.c>
+	# Without this, a request for /works (a real directory on disk) gets
+	# redirected to /works/ before the rewrite below can map it onto
+	# works.html — the trailing slash we just removed would come back.
+	DirectorySlash Off
+</IfModule>
+
+# MultiViews is on at OVH (measured on preview: tcn/content-location headers).
+# Left on, a request for /works/x serves x.html "for free" but mangles the URL
+# on the http->https hop and hands every page a second address. Off, the
+# mapping rule below is the only thing that resolves an extensionless URL.
+<IfModule mod_negotiation.c>
+	Options -MultiViews
+</IfModule>
+
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+
+	# --- Only at the root of a host ---------------------------------------
+	# A preview inside the production web root is also a subfolder of the
+	# main host: a second public copy. The path a rule sees is relative to
+	# this file's folder, so it equals the request's only at a host's root;
+	# anywhere else, 404. AllowNoSlash: otherwise the folder asked without its
+	# slash escapes the rule and answers 403.
+	RewriteOptions AllowNoSlash
+	RewriteCond %{REQUEST_URI}::$1 !^/(.*)::\1$
+	RewriteRule ^(.*)$ - [R=404,L]
+
+	# --- One name for the site ---------------------------------------------
+	# The site's own host (site.json "url") answers; the same name with "www."
+	# added, or taken off, leads there for good, in https, in one hop. Left
+	# alone it would serve the whole site a second time under another name.
+	# The build writes the rule.
+	RewriteCond %{HTTP_HOST} ^www\.example\.org(:[0-9]+)?$ [NC]
+	RewriteRule ^ https://example.org%{REQUEST_URI} [R=301,L]
+
+	# --- HTTPS only ----------------------------------------------------
+	# Skipped for the local Apache, which has no TLS: "localhost" (and
+	# "<anything>.localhost", a preview host as seen locally), or the machine's
+	# address on the local network (a phone on the same Wi-Fi).
+	# On OVH shared hosting TLS terminates at a front proxy, so %{HTTPS}
+	# is unreliable — key on the HTTPS env var, the way the .htaccess files
+	# already running on this hosting do.
+	RewriteCond %{HTTP_HOST} !^([^.]+\.)?localhost [NC]
+	RewriteCond %{HTTP_HOST} !^(127|10|192\.168|172\.(1[6-9]|2[0-9]|3[01]))\.
+	RewriteCond %{ENV:HTTPS} !on
+	RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+	# --- One form, enforced by redirect ---------------------------------
+	# Old links and hand-typed URLs converge on the canonical form rather
+	# than serving the same page under two addresses.
+
+	# /index.html and /index → /
+	# The root is the only page backed by an index.html, and it answers at
+	# "/". Left alone, the generic rules below would give it two more
+	# addresses: /index.html strips to /index, which then maps back onto
+	# index.html and serves the page a second time.
+	RewriteCond %{THE_REQUEST} \s/+index(\.html)?[\s?] [NC]
+	RewriteRule ^ / [R=301,L]
+
+	# /works/ → /works
+	RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+	# /works/night-train.html → /works/night-train
+	# Matched on THE_REQUEST (the original request line) instead of the
+	# current URI: the internal rewrite below also ends in .html, and
+	# testing the URI would send it straight back here — a redirect loop.
+	RewriteCond %{THE_REQUEST} \s/+([^?\s]*?)\.html[\s?] [NC]
+	RewriteRule ^ /%1 [R=301,L]
+
+	# --- The root: a language chosen for the reader -----------------------
+	# "/" is the one URL with no language, and the one that redirects by
+	# guesswork: to the browser's first language (Accept-Language) if the site
+	# has it, else to the default language (site.json's first). No cookie: the
+	# choice is not remembered, the links of a page keep the reader in their
+	# language. A 302, not a 301: the answer depends on who asks (Vary says so,
+	# below), and Google asks for "/" with no language at all.
+	# The build writes the rules.
+
+	# --- Addresses with no language in them -------------------------------
+	# What the site answered before its pages had a language in their URL, and
+	# the names a reader may type without it, lead for good to the page in the
+	# language that name is in (the default language's when several have it).
+	# Any other address with no language is a 404. The build writes one line
+	# per page and language.
+
+	# --- The mapping itself ---------------------------------------------
+	# /works/night-train → works/night-train.html, URL unchanged.
+	RewriteCond %{REQUEST_FILENAME} !-f
+	RewriteCond %{REQUEST_FILENAME}.html -f
+	RewriteRule ^(.+)$ $1.html [L]
+
+	# --- Pre-compressed brotli ----------------------------------------
+	# The build writes a .br next to every .html; OVH has no mod_brotli
+	# (measured) but serving the ready-made file costs it nothing. This
+	# re-runs after the mapping above, so REQUEST_FILENAME is already
+	# works/night-train.html by the time it looks for the .br.
+	RewriteCond %{HTTP:Accept-Encoding} br
+	RewriteCond %{REQUEST_FILENAME}.br -f
+	RewriteRule ^(.+\.html)$ $1.br [L]
+</IfModule>
+
+# The .br is still HTML, must be tagged as brotli, and must be kept away from
+# mod_deflate — measured on preview: it re-gzipped the .br and the double
+# encoding broke the response.
+<IfModule mod_headers.c>
+	<FilesMatch "\.html\.br$">
+		ForceType text/html
+		Header set Content-Encoding br
+		Header append Vary Accept-Encoding
+	</FilesMatch>
+</IfModule>
+SetEnvIf Request_URI "\.br$" no-gzip=1
+
+# Immutable assets — cache them for a year. Fonts never change; the build
+# writes every .avif and .webp under a content-hashed name (engine/lib/images.js), so a
+# re-exported image gets a new URL rather than a stale cache. Measured on
+# preview: OVH otherwise sets no Cache-Control on woff2 and only 15 min on avif.
+<IfModule mod_headers.c>
+	<FilesMatch "\.(woff2|avif|webp)$">
+		Header set Cache-Control "public, max-age=31536000, immutable"
+		# mod_expires ("production") already put a 15 min Expires on avif —
+		# drop it so the year above is the only word.
+		Header unset Expires
+	</FilesMatch>
+</IfModule>
+
+# "/" answers by the browser's language: say so to the caches.
+<IfModule mod_headers.c>
+	<If "%{REQUEST_URI} == '/'">
+		Header always append Vary Accept-Language
+	</If>
+</IfModule>
+
+# A preview is for looking at, not for finding: any host but the site's own is
+# told not to index. A header, not a <meta>: it also covers the Markdown copies
+# and the images. Tested as the header is written, not through a variable an
+# internal redirect could lose: losing it here would de-index production.
+<IfModule mod_headers.c>
+	Header set X-Robots-Tag "noindex, nofollow" "expr=%{HTTP_HOST} !~ /^example\.org(:[0-9]+)?$/i"
+</IfModule>
+
+# Security headers that cost nothing and break nothing. nosniff: a file is
+# only ever what its Content-Type says. Referrer-Policy: other sites learn the
+# origin, never the page (the browsers' default, stated so every one applies it;
+# a Vimeo player locked to this domain still sees where it is embedded).
+<IfModule mod_headers.c>
+	Header always set X-Content-Type-Options "nosniff"
+	Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# The 404 page, in the language of the URL it answers: /de/… shows the German
+# one, any other address the default language's. The build writes them (none
+# if the site has no 404 page).
+ErrorDocument 404 /404.html
