@@ -5,7 +5,9 @@ site; md2web builds a light website, checks it, sends it to the host, and
 refuses in plain words whatever the theme does not allow. The name is a
 working title.
 
-Work in progress: the commands may still change. What comes next is in the
+Today md2web is a command, typed in a terminal. The goal is an application
+for the client: one interface over md2web and md2pdf alike, plugged on these
+commands, so the client never types them. What comes next is in the
 [roadmap](ROADMAP.md).
 
 ## Three roles
