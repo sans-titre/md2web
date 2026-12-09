@@ -1,7 +1,9 @@
 # md2web
 
-**The designer sets what a site allows. The client writes plain text, and
-cannot break it.** A light website comes out. The name is a working title.
+**Unbreakable style sheet.** A client writes plain text, a designer shapes the
+site; md2web builds a light website, checks it, sends it to the host, and
+refuses in plain words whatever the theme does not allow. The name is a
+working title.
 
 Work in progress: the commands may still change. What comes next is in the
 [roadmap](ROADMAP.md).
@@ -42,11 +44,18 @@ content/hello.md, line 11: "::: map" does not exist. Possible: hours, right.
 
 The client cannot break the site; the designer is not called for a comma.
 
-## One text, the web and print
+## One Markdown, shared with md2pdf
 
-The same text makes a page with md2web and a PDF with
-[md2pdf](https://github.com/sans-titre/md2pdf): both read it with the same
-code, the same rules, the same refusals ([the reader](docs/reader.md)).
+md2web and [md2pdf](https://github.com/sans-titre/md2pdf), its twin for
+documents on screen and paper, read a text with the same brick, the reader:
+plain Markdown (CommonMark), with a small layer on top for what a designer
+declares (`::: hours` blocks, `{…}` modifiers). The same rules, the same
+refusals in the same words, the same typography, down to French's
+non-breaking spaces. A client learns one way of writing, for their site and
+for their documents. Each tool says what it takes, a theme its blocks, a
+template its deepest heading; the reader refuses the rest. It lives in
+`reader/`, written here and held by md2pdf as a git subtree: [the
+reader](docs/reader.md).
 
 ## A site checked before it leaves
 
