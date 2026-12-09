@@ -8,6 +8,15 @@ Each version opens on a short summary: the release page shows it.
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-09
+
+`md2web check` works once md2web is installed: the package carries the W3C's
+validator, and installs the Java it runs on.
+
+- **Fixed**: an installed md2web said `vnu` was missing on every check. The
+  validator is now in the package, the same as the one a site is checked with
+  in Docker; without Java, `check` says so, as it says any missing tool.
+
 ## [0.1.0] - 2026-12-08
 
 md2web turns plain texts into a light website. The designer declares what a
