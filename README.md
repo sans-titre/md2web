@@ -6,9 +6,9 @@ refuses in plain words whatever the theme does not allow. The name is a
 working title.
 
 Today md2web is a command, typed in a terminal. The goal is an application
-for the client: one interface over md2web and md2pdf alike, plugged on these
-commands, so the client never types them. What comes next is in the
-[roadmap](ROADMAP.md).
+for the client and the designer: one interface over md2web and md2pdf alike,
+plugged on these commands, so neither has to type one. What comes next is in
+the [roadmap](ROADMAP.md).
 
 ## Three roles
 
