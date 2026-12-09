@@ -18,7 +18,9 @@ fails() {
 
 echo "— installing"
 apt-get update -qq > /dev/null
-apt-get install -y -qq /tmp/md2web.deb > /dev/null 2>&1
+# As apt installs by default, with what the package recommends: the Java of
+# the validator.
+apt-get install -y -qq --install-recommends /tmp/md2web.deb > /dev/null 2>&1
 
 # A clean machine has no Node of its own: what runs is the package's.
 fails command -v node > /dev/null 2>&1
@@ -84,13 +86,11 @@ grep -q 'Site built in public/' /tmp/build.out
 [ -d .cache/avif ]
 echo "✓ md2web new from a shipped example, then md2web build"
 
-# The W3C's validator lives in Docker's image alone: said as any tool missing.
-status=0
-md2web check --json > /tmp/check.out 2>&1 || status=$?
-[ "$status" = 2 ]
-grep -q 'tools-missing' /tmp/check.out
-grep -q 'vnu' /tmp/check.out
-echo "✓ md2web check says its validator is missing"
+# The W3C's validator the package carries, on the Java it recommends, finds
+# no error in the site a new one is made from.
+md2web check > /tmp/check.out
+[ "$(command -v java)" ]
+echo "✓ md2web check validates the built site with the bundled validator"
 
 cd "$WORK"
 for example in blank quattro; do

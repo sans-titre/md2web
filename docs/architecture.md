@@ -374,10 +374,13 @@ flowchart LR
 - **Node.** The engine runs every Node it starts with `process.execPath`, the
   build as the preview's server: the bundled one, never a `node` of the
   `PATH`, which a clean machine may lack.
-- **What stays in Docker.** The W3C's validator (`md2web check`, Java and its
-  jar) and the local Apache of a rehearsal (`md2web rehearse`) live in the
-  build image: installed, `check` says `vnu` is missing as it says any tool
-  missing, and `rehearse` finds no local server, as a send finds no host.
+- **The validator.** `md2web check` asks the W3C's validator: the package
+  carries the build image's `vnu.jar`, the one Docker checks a site with, and
+  its launcher in `/usr/lib/md2web/tools/`, which the command puts first on
+  `PATH`. It runs on the system's Java, which the package recommends: installed
+  without it, `check` says `java` is missing, as it says any tool.
+- **What stays in Docker.** The local Apache of a rehearsal (`md2web
+  rehearse`): installed, it finds no local server, as a send finds no host.
 
 ### What an installed machine holds
 

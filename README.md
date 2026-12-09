@@ -103,8 +103,9 @@ flowchart LR
   a text: CommonMark, the `:::` and `{…}` layer on top.
 - `send.js` sends only what changed, over ftp, ftps or sftp.
 
-The package carries its own Node; vips, avifenc, lftp, curl, bsdtar and ssh
-come from the system ([the installed
+The package carries its own Node and the W3C's validator, which runs on the
+Java it recommends; vips, avifenc, lftp, curl, bsdtar and ssh come from the
+system ([the installed
 engine](docs/architecture.md#the-installed-engine)). In a checkout everything
 runs in Docker: `make` lists the commands, `make install` puts `md2web` in
 `~/.local/bin`. The rest: [architecture](docs/architecture.md), the

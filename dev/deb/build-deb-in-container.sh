@@ -72,6 +72,19 @@ tar -xzf "dist/cache/$NODE_TGZ" -C "$BUILD" --strip-components=1 "$NODE_DIR/LICE
 mv "$BUILD/node" "$LIB/bin/node"
 mv "$BUILD/LICENSE" "$DEB/usr/share/doc/md2web/node-LICENSE"
 
+# The W3C's validator, for md2web check: the build image's vnu.jar, pinned by
+# its digest in engine/docker/Dockerfile.build, so the package checks a site as
+# Docker does. It runs on the system's Java, which the package recommends. Its
+# launcher lives in tools/, which /usr/bin/md2web puts first on PATH, where
+# engine/lib/tools.js looks for it.
+mkdir -p "$LIB/vnu" "$LIB/tools"
+cp /vnu.jar "$LIB/vnu/vnu.jar"
+cat > "$LIB/tools/vnu" <<'VNU'
+#!/bin/sh
+exec java -jar /usr/lib/md2web/vnu/vnu.jar "$@"
+VNU
+chmod 755 "$LIB/tools/vnu"
+
 # What git tracks, so that nothing a build or an editor left comes along.
 git ls-files -z engine reader | grep -zEv "$NOT_SHIPPED" | xargs -0 cp --parents -t "$LIB"
 
@@ -90,9 +103,11 @@ printf '%s\n' "$DEB_VERSION" > "$LIB/package-version"
 
 # The command runs the engine of the site it is typed in when the site holds
 # its own, the installed one when not (docs/architecture.md, "The installed
-# engine"), always by the Node it carries.
+# engine"), always by the Node it carries, with the package's own tools first.
 cat > "$DEB/usr/bin/md2web" <<'LAUNCHER'
 #!/bin/sh
+PATH="/usr/lib/md2web/tools:$PATH"
+export PATH
 if [ -f engine/cli.js ]; then
   engine=engine/cli.js
 else
@@ -114,6 +129,8 @@ chmod -R u=rwX,go=rX "$DEB/usr"
 
 # Depends: the libraries Node links (ldd of its binary), then the tools the
 # engine calls (engine/lib/tools.js; sshpass for an sftp send), never bundled.
+# Recommends: the Java the bundled validator runs on, installed by default;
+# without it, check says java is missing and every other command works.
 INSTALLED_SIZE_KB=$(du -sk "$DEB/usr" | cut -f1)
 cat > "$DEB/DEBIAN/control" <<CONTROL
 Package: md2web
@@ -123,12 +140,14 @@ Priority: optional
 Architecture: amd64
 Installed-Size: ${INSTALLED_SIZE_KB}
 Depends: libc6, libgcc-s1, libstdc++6, libatomic1, libvips-tools, libavif-bin, lftp, curl, ca-certificates, libarchive-tools, openssh-client, sshpass
+Recommends: default-jre-headless
 Maintainer: Baptiste Laporte <contact@baptistelaporte.fr>
 Description: Markdown to a light website, built and shown on this machine
  md2web turns a folder of Markdown texts and a theme in CSS into a light
  static website: it builds the site, shows it while it is written, and sends
  it to its host.
- Self-contained: ships the engine with its own Node. The tools it calls
+ Self-contained: ships the engine with its own Node, and the W3C's validator
+ for md2web check, which runs on the recommended Java. The tools it calls
  (vips, avifenc, lftp, curl, bsdtar, ssh) are the packages it depends on.
 CONTROL
 

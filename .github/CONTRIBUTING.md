@@ -65,7 +65,9 @@ no image of its own), `test-deb-in-container.sh` (run on each clean image by
 official Node the package carries, as md2pdf's `python.sha256` pins its Python.
 The build stops when the pinned Node's major is not the `node:` of
 `engine/docker/Dockerfile.build`: to move Node, change both, the archive's
-sha256 coming from nodejs.org's `SHASUMS256.txt`. What the engine calls (vips,
+sha256 coming from nodejs.org's `SHASUMS256.txt`. The W3C's validator is the
+build image's `vnu.jar`, pinned there by digest, on the Java the package
+recommends. What the engine calls (vips,
 avifenc, lftp, curl, bsdtar, ssh, sshpass) is the package's dependencies, never
 bundled; a tool the engine starts to call is added there and in
 `engine/lib/tools.js`. The version is `git describe`'s, so a tag `vX.Y.Z` gives

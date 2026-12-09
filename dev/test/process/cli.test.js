@@ -543,10 +543,10 @@ describe("check", () => {
   // The validator, as the machine has it: it says on stderr what VNU_SAYS
   // holds, as the real one does its JSON, ends on VNU_STATUS, and leaves its
   // arguments, one per line, in VNU_ARGS. Only the shell's own commands, since
-  // the PATH holds nothing else.
+  // the PATH holds nothing else. Java is there for it, doing nothing.
   const VNU =
     'printf \'%s\\n\' "$@" > "$VNU_ARGS"\nprintf \'%s\' "$VNU_SAYS" >&2\nexit "$VNU_STATUS"';
-  const where = machineWith({ vnu: VNU });
+  const where = machineWith({ vnu: VNU, java: "exit 0" });
   const REAL = (/** @type {object[]} */ messages) => JSON.stringify({ version: "x", messages });
 
   // A built site: public/ with the pages named, and its sitemap.
@@ -600,7 +600,7 @@ describe("check", () => {
     ]);
   });
 
-  test("needs vnu: one missing stops it before anything runs", () => {
+  test("needs vnu and java: missing, they stop it before anything runs", () => {
     const folder = built();
     const empty = nothing();
     try {
@@ -608,7 +608,7 @@ describe("check", () => {
       assert.equal(stopped.status, 2);
       const [line, ...more] = lines(stopped.stdout);
       assert.equal(line.id, "tools-missing");
-      assert.equal(line.values.tools, "vnu");
+      assert.equal(line.values.tools, "vnu, java");
       assert.equal(more.length, 0);
     } finally {
       fs.rmSync(empty, { recursive: true, force: true });

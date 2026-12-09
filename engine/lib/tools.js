@@ -25,12 +25,12 @@ const NODE_NAME = `node ${NODE_MAJOR}+`;
 const BUILD = ["vips", "vipsheader", "vipsthumbnail", "avifenc", "curl"];
 
 // What a command needs besides Node. A command not named needs nothing. check
-// asks the W3C's validator, whose Java comes with it, in the build image
-// (engine/docker/Dockerfile.build) and nowhere else: the package has none, and
-// says so as it says any tool missing.
+// asks the W3C's validator, vnu, which runs on Java: the build image has both
+// (engine/docker/Dockerfile.build); the package carries vnu and recommends Java,
+// so a machine installed without it is told java is missing.
 const NEEDS = {
   build: BUILD,
-  check: ["vnu"],
+  check: ["vnu", "java"],
   preview: BUILD,
   rehearse: [...BUILD, "lftp"],
   send: [...BUILD, "lftp"],

@@ -34,7 +34,7 @@ describe("what each command needs", () => {
   /** @type {[command: string, tools: string[]][]} */
   const CASES = [
     ["build", IMAGES],
-    ["check", ["vnu"]],
+    ["check", ["vnu", "java"]],
     ["preview", IMAGES],
     ["rehearse", [...IMAGES, "lftp"]],
     ["send", [...IMAGES, "lftp"]],
@@ -73,7 +73,7 @@ describe("what each command needs", () => {
 
 describe("what a machine lacks", () => {
   test("nothing, when every tool is on PATH and Node is recent enough", () => {
-    const where = machineWith([...IMAGES, "lftp", "bsdtar", "git", "vnu"]);
+    const where = machineWith([...IMAGES, "lftp", "bsdtar", "git", "vnu", "java"]);
     for (const command of [
       "new",
       "build",
@@ -111,19 +111,25 @@ describe("what a machine lacks", () => {
     assert.deepEqual(missing("copy", { where: machineWith(["bsdtar"]), node: NODE }), []);
   });
 
-  test("git alone makes a new site, vnu alone checks it, neither builds it", () => {
+  test("git alone makes a new site, vnu and java check it, neither builds it", () => {
     assert.deepEqual(missing("new", { where: machineWith(["git"]), node: NODE }), []);
-    assert.deepEqual(missing("check", { where: machineWith(["vnu"]), node: NODE }), []);
-    assert.deepEqual(missing("build", { where: machineWith(["git", "vnu"]), node: NODE }), IMAGES);
-    assert.deepEqual(missing("new", { where: machineWith(["vnu"]), node: NODE }), ["git"]);
-    assert.deepEqual(missing("check", { where: machineWith(["git"]), node: NODE }), ["vnu"]);
+    assert.deepEqual(missing("check", { where: machineWith(["vnu", "java"]), node: NODE }), []);
+    assert.deepEqual(
+      missing("build", { where: machineWith(["git", "vnu", "java"]), node: NODE }),
+      IMAGES,
+    );
+    assert.deepEqual(missing("new", { where: machineWith(["vnu", "java"]), node: NODE }), ["git"]);
+    assert.deepEqual(missing("check", { where: machineWith(["git"]), node: NODE }), [
+      "vnu",
+      "java",
+    ]);
   });
 
-  test("installed, a new site is made on a machine with no git; no vnu is told, as any tool", () => {
-    const where = machineWith([]);
+  test("installed, a new site is made on a machine with no git; the package's vnu without Java is told", () => {
+    const where = machineWith(["vnu"]);
     assert.deepEqual(missing("new", { where, node: NODE, checkout: false }), []);
     assert.deepEqual(missing("new", { where, node: NODE, checkout: true }), ["git"]);
-    assert.deepEqual(missing("check", { where, node: NODE, checkout: false }), ["vnu"]);
+    assert.deepEqual(missing("check", { where, node: NODE, checkout: false }), ["java"]);
   });
 
   test("a file that is not executable, or a folder, is not a tool", () => {
@@ -220,7 +226,7 @@ describe("check", () => {
   test("the commands that read no site.json are not stopped by its absence", () => {
     const folder = path.join(work, "no-site");
     for (const command of ["stop", "status", "check", "new"]) {
-      const { said } = checking(command, ["vnu", "git"], { paths: sitePaths(folder) });
+      const { said } = checking(command, ["vnu", "java", "git"], { paths: sitePaths(folder) });
       assert.deepEqual(said, [], command);
     }
   });

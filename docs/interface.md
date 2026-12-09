@@ -203,9 +203,9 @@ for what that command needs on the machine (`engine/lib/tools.js`): `vips`,
 `preview`, `rehearse`, `send`), `lftp` for what sends (`rehearse`, `send`),
 `ssh` and `sshpass` besides when the host's address is `sftp://`, `bsdtar` for
 `copy` and `restore`, `git` for `new` in md2web's checkout (installed, it only
-copies an example), `vnu` for `check` (the W3C's validator, which runs on Java
-and lives in the build image: the package has none, and says so as for any
-tool), and a Node recent enough for all of them (the recursive `fs.watch` of
+copies an example), `vnu` and `java` for `check` (the W3C's validator, which the
+build image holds and the package carries, and the Java it runs on, which the
+package recommends), and a Node recent enough for all of them (the recursive `fs.watch` of
 `--watch` is reliable on Linux only from a certain major, which `tools.js`
 names). `stop` and `status` need nothing. A tool that is missing, or a Node
 too old, stops the command before anything runs, in one line of the catalog

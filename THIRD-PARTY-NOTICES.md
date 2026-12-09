@@ -8,8 +8,9 @@ ships the following components, which keep their own licenses.
 | [markdown-it](https://github.com/markdown-it/markdown-it), with [markdown-it-footnote](https://github.com/markdown-it/markdown-it-footnote) and [markdown-it-sup](https://github.com/markdown-it/markdown-it-sup) | vendored in `reader/vendor/` | MIT; markdown-it carries entities (BSD-2-Clause), linkify-it, mdurl, punycode.js and uc.micro (MIT) | Markdown to HTML, in the shared reader (`reader/`) |
 | [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/) | see each example's `theme/fonts/README.md` | SIL OFL 1.1 | The font of the examples' themes (`examples/<name>/theme/fonts/`) |
 | [Node.js](https://nodejs.org) | see `dev/deb/node.sha256` | MIT, with components under their own licenses | Runs the engine, bundled in the `.deb` |
+| [The Nu Html Checker (vnu)](https://validator.github.io/validator/) | the build image's, pinned by digest in `engine/docker/Dockerfile.build` | MIT, with components under their own licenses, whose texts `vnu.jar` carries | `md2web check`, bundled in the `.deb` (`/usr/lib/md2web/vnu/`) |
 
-Development tools (Biome, TypeScript, the W3C's validator) are not distributed.
+Development tools (Biome, TypeScript) are not distributed.
 The tools the engine calls (vips, avifenc, lftp, curl, bsdtar, ssh, sshpass)
 come from the system, as the `.deb`'s dependencies, never bundled.
 

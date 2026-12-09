@@ -65,8 +65,9 @@ md2web check
   `computed`) stays the site's: `md2web build` runs it when there is one.
 - `check`: what `make validate` does, the W3C validator on every page. It
   needs Java and the validator on the machine; in Docker, the build image
-  carries them, the package does not: installed, `check` says `vnu` is
-  missing, as it says any tool. The summary (`make summary`, `summary.md`) becomes `md2web
+  carries them; installed, the package carries the same validator and
+  recommends Java, and without it `check` says `java` is missing, as it says
+  any tool. The summary (`make summary`, `summary.md`) becomes `md2web
   check --summary`: one more look at the built pages.
 
 ## Batch 3: the preview
