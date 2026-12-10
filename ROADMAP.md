@@ -214,6 +214,10 @@ Later:
   ones missing their English. A section "Add a language" (`+++ en`,
   `title_en`, `slug_en`, the fields of `site.md`), from
   [docs/languages.md](docs/languages.md).
+- The engine's frame has no language menu: a site of two languages on
+  Linden's theme has no way from one to the other. Its own `frame` brick then
+  needs `frame-nav`, `frame-link` and `frame-footer-links` copied, each told
+  missing one at a time ("theme/bricks/: no frame-nav.html").
 - A build in French tells some lines in English: "Building site…" after
   "Construction du site…", "Done: 68 files" before "Site construit"
   (`engine/lib/site.js`, `note`): every line from the messages' catalogue.
