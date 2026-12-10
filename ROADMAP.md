@@ -218,6 +218,9 @@ Later:
   `<h1>` and in a list's entry), where the text's are made curly.
 - `md2web build` run while `md2web preview --watch` rebuilds ends on a Node
   stack (`ENOTEMPTY`, emptying `public/`): say that a build is running.
+- A `{{> piece list}}` that shares its line with other HTML
+  (`<div>{{> language page.languages}}</div>`) goes out as it is, with no
+  word: tell the designer it must stand alone on its line.
 - A build in French tells some lines in English: "Building site…" after
   "Construction du site…", "Done: 68 files" before "Site construit"
   (`engine/lib/site.js`, `note`): every line from the messages' catalogue.
