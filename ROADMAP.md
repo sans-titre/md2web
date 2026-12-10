@@ -384,6 +384,10 @@ One at a time, tests green, never a rewrite from scratch.
 
 ## 4. Features, to choose from
 
+- **Completion in the shell**: the package installs `_md2web` in
+  `/usr/share/zsh/vendor-completions/` and its bash counterpart in
+  `/usr/share/bash-completion/completions/` (the commands, their options),
+  with md2pdf's (its ROADMAP, "Later"), in a minor release of each.
 - **Blog and feed**: dated collections, Atom. Kept for later.
 - **Periods**: a date that spans years (`2021-2022`, `2024-`), still sorted.
 - **Connections** ([`docs/are-na.md`](docs/are-na.md)): credit per image,
