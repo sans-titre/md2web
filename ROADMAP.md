@@ -209,6 +209,14 @@ its old address).
 Later:
 
 - An SPDX header (`GPL-3.0-or-later`) on every file, as md2pdf's carry.
+- The client's guide does not say how to add a language: `fr` put first in
+  `site.json` of a site made from Linden turns its English texts into French
+  ones missing their English. A section "Add a language" (`+++ en`,
+  `title_en`, `slug_en`, the fields of `site.md`), from
+  [docs/languages.md](docs/languages.md).
+- A build in French tells some lines in English: "Building site…" after
+  "Construction du site…", "Done: 68 files" before "Site construit"
+  (`engine/lib/site.js`, `note`): every line from the messages' catalogue.
 - Installed, the settings of a send (`SEND_URL`…) are typed in the
   environment, and a send without them ends on a Node stack: `deploy/targets.mk`
   and `deploy/.env` are make's, and the pinned host key is still made by hand.
