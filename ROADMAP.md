@@ -214,10 +214,10 @@ Later:
   ones missing their English. A section "Add a language" (`+++ en`,
   `title_en`, `slug_en`, the fields of `site.md`), from
   [docs/languages.md](docs/languages.md).
-- The engine's frame has no language menu: a site of two languages on
-  Linden's theme has no way from one to the other. Its own `frame` brick then
-  needs `frame-nav`, `frame-link` and `frame-footer-links` copied, each told
-  missing one at a time ("theme/bricks/: no frame-nav.html").
+- A title in a header keeps its straight apostrophe (`Banc d'entrée` in the
+  `<h1>` and in a list's entry), where the text's are made curly.
+- `md2web build` run while `md2web preview --watch` rebuilds ends on a Node
+  stack (`ENOTEMPTY`, emptying `public/`): say that a build is running.
 - A build in French tells some lines in English: "Building site…" after
   "Construction du site…", "Done: 68 files" before "Site construit"
   (`engine/lib/site.js`, `note`): every line from the messages' catalogue.
@@ -296,7 +296,9 @@ Later:
 - A font named in the CSS (`font-family: 'Inter'`) with no `@font-face`:
   the browser takes another, and nothing says so.
 - The engine's frame has no language menu: a site in several languages with
-  no theme of its own cannot switch language.
+  no theme of its own cannot switch language. A theme's own `frame` brick
+  then needs `frame-nav`, `frame-link` and `frame-footer-links` copied, each
+  told missing one at a time ("theme/bricks/: no frame-nav.html").
 - A site with no `footer:` in `content/site.md` shows the word "undefined" in
   the engine's frame: the footer is not a required word, and an absent one
   is written as text. Leave the line out, or refuse the site.
