@@ -114,8 +114,8 @@ describe("summary.md, from the built pages", () => {
   test("what is inert is not the text, and an attribute is read as it was written", () => {
     const root = built({
       "index.html": {
-        description: "Tom says &quot;hi&quot;.",
-        body: '<template><p>Not shown.</p></template><p>Tom says "hi". More.</p>',
+        description: "Tom &amp; Ann say &quot;hi&quot;.",
+        body: '<template><p>Not shown.</p></template><p>Tom &amp; Ann say "hi". More.</p>',
       },
     });
     assert.equal(summarize(sitePaths(root)).flagged, 0);

@@ -167,7 +167,7 @@ Shared out: the main agent alone, a small jump in both repositories.
 ## Jump: what a first site in two languages trips on
 
 For the client who adds French to a site made from Linden, and the designer
-who places its language menu: six things stop them or look broken today.
+who places its language menu: seven things stop them or look broken today.
 
 1. **A list's piece anywhere on its line**, delivered: `<div>{{> language
    page.languages}}</div>` puts the pieces in where they are written, instead
@@ -183,9 +183,11 @@ who places its language menu: six things stop them or look broken today.
 5. **"Add a language" in the client's guide**, delivered: what to write, in
    `site.json`, `site.md` and a text (`+++ en`, `title_en`, `slug_en`), its
    example run by the guide's test.
-
 6. **A title is text**, delivered: `<` and `&` in a header's text or in
    `site.md` are shown as typed, never read as HTML.
+7. **A text is read once**, delivered: `{{title}}` written in a text is shown,
+   never filled nor a reason to stop; a `<` in a page's first sentence is a `<`
+   in its description.
 
 Then a patch release ready to tag, with its summary in `CHANGELOG.md`:
 delivered, not tagged.
@@ -237,10 +239,6 @@ its old address).
 Later:
 
 - An SPDX header (`GPL-3.0-or-later`) on every file, as md2pdf's carry.
-- A `{{word}}` written in a text stops the build, or is replaced by a value of
-  the page: the template reads again the text it has just put in.
-- A page's description says `&lt;` where its text has a `<`: the first
-  sentence, taken from the HTML, is escaped twice (`engine/lib/pieces.js`).
 - Installed, the settings of a send (`SEND_URL`…) are typed in the
   environment, and a send without them ends on a Node stack: `deploy/targets.mk`
   and `deploy/.env` are make's, and the pinned host key is still made by hand.

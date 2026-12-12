@@ -9,6 +9,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { unescaped } from "./markdown.js";
 import { SUMMARY_MAX } from "./pieces.js";
 import { fileUrl } from "./urls.js";
 
@@ -32,18 +33,13 @@ const meta = (html, name) => {
 // Used to find the summary back in the body, and see what follows it.
 // A <template> is inert, not part of the text: out, as the build's summary does.
 const bodyText = (html) =>
-  (html.match(/<main>([\s\S]*?)<\/main>/) || [undefined, ""])[1]
-    .replace(/<template\b[\s\S]*?<\/template>/g, "")
-    .replace(/<[^>]+>/g, "")
+  unescaped(
+    (html.match(/<main>([\s\S]*?)<\/main>/) || [undefined, ""])[1]
+      .replace(/<template\b[\s\S]*?<\/template>/g, "")
+      .replace(/<[^>]+>/g, ""),
+  )
     .replace(/\s+/g, " ")
     .trim();
-
-// Attributes are escaped on the way out; undo it to compare with the body.
-const unescapeAttr = (s) =>
-  s
-    .replace(/&quot;/g, '"')
-    .replace(/&lt;/g, "<")
-    .replace(/&amp;/g, "&");
 
 /* ─── Judging one summary ────────────────────────────────── */
 
@@ -93,7 +89,7 @@ function summarize({ ROOT, OUTPUT }) {
   const pages = htmlFiles(OUTPUT)
     .map((file) => {
       const html = fs.readFileSync(file, "utf8");
-      const text = unescapeAttr(meta(html, "description"));
+      const text = unescaped(meta(html, "description"));
       return {
         url: fileUrl(path.relative(OUTPUT, file)),
         text,

@@ -41,6 +41,10 @@ describe("summary", () => {
     assert.equal(summary(prose("<p>Studio Quattro</p>")).en, "Studio Quattro");
   });
 
+  test("the characters HTML escapes are read as they are", () => {
+    assert.equal(summary(prose("<p>If 5 &lt; 6 &amp; so on.</p>")).en, "If 5 < 6 & so on.");
+  });
+
   test("a brick is not part of the text", () => {
     assert.equal(
       summary({

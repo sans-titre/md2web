@@ -3,6 +3,7 @@
  */
 
 import { currentLanguage, languages, localized, valueIn } from "./i18n.js";
+import { unescaped } from "./markdown.js";
 
 // og:description: the first sentence of the body, in the default language.
 // It works for a text that opens on a sentence standing alone: the site's
@@ -43,8 +44,8 @@ function createPieces({ base, fit = "100vw" }) {
   }
 
   function firstSentence(html) {
-    const flat = html
-      .replace(/<[^>]+>/g, "") // rendered HTML in, plain text out (blocks are already apart by a line break)
+    // Rendered HTML in, plain text out (blocks are already apart by a line break).
+    const flat = unescaped(html.replace(/<[^>]+>/g, ""))
       .replace(/\s+/g, " ")
       .trim();
     // No match (a body with no final punctuation) → the whole thing.

@@ -27,6 +27,18 @@ describe("render", () => {
     assert.equal(render("<ul>\n  {{items}}\n</ul>\n", { items: "" }), "<ul>\n</ul>\n");
   });
 
+  test("a text that writes {{title}} shows it, wherever it is put in", () => {
+    const text = "Write {{title}} or {{> item list}}";
+    assert.equal(
+      render('<p title="{{a}}">{{a}}</p>\n{{a}}\n', { a: text, title: "no" }),
+      `<p title="${text}">${text}</p>\n${text}\n`,
+    );
+    assert.equal(
+      render("{{> item list}}\n<i>{{> item list}}</i>", { list: [{ a: text }] }, () => "{{a}}"),
+      `${text}\n<i>${text}</i>`,
+    );
+  });
+
   test("a forgotten key fails", () => {
     refuses(() => render("{{title}}", {}));
   });
@@ -116,6 +128,21 @@ describe("render, a value that is not there", () => {
     assert.equal(
       render('<figure class="image {{class}}">', { class: "wide ratio" }),
       '<figure class="image wide ratio">',
+    );
+  });
+
+  test("a space inside an attribute stays, between two values or a piece and a value", () => {
+    assert.equal(
+      render('<img sizes="{{auto}}{{sizes}}">', { auto: "auto, ", sizes: "100vw" }),
+      '<img sizes="auto, 100vw">',
+    );
+    assert.equal(
+      render(
+        '<p class="{{> word words}} {{a}}">',
+        { words: [{ w: "big" }], a: "red" },
+        () => "{{w}}",
+      ),
+      '<p class="big red">',
     );
   });
 

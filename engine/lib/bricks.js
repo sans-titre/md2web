@@ -302,10 +302,11 @@ function loadBricks({ BRICKS }, fontUrls, frame, words = {}, engineWords = {}) {
     const lang = currentLanguage();
     const said = wordsOf(name);
     return forLanguage(texts.get(name), lang).replace(WORD, (_call, word) =>
-      // The client's is text, the designer's may be HTML.
+      // The client's is text, its {{ included, the brick being read as a
+      // template after it; the designer's may be HTML.
       replaced[word] === undefined
         ? textIn(said[word], lang)
-        : escapeAttr(textIn(replaced[word], lang)),
+        : escapeAttr(textIn(replaced[word], lang)).replaceAll("{{", "&#123;&#123;"),
     );
   }
 

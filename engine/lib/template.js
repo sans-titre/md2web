@@ -24,7 +24,10 @@
  * it, and the line goes if the value is empty. So a value is written with no
  * indentation of its own, wherever it ends up, and the templates read as the
  * page does. (Mustache does the same for a partial on a line of its own.)
- * A {{key}} in the middle of a line is put in as it is. */
+ * A {{key}} in the middle of a line is put in as it is.
+ *
+ * What is put in is never read again as a template: a text that writes
+ * {{title}}, to speak of templates, shows it. */
 
 const EACH = /^([ \t]*)\{\{>\s*([\w-]+)\s+([\w.]+)\s*\}\}[ \t]*(\r?\n|$)/gm;
 const EACH_AMONG = /^.*\{\{>\s*[\w-]+\s+[\w.]+\s*\}\}.*$/gm;
@@ -33,6 +36,9 @@ const ATTRIBUTE = /(\s+)([\w:-]+)="([^"]*\{\{[\w.]+\}\}[^"]*)"/g;
 const LINE = /^.*\{\{[\w.]+\}\}.*(?:\r?\n|$)/gm;
 const STANDALONE = /^([ \t]*)\{\{([\w.]+)\}\}[ \t]*(\r?\n|$)/gm;
 const INLINE = /\{\{([\w.]+)\}\}/g;
+// The mark of what is held, which no text holds.
+const HELD = /\0(\d+)\0/g;
+const INLINE_OR_HELD = new RegExp(`${INLINE.source}|${HELD.source}`, "g");
 
 // text with every line, the empty ones aside, behind `indent`.
 const indented = (text, indent) =>
@@ -58,9 +64,6 @@ class MissingValue extends Error {
   }
 }
 
-// A line, with its indentation, or nothing when its text is empty.
-const line = (text, indent, newline) => (text ? `${indented(text, indent)}${newline}` : "");
-
 // piece: name → the text of that piece, for a {{> name list}}.
 /** @param {string} template @param {Record<string, any>} values @param {(name: string) => string} [piece] */
 function render(template, values, piece) {
@@ -79,6 +82,14 @@ function render(template, values, piece) {
   };
   // Whether a text holds a {{key}} that is null, a value not there.
   const absent = (text) => [...text.matchAll(INLINE)].some(([, key]) => found(key) === null);
+  // What is put in waits here until the template is read to its end, a mark in
+  // its place: the template's own lines stay as they are, and nothing put in
+  // is read as a template.
+  /** @type {string[]} */
+  const held = [];
+  const hold = (text) => (text ? `\0${held.push(text) - 1}\0` : "");
+  // A line, with its indentation, or nothing when its text is empty.
+  const line = (text, indent, newline) => (text ? `${hold(indented(text, indent))}${newline}` : "");
   // The piece `name`, once per item of the list `key`.
   const each = (name, key) => {
     const items = found(key);
@@ -98,29 +109,29 @@ function render(template, values, piece) {
       })
       .join("\n");
   };
-  return (
-    template
-      .replace(EACH, (_line, indent, name, key, newline) => line(each(name, key), indent, newline))
-      .replace(ATTRIBUTE, (_attribute, space, name, text) => {
-        if (absent(text)) return "";
-        const shown = text.replace(INLINE, (_m, key) => value(key)).trim();
-        return name === "class" && !shown ? "" : `${space}${name}="${shown}"`;
-      })
-      .replace(LINE, (whole) => (absent(whole) ? "" : whole))
-      // After the lines a null takes away: the pieces make several lines of one,
-      // and it goes whole or not at all.
-      .replace(EACH_AMONG, (whole) => {
-        const [indent] = whole.match(/^[ \t]*/) ?? [""];
-        return whole.replace(EACH_CALL, (_call, name, key) =>
-          indented(each(name, key), indent).slice(indent.length),
-        );
-      })
-      .replace(STANDALONE, (_line, indent, key, newline) =>
-        // Blank lines around a multi-line value are not part of it.
-        line(value(key).replace(/^\n+/, "").trimEnd(), indent, newline),
-      )
-      .replace(INLINE, (_match, key) => value(key))
-  );
+  return template
+    .replace(EACH, (_line, indent, name, key, newline) => line(each(name, key), indent, newline))
+    .replace(EACH_AMONG, (whole) => {
+      const [indent] = whole.match(/^[ \t]*/) ?? [""];
+      return whole.replace(EACH_CALL, (_call, name, key) =>
+        hold(indented(each(name, key), indent).slice(indent.length)),
+      );
+    })
+    .replace(ATTRIBUTE, (_attribute, space, name, text) => {
+      if (absent(text)) return "";
+      // Whole, a piece already put in with it, for its edges to be trimmed.
+      const shown = text
+        .replace(INLINE_OR_HELD, (_m, key, at) => (key ? value(key) : held[Number(at)]))
+        .trim();
+      return name === "class" && !shown ? "" : `${space}${name}="${hold(shown)}"`;
+    })
+    .replace(LINE, (whole) => (absent(whole) ? "" : whole))
+    .replace(STANDALONE, (_line, indent, key, newline) =>
+      // Blank lines around a multi-line value are not part of it.
+      line(value(key).replace(/^\n+/, "").trimEnd(), indent, newline),
+    )
+    .replace(INLINE, (_match, key) => hold(value(key)))
+    .replace(HELD, (_mark, at) => held[Number(at)]);
 }
 
 export { AROUND, indented, MissingValue, render };

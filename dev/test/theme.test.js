@@ -544,11 +544,11 @@ describe("the theme's words", () => {
   test("a word the client writes is text: its < and & are shown, never read as HTML", () => {
     const loaded = theme(withWords({ projects: PROJECTS }));
 
-    loaded.useWords({ projects: { en: "Work", de: "Arbeit & <mehr>" } });
+    loaded.useWords({ projects: { en: "Work", de: "Arbeit & <mehr> {{title}}" } });
 
     assert.equal(
       inGerman(() => loaded.brick("landing")),
-      "<h2>Arbeit &amp; &lt;mehr></h2>\n",
+      "<h2>Arbeit &amp; &lt;mehr> &#123;&#123;title}}</h2>\n",
     );
   });
 

@@ -22,6 +22,10 @@ language, and the language menu fits anywhere in the designer's HTML.
   language's typography, as the texts are.
 - **Fixed**: a `<` or a `&` in a title, or in any text of a header and of
   `content/site.md`, was read as HTML; it is shown as it was typed.
+- **Fixed**: a text that writes `{{title}}`, to speak of templates, stopped the
+  build or was filled; it is shown as it was typed.
+- **Fixed**: a page whose first sentence holds a `<` or a `&` showed `&lt;` in
+  its description, in a search result or a share card.
 - **Fixed**: a build started while another one ran, a preview that watches for
   one, could stop on an error of Node; it now says so, and waits its turn.
 - **Fixed**: a build in French told some of its lines in English.

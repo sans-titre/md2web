@@ -39,6 +39,11 @@ function escapeAttr(s) {
   return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 }
 
+// The text of a piece of HTML whose tags are gone, its characters as they are
+// read: what escaped writes, undone.
+const CHARACTERS = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"' };
+const unescaped = (html) => html.replace(/&(?:amp|lt|gt|quot);/g, (one) => CHARACTERS[one]);
+
 // The language a text is written in: the page's, or the first language's for
 // an untranslated one.
 const textLanguage = (ctx) => (ctx.untranslated || !ctx.lang ? languages()[0] : ctx.lang);
@@ -290,4 +295,4 @@ function markdown(text, ctx) {
   return read(text, reading(ctx)).map((block) => made(block, ctx));
 }
 
-export { escapeAttr, imageKey, isBlock, markdown };
+export { escapeAttr, imageKey, isBlock, markdown, unescaped };
