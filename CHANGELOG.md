@@ -8,11 +8,13 @@ Each version opens on a short summary: the release page shows it.
 
 ## [Unreleased]
 
-## [0.1.2] - 2026-12-12
+Tab completes `md2web` in bash and in zsh, and a site in two languages goes
+smoothly: the client's guide says how to add a language, and the language menu
+fits anywhere in the designer's HTML.
 
-A site in two languages goes smoothly: the client's guide says how to add a
-language, and the language menu fits anywhere in the designer's HTML.
-
+- **Added**: Tab gives the commands, the options of the one typed, the examples
+  of `new --from`, the folders and the `.zip` a command takes; in zsh, with a
+  line on each. The package installs it, nothing to set up.
 - **Added**: "Add a language" in the client's guide.
 - **Fixed**: a list's piece sharing its line with other HTML
   (`<div>{{> language page.languages}}</div>`) went out as it was written; it

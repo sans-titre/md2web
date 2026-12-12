@@ -21,9 +21,10 @@ IMAGE_NODE_MAJOR=$(sed -n 's/^FROM node:\([0-9]*\)-.*/\1/p' engine/docker/Docker
 
 # Of engine/, what the package leaves out: make's recipes, the Dockerfiles and
 # the local Apache's own files, the developer's md2web script and the man
-# page's source (which man gets compressed, below). The .htaccess template of
+# page's source (which man gets compressed, below), the shells' completions
+# (put where each shell looks, below). The .htaccess template of
 # docker/apache stays: the build writes it into every site.
-NOT_SHIPPED='^engine/(make/|docker/Dockerfile\.|docker/apache/(preexisting/|replica\.conf|vsftpd\.conf)|md2web(\.1)?$)'
+NOT_SHIPPED='^engine/(make/|docker/Dockerfile\.|docker/apache/(preexisting/|replica\.conf|vsftpd\.conf)|completion/|md2web(\.1)?$)'
 
 # The version comes from the Git tag: v0.3.0-alpha.3 on a tagged commit,
 # v0.3.0-alpha.3-5-gabc1234 five commits later.
@@ -123,6 +124,11 @@ cp LICENSE THIRD-PARTY-NOTICES.md "$DEB/usr/share/doc/md2web/"
 # md2web's man page, compressed as Debian's policy asks. -n: no name or date
 # in the archive, so that the same page gives the same bytes.
 gzip -9n < engine/md2web.1 > "$DEB/usr/share/man/man1/md2web.1.gz"
+
+# What Tab gives after md2web, where bash-completion and Debian's zsh look.
+install -D engine/completion/md2web.bash "$DEB/usr/share/bash-completion/completions/md2web"
+install -D -t "$DEB/usr/share/zsh/vendor-completions" engine/completion/_md2web
+chmod a-x "$DEB/usr/share/bash-completion/completions/md2web" "$DEB/usr/share/zsh/vendor-completions/_md2web"
 
 # Debian's policy: files readable by all, writable by their owner only.
 chmod -R u=rwX,go=rX "$DEB/usr"

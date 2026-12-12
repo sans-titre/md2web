@@ -164,59 +164,6 @@ to install it; the trials that led there stay in git.
 
 Shared out: the main agent alone, a small jump in both repositories.
 
-## Jump: what a first site in two languages trips on
-
-For the client who adds French to a site made from Linden, and the designer
-who places its language menu: seven things stop them or look broken today.
-
-1. **A list's piece anywhere on its line**, delivered: `<div>{{> language
-   page.languages}}</div>` puts the pieces in where they are written, instead
-   of going out as it is. Alone on its line, nothing changes.
-2. **Curly apostrophes in titles**, delivered: `title: Banc d'entrée` reads as
-   the text does, in the `<h1>`, the lists, the menu and the page's `<title>`;
-   so does every text of a header and of `site.md`.
-3. **One build at a time**, delivered: `md2web build` while `preview --watch`
-   rebuilds says in plain words that a build is running, never a Node stack,
-   and runs once the other ends.
-4. **A build in one language**, delivered: every line it tells comes from the
-   messages' catalogue, in French or in English, never both.
-5. **"Add a language" in the client's guide**, delivered: what to write, in
-   `site.json`, `site.md` and a text (`+++ en`, `title_en`, `slug_en`), its
-   example run by the guide's test.
-6. **A title is text**, delivered: `<` and `&` in a header's text or in
-   `site.md` are shown as typed, never read as HTML.
-7. **A text is read once**, delivered: `{{title}}` written in a text is shown,
-   never filled nor a reason to stop; a `<` in a page's first sentence is a `<`
-   in its description.
-
-Its release is the next jump's.
-
-Shared out: the main agent alone, small fixes in code it has already read.
-
-## Jump: completion in the shell
-
-For whoever types `md2web` in a terminal and does not know its commands by
-heart: Tab says what can follow, in bash and in zsh. No release goes out
-without it.
-
-1. **What Tab gives**: the commands (`md2web pre` → `preview`, `font` →
-   `add`), the options of the command typed and of no other (`preview --` →
-   `--port`, `--watch`…), the examples after `new --from`, folders for `new`
-   and `copy`, the `.zip` files for `restore`. In zsh, a line says what each
-   command and option does.
-2. **Installed with the command**: by the package, in the folders both shells
-   read by themselves, nothing to set up; by `make install` too, which says
-   the line zsh needs.
-3. **Never behind the command**: one file per shell, written by hand as the
-   `man` page is; a test holds both to the commands and options the engine
-   reads, and runs them in a real bash and a real zsh.
-4. **v0.2.0 ready to tag**: a minor release, as it adds something; its
-   `CHANGELOG.md` section takes in the fixes written for 0.1.2.
-
-md2pdf's comes in a jump of its own.
-
-Shared out: the main agent alone, two short files and their tests.
-
 ## 1. Protect the engine
 
 The net is in place: `make lint`, `make test`, the CI, the snapshot of the

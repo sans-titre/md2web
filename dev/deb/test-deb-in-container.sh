@@ -55,6 +55,23 @@ french=$(LC_ALL=fr_FR.UTF-8 md2web --help)
 grep -q '^Usage : md2web' <<< "$french"
 echo "✓ md2web's man page, --help and --version"
 
+# Tab, at the prompt of each shell as the package sets it up: every option of
+# every command the engine reads, typed but for its last letter, is finished.
+apt-get install -y -qq --no-install-recommends bash-completion zsh > /dev/null 2>&1
+/usr/lib/md2web/bin/node --input-type=module -e '
+import { COMMANDS } from "/usr/lib/md2web/engine/lib/args.js";
+for (const [command, { options }] of Object.entries(COMMANDS)) {
+  console.log(`md2web ${command}`);
+  for (const option of ["json", "verbose", "help", ...options]) console.log(`md2web ${command} --${option}`);
+}' > /tmp/whole
+sed 's/.$//' /tmp/whole | zsh -f /tmp/tab.zsh | sed 's/[ =]*$//' > /tmp/zsh.out
+diff /tmp/whole /tmp/zsh.out
+bash -c '
+source /usr/share/bash-completion/bash_completion
+if declare -F _comp_load > /dev/null; then _comp_load md2web; else __load_completion md2web; fi
+complete -p md2web' | grep -q _md2web
+echo "✓ Tab completes md2web in bash and in zsh"
+
 # A new site from a shipped example, with no engine, no git, no Makefile in it.
 WORK=$(mktemp -d)
 cd "$WORK"

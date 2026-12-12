@@ -77,7 +77,8 @@ cd my-site
 md2web preview
 ```
 
-The site opens at `http://localhost:8000`. Change a text in
+Tab completes the commands and their options, in bash and in zsh. The site
+opens at `http://localhost:8000`. Change a text in
 `my-site/content/`, run `md2web preview` again, and follow what it answers:
 [your first page](docs/client-guide.md). A designer starts at
 [their first hour](docs/designer-guide.md).

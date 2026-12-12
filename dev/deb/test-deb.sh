@@ -13,6 +13,7 @@ for IMAGE in debian:bookworm ubuntu:24.04; do
   docker run --rm \
     -v "$PWD/$DEB":/tmp/md2web.deb:ro \
     -v "$PWD/dev/deb/node.sha256":/tmp/node.sha256:ro \
+    -v "$PWD/dev/deb/tab.zsh":/tmp/tab.zsh:ro \
     -v "$PWD/dev/deb/test-deb-in-container.sh":/tmp/test.sh:ro \
     "$IMAGE" \
     bash /tmp/test.sh

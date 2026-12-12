@@ -1,0 +1,101 @@
+#compdef md2web
+# engine/completion/_md2web — what Tab gives after md2web, in zsh: the
+# commands, the options of the one typed, the argument it takes, each with a
+# line that says what it is. What it says is engine/lib/args.js's table, which
+# dev/test/process/completion.test.js holds it to. bash's is beside it
+# (md2web.bash).
+#
+# The package puts it in /usr/share/zsh/vendor-completions/, which Debian's zsh
+# reads; make install, in ~/.local/share/zsh/site-functions/, which ~/.zshrc
+# adds to fpath.
+
+_md2web() {
+  local curcontext=$curcontext state line
+  typeset -A opt_args
+  local -a everywhere=(
+    '--json[what happens told as lines of data, for an interface]'
+    '--verbose[what the tools print, for a developer]'
+    '(- *)'{-h,--help}'[what the command does, and its options]'
+  )
+
+  _arguments -C -S $everywhere \
+    '(- *)--version[the version]' \
+    '1: :->command' \
+    '*:: :->rest' && return
+
+  if [[ $state == command ]]; then
+    local -a commands=(
+      'new:make a new site, from an example'
+      'build:build the site, into public/'
+      "check:check the built pages with the W3C's validator"
+      'preview:build the site and show it, on this machine'
+      'stop:stop the preview'
+      'status:say whether the preview runs, and where'
+      'rehearse:send the site to a local server, to prove a send'
+      'send:send the site to its host'
+      'copy:keep a copy of the content, as a .zip'
+      'restore:put the content back from a copy'
+      'font:fetch a free font by its name, into theme/fonts/'
+    )
+    _describe -t commands 'command' commands
+    return
+  fi
+
+  # "font add" is one command in two words.
+  if [[ $words[1] == font ]]; then
+    if ((CURRENT == 2)); then
+      local -a add=('add:fetch a free font by its name, into theme/fonts/')
+      _describe -t commands 'command' add
+      return
+    fi
+    shift words
+    ((CURRENT--))
+    [[ $words[1] == add ]] && words[1]='font add'
+  fi
+
+  case $words[1] in
+    new)
+      _arguments -S $everywhere \
+        '--from=[the example to start from]:example:(blank linden quattro)' \
+        '1:folder of the new site:_files -/'
+      ;;
+    build | stop | status)
+      _arguments -S $everywhere
+      ;;
+    check)
+      _arguments -S $everywhere \
+        '--summary[also write summary.md, the line each page says about itself]'
+      ;;
+    preview)
+      _arguments -S $everywhere \
+        '--port=[the port it answers on, 8000 by default]:port: ' \
+        '--watch[build the site again at each save]'
+      ;;
+    rehearse)
+      _arguments -S $everywhere \
+        '--port=[where the local server answers, 8001 by default]:port: ' \
+        '--ftp-port=[where its FTP server answers, 2121 by default]:port: '
+      ;;
+    send)
+      _arguments -S $everywhere \
+        '--go[really send the site]'
+      ;;
+    copy)
+      _arguments -S $everywhere \
+        '1:folder the copy goes in:_files -/'
+      ;;
+    restore)
+      _arguments -S $everywhere \
+        '1:copy to put back:_files -g "*.zip(-.)"'
+      ;;
+    'font add')
+      _arguments -S $everywhere \
+        '--weights=[the weights to keep, such as 300,700]:weights: ' \
+        '(--no-italic)--italic[the italic ones too]' \
+        '(--italic)--no-italic[the upright ones alone]' \
+        "1:name of the font:_guard '^-*' 'name of the font'"
+      ;;
+  esac
+}
+
+_md2web "$@"
