@@ -169,20 +169,23 @@ Shared out: the main agent alone, a small jump in both repositories.
 For the client who adds French to a site made from Linden, and the designer
 who places its language menu: five things stop them or look broken today.
 
-1. **A list's piece anywhere on its line**: `<div>{{> language
+1. **A list's piece anywhere on its line**, delivered: `<div>{{> language
    page.languages}}</div>` puts the pieces in where they are written, instead
    of going out as it is. Alone on its line, nothing changes.
-2. **Curly apostrophes in titles**: `title: Banc d'entrée` reads as the text
-   does, in the `<h1>`, the lists, the menu and the page's `<title>`.
-3. **One build at a time**: `md2web build` while `preview --watch` rebuilds
-   says in plain words that a build is running, never a Node stack.
-4. **A build in one language**: every line it tells comes from the messages'
-   catalogue, in French or in English, never both.
-5. **"Add a language" in the client's guide**: what to write, in
+2. **Curly apostrophes in titles**, delivered: `title: Banc d'entrée` reads as
+   the text does, in the `<h1>`, the lists, the menu and the page's `<title>`;
+   so does every text of a header and of `site.md`.
+3. **One build at a time**, delivered: `md2web build` while `preview --watch`
+   rebuilds says in plain words that a build is running, never a Node stack,
+   and runs once the other ends.
+4. **A build in one language**, delivered: every line it tells comes from the
+   messages' catalogue, in French or in English, never both.
+5. **"Add a language" in the client's guide**, delivered: what to write, in
    `site.json`, `site.md` and a text (`+++ en`, `title_en`, `slug_en`), its
    example run by the guide's test.
 
-Then a patch release ready to tag, with its summary in `CHANGELOG.md`.
+Then a patch release ready to tag, with its summary in `CHANGELOG.md`:
+delivered, not tagged.
 
 Shared out: the main agent alone, small fixes in code it has already read.
 
@@ -231,6 +234,8 @@ its old address).
 Later:
 
 - An SPDX header (`GPL-3.0-or-later`) on every file, as md2pdf's carry.
+- A title that holds `<` goes out as a tag, in the `<h1>` and the `<title>`:
+  a header's text is written in the page unescaped.
 - Installed, the settings of a send (`SEND_URL`…) are typed in the
   environment, and a send without them ends on a Node stack: `deploy/targets.mk`
   and `deploy/.env` are make's, and the pinned host key is still made by hand.

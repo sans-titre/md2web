@@ -8,6 +8,22 @@ Each version opens on a short summary: the release page shows it.
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-12
+
+A site in two languages goes smoothly: the client's guide says how to add a
+language, and the language menu fits anywhere in the designer's HTML.
+
+- **Added**: "Add a language" in the client's guide.
+- **Fixed**: a list's piece sharing its line with other HTML
+  (`<div>{{> language page.languages}}</div>`) went out as it was written; it
+  is now put in there.
+- **Fixed**: the titles and the other texts of a header, and the site's own
+  words, kept their straight quotes and apostrophes; they are set in their
+  language's typography, as the texts are.
+- **Fixed**: a build started while another one ran, a preview that watches for
+  one, could stop on an error of Node; it now says so, and waits its turn.
+- **Fixed**: a build in French told some of its lines in English.
+
 ## [0.1.1] - 2026-12-09
 
 `md2web check` works once md2web is installed: the package carries the W3C's
