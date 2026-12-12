@@ -189,10 +189,33 @@ who places its language menu: seven things stop them or look broken today.
    never filled nor a reason to stop; a `<` in a page's first sentence is a `<`
    in its description.
 
-Then a patch release ready to tag, with its summary in `CHANGELOG.md`:
-delivered, not tagged.
+Its release is the next jump's.
 
 Shared out: the main agent alone, small fixes in code it has already read.
+
+## Jump: completion in the shell
+
+For whoever types `md2web` in a terminal and does not know its commands by
+heart: Tab says what can follow, in bash and in zsh. No release goes out
+without it.
+
+1. **What Tab gives**: the commands (`md2web pre` → `preview`, `font` →
+   `add`), the options of the command typed and of no other (`preview --` →
+   `--port`, `--watch`…), the examples after `new --from`, folders for `new`
+   and `copy`, the `.zip` files for `restore`. In zsh, a line says what each
+   command and option does.
+2. **Installed with the command**: by the package, in the folders both shells
+   read by themselves, nothing to set up; by `make install` too, which says
+   the line zsh needs.
+3. **Never behind the command**: one file per shell, written by hand as the
+   `man` page is; a test holds both to the commands and options the engine
+   reads, and runs them in a real bash and a real zsh.
+4. **v0.2.0 ready to tag**: a minor release, as it adds something; its
+   `CHANGELOG.md` section takes in the fixes written for 0.1.2.
+
+md2pdf's comes in a jump of its own.
+
+Shared out: the main agent alone, two short files and their tests.
 
 ## 1. Protect the engine
 
@@ -416,10 +439,6 @@ One at a time, tests green, never a rewrite from scratch.
 
 ## 4. Features, to choose from
 
-- **Completion in the shell**: the package installs `_md2web` in
-  `/usr/share/zsh/vendor-completions/` and its bash counterpart in
-  `/usr/share/bash-completion/completions/` (the commands, their options),
-  with md2pdf's (its ROADMAP, "Later"), in a minor release of each.
 - **Blog and feed**: dated collections, Atom. Kept for later.
 - **Periods**: a date that spans years (`2021-2022`, `2024-`), still sorted.
 - **Connections** ([`docs/are-na.md`](docs/are-na.md)): credit per image,
