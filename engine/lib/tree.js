@@ -22,6 +22,7 @@ import path from "node:path";
 import { homeFile } from "./content.js";
 import { fail } from "./designer.js";
 import { currentLanguage, localized, valueIn } from "./i18n.js";
+import { escapeAttr } from "./markdown.js";
 import { noting, refuse } from "./refusal.js";
 import { writeText } from "./text.js";
 
@@ -48,6 +49,21 @@ function valuesOf(fields, page, brick, uses, item) {
     else if (type === "entries" || type === "inverse")
       values[key] = page.linked[key].map((entry) => item(key)(entry));
   }
+  return values;
+}
+
+// The client's words among a brick's values, escaped: a header's text is text,
+// "<" and "&" included, never HTML. Last, once build.js has computed its own
+// from the words as they are written (./computed.js). In place: the values
+// and the items of their lists are this page's alone.
+function escapeWords(fields, values) {
+  const lists = ["entries"];
+  for (const [key, type] of Object.entries(fields)) {
+    if (type === "text") values[key] = escapeAttr(values[key]);
+    if (["entries", "inverse", "folder"].includes(type)) lists.push(key);
+  }
+  for (const key of new Set(lists))
+    for (const item of values[key] ?? []) item.title = escapeAttr(item.title);
   return values;
 }
 
@@ -253,7 +269,7 @@ function writeTree(
         ...valuesOf(fieldsOf(brick), page, theme.brick, uses, item),
         ...more(item),
       };
-      return theme.render(brick, computed(brick, values, page, lang));
+      return theme.render(brick, escapeWords(fieldsOf(brick), computed(brick, values, page, lang)));
     };
   // What the frame of a page is handed, with what build.js computes for it.
   // data: the page's read data, null for the 404.

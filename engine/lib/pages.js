@@ -68,7 +68,7 @@ function createPages({ paths, config, theme, send = false }) {
     return navLinks
       .map((link) => {
         const active = isCurrent(link, section) ? ' aria-current="page"' : "";
-        return `<a href="${link.href}"${active}>${localized(link.title)}</a>`;
+        return `<a href="${link.href}"${active}>${escapeAttr(localized(link.title))}</a>`;
       })
       .join("\n");
   }
@@ -80,6 +80,18 @@ function createPages({ paths, config, theme, send = false }) {
       title: localized(link.title),
       current: isCurrent(link, section) ? "page" : null,
     }));
+  // What the frame is handed, the client's words escaped: last, once build.js
+  // has computed its own from them as they are written (./tree.js). The menus
+  // hold the same links.
+  const escapeWords = (values) => {
+    const { page, site: words } = values;
+    for (const link of [...page.navigation, ...page.footerNavigation])
+      link.title = escapeAttr(link.title);
+    return {
+      ...values,
+      site: { ...words, title: escapeAttr(words.title), footer: escapeAttr(words.footer) },
+    };
+  };
   // Links as a list of one menu, or of none when there are no links: what a
   // piece puts its <nav> or its <ul> in for, and only for a menu that exists.
   const menuOf = (links) => (links.length ? [{ links }] : []);
@@ -253,7 +265,7 @@ function createPages({ paths, config, theme, send = false }) {
         const head = {
           page: {
             lang,
-            title: title ? `${title} — ${siteTitle}` : siteTitle,
+            title: escapeAttr(title ? `${title} — ${siteTitle}` : siteTitle),
             // Its own title, or the site's: what a share card says.
             name,
             description: escapeAttr(textIn(description, lang)),
@@ -285,29 +297,31 @@ function createPages({ paths, config, theme, send = false }) {
             data: structuredData ? structuredData(lang) : "",
           },
           // A list: the fonts preloaded. The bricks' CSS and JS.
-          site: { title: siteTitle, fonts, styles, script },
+          site: { title: escapeAttr(siteTitle), fonts, styles, script },
         };
         const frame = theme.render(
           theme.settings.frame,
-          frameValues(
-            {
-              page: {
-                lang,
-                // HTML: the nav, the current entry marked.
-                nav: navHtml(section),
-                // The same, and the footer's links, as lists of { url, title,
-                // current }; the menus, a list of one { links } or of none.
-                navigation,
-                footerNavigation,
-                navigationMenu: menuOf(navigation),
-                footerMenu: menuOf(footerNavigation),
-                content: main,
-                // A list: the page in each language, {{> language page.languages}}.
-                languages: languagesOf(urls, lang),
+          escapeWords(
+            frameValues(
+              {
+                page: {
+                  lang,
+                  // HTML: the nav, the current entry marked.
+                  nav: navHtml(section),
+                  // The same, and the footer's links, as lists of { url, title,
+                  // current }; the menus, a list of one { links } or of none.
+                  navigation,
+                  footerNavigation,
+                  navigationMenu: menuOf(navigation),
+                  footerMenu: menuOf(footerNavigation),
+                  content: main,
+                  // A list: the page in each language, {{> language page.languages}}.
+                  languages: languagesOf(urls, lang),
+                },
+                site: { title: siteTitle, footer: textIn(site.footer, lang) },
               },
-              site: { title: siteTitle, footer: textIn(site.footer, lang) },
-            },
-            lang,
+              lang,
+            ),
           ),
         );
         return writeDocument({

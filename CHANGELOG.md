@@ -20,6 +20,8 @@ language, and the language menu fits anywhere in the designer's HTML.
 - **Fixed**: the titles and the other texts of a header, and the site's own
   words, kept their straight quotes and apostrophes; they are set in their
   language's typography, as the texts are.
+- **Fixed**: a `<` or a `&` in a title, or in any text of a header and of
+  `content/site.md`, was read as HTML; it is shown as it was typed.
 - **Fixed**: a build started while another one ran, a preview that watches for
   one, could stop on an error of Node; it now says so, and waits its turn.
 - **Fixed**: a build in French told some of its lines in English.

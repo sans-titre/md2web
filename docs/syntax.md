@@ -68,7 +68,8 @@ people: claire-dubois, anna-berger
 
 - One `key: value` per line, and not YAML: the value is text, as written,
   quotes included; its field's type says how it is read, and a `text` is set
-  in its language's typography, as the text under the header is. The keys are the
+  in its language's typography, as the text under the header is, and shown as
+  text: a `<` or a `&` is that character, never HTML. The keys are the
   ones the page's brick declares (`brick.json`), and only those: any other
   line is refused with the form a line takes, so is a key given twice or
   left empty. Every declared key is required.

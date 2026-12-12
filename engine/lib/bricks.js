@@ -12,6 +12,7 @@ import { fail } from "./designer.js";
 import { readJson, readText } from "./files.js";
 import { rewrite, rewriteSheet } from "./fonts.js";
 import { currentLanguage, forLanguage, textIn } from "./i18n.js";
+import { escapeAttr } from "./markdown.js";
 import { ENGINE_BRICKS } from "./paths.js";
 import { stripCss, stripHtml, stripJs } from "./strip.js";
 
@@ -301,7 +302,10 @@ function loadBricks({ BRICKS }, fontUrls, frame, words = {}, engineWords = {}) {
     const lang = currentLanguage();
     const said = wordsOf(name);
     return forLanguage(texts.get(name), lang).replace(WORD, (_call, word) =>
-      textIn(replaced[word] ?? said[word], lang),
+      // The client's is text, the designer's may be HTML.
+      replaced[word] === undefined
+        ? textIn(said[word], lang)
+        : escapeAttr(textIn(replaced[word], lang)),
     );
   }
 

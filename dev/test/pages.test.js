@@ -306,6 +306,18 @@ describe("the nav as data, for a frame that writes its own", () => {
     );
   });
 
+  test("a title that holds < or & is text, in the head, the nav and the menus", () => {
+    const salt = { title: "Salt & <pepper>", segment: projects };
+    const shown = "Salt &amp; &lt;pepper>";
+    const { pages } = setup();
+    pages.nav([salt], [salt]);
+    pages.page([projects], { title: salt.title, content: () => "" });
+    const html = written(pages.finish())["en/projects.html"];
+    assert.ok(html.includes(`<title>${shown} — Studio</title>`));
+    assert.ok(html.includes(`<meta property="og:title" content="${shown}">`));
+    assert.equal(html.split(`<a href="/en/projects">${shown}</a>`).length - 1, 3);
+  });
+
   test("the footer's links are a list of their own", () => {
     assert.match(
       built([PROJECTS], [LEGAL])["en/projects.html"],

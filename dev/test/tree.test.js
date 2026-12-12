@@ -272,6 +272,8 @@ function written(node, { notFound, computed, engine = [], lists } = {}) {
     text: "<h1>{{title}}</h1>{{text}}",
     gallery: "<h1>{{title}}</h1>\n{{> item entries}}",
     item: "<i>{{slug}}</i>",
+    shown: "<h1>{{title}}</h1>\n{{> named entries}}",
+    named: "<b>{{title}}</b>",
     placed: "<i>{{slug}}:{{at}}</i>",
     showcase: "{{> placed works}}",
     index: "{{> full entries}}",
@@ -289,6 +291,7 @@ function written(node, { notFound, computed, engine = [], lists } = {}) {
     landing: { text: "markdown" },
     text: { title: "text", text: "markdown" },
     gallery: { title: "text" },
+    shown: { title: "text" },
     listing: { title: "text", text: "markdown" },
     project: { title: "text", year: "date", text: "markdown" },
     work: { title: "text", people: "entries" },
@@ -404,6 +407,22 @@ describe("writeTree", () => {
     assert.equal(project.page.slug, "a");
     assert.equal(project.lang, "en");
     assert.equal(project.values.title, "a");
+  });
+
+  test("a title that holds < or & is text, on its page and in a list; build.js reads it as written", () => {
+    const named = { ...entry("a"), title: "Salt & <pepper>" };
+    const folder = { ...TREE[1].collection, title: "A < B", entries: [named] };
+    /** @type {string[]} */
+    const read = [];
+    const computed = (_brick, values) => {
+      read.push(values.title);
+      return values;
+    };
+    const { calls } = written([{ ...TREE[1], list: "shown", collection: folder }], { computed });
+    const [list, page] = calls.slice(1).map((call) => render(call).html);
+    assert.equal(list, "<h1>A &lt; B</h1>\n<b>Salt &amp; &lt;pepper></b>");
+    assert.match(page, /^<h1>Salt &amp; &lt;pepper><\/h1>/);
+    assert.deepEqual(read, ["A < B", "Salt & <pepper>"]);
   });
 
   test("the frame of a page is handed what build.js computes for it, given the page", () => {

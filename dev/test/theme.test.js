@@ -541,6 +541,17 @@ describe("the theme's words", () => {
     );
   });
 
+  test("a word the client writes is text: its < and & are shown, never read as HTML", () => {
+    const loaded = theme(withWords({ projects: PROJECTS }));
+
+    loaded.useWords({ projects: { en: "Work", de: "Arbeit & <mehr>" } });
+
+    assert.equal(
+      inGerman(() => loaded.brick("landing")),
+      "<h2>Arbeit &amp; &lt;mehr></h2>\n",
+    );
+  });
+
   test("a word the theme does not have is refused, naming the file of the brick or of the piece that writes it", () => {
     refuses(() => theme(withWords({ projects: PROJECTS }, "<p>{{words.people}}</p>")), {
       message:
