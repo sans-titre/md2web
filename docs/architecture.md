@@ -401,8 +401,9 @@ flowchart LR
   hosts that refuse FTPS are reached).
 - **The site's own folder**, where the engine writes and nowhere else:
   `public/` (the build), `.cache/` (the converted images, the previews of
-  hosted videos, the table of addresses, and `preview.json`, the pid and port
-  of the preview) and `summary.md`.
+  hosted videos, the table of addresses, `preview.json`, the pid and port
+  of the preview, and `building`, the pid of the build that runs: a second one
+  waits for it) and `summary.md`.
 - **The preview's server**: `serve.js`, run by the bundled Node, detached,
   listening on this machine only (`127.0.0.1`), on port 8000 unless another is
   asked, until `md2web stop`.

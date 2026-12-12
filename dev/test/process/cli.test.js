@@ -458,6 +458,35 @@ describe("build", () => {
     assert.ok(fs.existsSync(path.join(own, "public", "sitemap.xml")));
   });
 
+  test("two builds at once: both end well", async () => {
+    const own = copySite();
+    const build = () =>
+      new Promise((resolve) => {
+        const child = spawn(process.execPath, [CLI, "build"], { cwd: own });
+        let said = "";
+        child.stdout.resume();
+        child.stderr.on("data", (chunk) => {
+          said += chunk;
+        });
+        child.on("close", (status) => resolve({ status, said }));
+      });
+    for (const { status, said } of await Promise.all([build(), build()]))
+      assert.equal(status, 0, said);
+    assert.ok(fs.existsSync(path.join(own, "public", "sitemap.xml")));
+  });
+
+  test("a site first in French is told everything in French", () => {
+    const own = copySite();
+    const settings = path.join(own, "site.json");
+    const site = JSON.parse(fs.readFileSync(settings, "utf8"));
+    fs.writeFileSync(settings, JSON.stringify({ ...site, languages: { fr: "fr_FR" } }));
+    // Its texts are in other languages, so it stops on them: what is told
+    // before is enough to read.
+    const built = run(own, [CLI, "build"], ENGLISH);
+    assert.match(built.stdout, /^Construction du site…\n {2}✓ fonts\/ \(\d+ fichiers/);
+    assert.doesNotMatch(built.stdout, /Building|files/);
+  });
+
   test("with --json: the lines of the build, then done, none of its progress", () => {
     const own = copySite();
     const built = run(own, [CLI, "build", "--json"]);

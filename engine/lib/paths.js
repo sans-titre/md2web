@@ -35,6 +35,7 @@ function sitePaths(root) {
     CACHE, // converted images and videos, kept between builds
     ROUTES: path.join(CACHE, "routes.json"), // the table of addresses the preview reads, not sent (./routes.js)
     PREVIEW: path.join(CACHE, "preview.json"), // the pid and port of the preview that runs (./preview.js)
+    BUILDING: path.join(CACHE, "building"), // the pid of the build that runs (./one-build.js)
     FONTS: path.join(THEME, "fonts"),
     FAVICON: path.join(THEME, "favicon.svg"), // the PNG fallback is rendered from it
     SHARE_CARD: path.join(THEME, "share-card.svg"), // the card a shared link shows, rasterized to public/share-card.png

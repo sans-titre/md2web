@@ -34,7 +34,7 @@ function loadTheme(paths) {
   // Before the bricks: they reference the fonts, and it is the hashed URLs
   // they have to carry.
   const fontUrls = copyFonts(FONTS, OUTPUT);
-  note(`  ✓ fonts/ (${fontUrls.size} files, content-addressed)`);
+  note(`  ✓ ${say("built-fonts", { count: fontUrls.size })}`);
 
   const bricks = loadBricks(paths, fontUrls, settings.frame, settings.words, engineWords());
   // Every brick the pages name is there.

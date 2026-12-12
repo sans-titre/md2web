@@ -14,6 +14,7 @@ import { htaccess } from "./htaccess.js";
 import { inLanguage, languageName, textIn } from "./i18n.js";
 import { llmsTxt } from "./llms.js";
 import { HTACCESS } from "./paths.js";
+import { say } from "./refusal.js";
 import { robotsTxt } from "./robots.js";
 import { routes } from "./routes.js";
 import { note } from "./tell.js";
@@ -117,7 +118,7 @@ function siteFiles({ paths, config, theme, indexedUrls, pages, link, llms }) {
     file: "robots.txt",
     bytes: robotsTxt({ base, allowAiTraining: site.allowAiTraining !== false }),
   });
-  note(`  ✓ robots.txt + sitemap.xml (${indexedUrls.length} pages)`);
+  note(`  ✓ ${say("built-sitemap", { count: indexedUrls.length })}`);
 
   // The server side of the URL contract. It has to be IN public/: a send
   // puts there what public/ holds, so leaving it out would leave the host

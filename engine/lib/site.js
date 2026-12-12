@@ -22,18 +22,19 @@
 import fs from "node:fs";
 import { createBuildContext } from "./build-context.js";
 import { createComputed } from "./computed.js";
-import { readConfig } from "./config.js";
+import { firstLanguage, readConfig } from "./config.js";
 import { createContent, reportMissingAlts, reportUnsent } from "./content.js";
 import { fail } from "./designer.js";
 import { structuredData } from "./jsonld.js";
 import { pageMarkdown } from "./llms.js";
+import { oneBuild } from "./one-build.js";
 import { writeFiles, writeRoutes } from "./output.js";
 import { createPages } from "./pages.js";
 import { sitePaths } from "./paths.js";
 import { createPieces } from "./pieces.js";
-import { namesFrom } from "./refusal.js";
+import { namesFrom, speak } from "./refusal.js";
 import { siteFiles } from "./site-files.js";
-import { note, tellAs } from "./tell.js";
+import { tellAs } from "./tell.js";
 import { loadTheme } from "./theme.js";
 import { readTree, writeTree } from "./tree.js";
 import { verify } from "./verify.js";
@@ -55,12 +56,13 @@ function prepare({
   tellAs({ json });
   const paths = sitePaths(root);
   const { OUTPUT } = paths;
+  speak(firstLanguage(paths));
+  oneBuild(paths);
   // public/ is emptied BEFORE reading content: reading already converts images
   // and writes into public/medias/ (see images.js), so it must not be wiped
   // afterwards.
   fs.rmSync(OUTPUT, { recursive: true, force: true });
   fs.mkdirSync(OUTPUT, { recursive: true });
-  note("Building site…");
 
   namesFrom(paths.ROOT);
   const config = readConfig(paths);

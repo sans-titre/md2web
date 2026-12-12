@@ -36,6 +36,7 @@ import path from "node:path";
 import { build } from "./action.js";
 import { firstLanguage } from "./config.js";
 import { speak } from "./refusal.js";
+import { alive, runs } from "./running.js";
 import { notDone, progress, done as told } from "./tell.js";
 import { watch } from "./watch.js";
 
@@ -71,29 +72,6 @@ function recorded({ PREVIEW }) {
   }
 }
 
-// A process of this user that lives: signal 0 sends nothing, it only asks. A
-// number held by another user's process is not our server.
-/** @param {number} pid */
-function alive(pid) {
-  try {
-    process.kill(pid, 0);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-// Whether the process is serve.js: Linux says what each process runs. Where
-// there is no /proc nothing can be told, and the answer of the port stands.
-/** @param {number} pid */
-function isServer(pid) {
-  try {
-    return fs.readFileSync(`/proc/${pid}/cmdline`, "utf8").includes(path.basename(SERVER));
-  } catch {
-    return !fs.existsSync("/proc");
-  }
-}
-
 // Whether something answers on the port, whatever it says: a page, a 404, a
 // 503 while no build has written the table yet. No keep-alive: nothing is
 // left open to hold the CLI up.
@@ -114,7 +92,7 @@ function answers(port) {
 /** @param {import("./paths.js").SitePaths} paths @returns {Server | null} */
 function served(paths) {
   const server = recorded(paths);
-  if (server && alive(server.pid) && isServer(server.pid)) return server;
+  if (server && alive(server.pid) && runs(server.pid, path.basename(SERVER))) return server;
   fs.rmSync(paths.PREVIEW, { force: true });
   return null;
 }

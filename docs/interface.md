@@ -50,7 +50,9 @@ built.
   the same four steps) when not, as lenient as a preview. What the build says
   of its own progress (`✓ /about`, `Done: 41 files`) is shown, since this is
   the designer's and the developer's command; `--verbose` adds the stack of a
-  designer's error. It ends on one line, `build-done`.
+  designer's error. It ends on one line, `build-done`. One build of a site
+  runs at a time, whoever starts it (a preview that watches, a send): the next
+  one says it waits (`build-waiting`), then runs.
 - **Check** (`node engine/cli.js check`, what `make validate` does): every page
   of `public/` through the W3C's validator, `vnu`, errors only. The build comes
   first: with no built site it says so (`check-no-site`) and starts nothing.

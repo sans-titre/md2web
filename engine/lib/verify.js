@@ -7,8 +7,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { fail } from "./designer.js";
 import { checkLinks } from "./links.js";
-import { once, place, refuse } from "./refusal.js";
+import { once, place, refuse, say } from "./refusal.js";
 import { note } from "./tell.js";
+
+// A size in bytes, as the summary shows it.
+const inKb = (bytes) => (bytes / 1024).toFixed(1);
 
 // Every file under folder: how many, how many bytes.
 function measure(folder) {
@@ -66,24 +69,28 @@ function verify(
       refuse("pages-too-heavy", {
         kb,
         items: overLimit.map(({ page, weight }) => ({
-          shown: `  ${page}: ${weight} KB`,
+          shown: `  ${say("page-weight", { page, weight })}`,
           page,
           weight,
         })),
       });
-    note(`  ✓ every page under ${kb} KB on a first visit`);
+    note(`  ✓ ${say("built-weight", { kb })}`);
   }
 
   const checked = checkLinks(OUTPUT, emittedUrls, drafts);
-  note(`  ✓ ${checked} internal links, none dead`);
+  note(`  ✓ ${say("built-links", { count: checked })}`);
 
   // Written with each page (./pages.js); said here, with the rest of the summary.
   note(
-    `  ✓ brotli: ${compressed.files} files, ${(compressed.raw / 1024).toFixed(1)} → ${(compressed.br / 1024).toFixed(1)} KB`,
+    `  ✓ ${say("built-brotli", {
+      count: compressed.files,
+      raw: inKb(compressed.raw),
+      compressed: inKb(compressed.br),
+    })}`,
   );
 
   const total = measure(OUTPUT);
-  note(`\nDone: ${total.files} files, ${(total.bytes / 1024).toFixed(1)} KB total.`);
+  note(`\n${say("built-total", { count: total.files, size: inKb(total.bytes) })}`);
 }
 
 export { verify };

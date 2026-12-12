@@ -19,6 +19,7 @@ import { brotli } from "./compress.js";
 import { bodyClass, writeDocument } from "./document.js";
 import { inLanguage, languageName, localized, textIn } from "./i18n.js";
 import { escapeAttr } from "./markdown.js";
+import { say } from "./refusal.js";
 import { note } from "./tell.js";
 import {
   isNotFound,
@@ -400,7 +401,7 @@ ${languages.map((lang) => `    <li><a href="${home(lang)}" hreflang="${lang}" la
 </html>
 `;
     emit(files, "index.html", html, { url: "/", weighed: false });
-    note("  ✓ / (the languages)");
+    note(`  ✓ / (${say("built-languages")})`);
   }
 
   // After the last page: every page is made, each link now has its page.
