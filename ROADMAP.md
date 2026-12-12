@@ -2,167 +2,13 @@
 
 What is left, at a high level: each line gets detailed and chosen in a work
 session. What is built is described in `docs/`, how it was built in the git
-history. Publication is far off, several large reworks come first.
+history.
 
 What decides above this file: `system-architecture.md` (how the client,
 the designer and the engine split the work), `md.md` (the Markdown of the
 ecosystem) and `md2web.md` (the client, the designer, the bricks), in
 `../../00-foundations/`. Where this file or
 `docs/` says otherwise, the foundations win and the doc is fixed.
-
-## Now: one name, installed and understood
-
-For whoever installs md2web and runs it from a terminal. With md2pdf's (its
-ROADMAP, "Now"), in this order, each on its branch:
-
-1. **One name**, delivered: md2web's code and docs name md2pdf alone.
-2. **Curly quotes**, delivered: the reader sets quotes and apostrophes in
-   the text's language, as it sets the non-breaking spaces
-   ([docs/reader.md](docs/reader.md)), and md2pdf pulls it.
-3. **A `.deb`**, delivered: `md2web` installed as md2pdf is, nothing else to
-   set up. The package is the engine: the official Node in `/usr/lib/md2web/`,
-   the engine and the examples beside it, a site's own `engine/` run when it
-   holds one; vips, avifenc, lftp, curl, bsdtar, ssh and sshpass are its
-   dependencies. Built in the build image and tested on clean Debian and
-   Ubuntu by the CI, published at a `v*` tag; `man md2web` and the README's
-   install ([docs/architecture.md](docs/architecture.md), "The installed
-   engine").
-4. **What lives on the machine**, delivered: the package, the tools Debian
-   supplies, a site's folder and its cache, the preview's server and its
-   port, the network a send and a video use, in `docs/architecture.md`
-   ("What an installed machine holds").
-
-## Jump: the docs, from a stranger's first page
-
-For whoever meets md2web with no one to ask. Tried from outside on the
-remote's `main`: the README's first line says "a static site generator", and
-its promises (Markdown, a theme, light pages, several languages) are every
-generator's; what no other refuses, a text outside the designer's
-declaration, comes much later. A plain `hello.md` reached its page in nine
-tries, the refusals clear and leading once a site existed: `make site` at the
-engine's root ended on "Invalid JSON… ENOENT", `make new-site` with no git
-identity stopped halfway then refused its own folder, the page asked for a
-`title:`, then refused its `# Hello`, the failed build leaving a page with
-two titles in `public/`.
-
-1. **The README, our way of working first**, delivered: short, in words a
-   stranger to technology follows; the promise, the three roles, one
-   refusal as the client reads it, one text for the web and print, a site
-   checked before it leaves, how to try it; what every generator says goes
-   to the developers' section at the end.
-2. **The client's guide**, delivered:
-   [docs/client-guide.md](docs/client-guide.md), a plain page, the answers
-   it gets, the page in the preview.
-3. **Nothing half done**, delivered for a new site: `md2web new` and `make
-   new-site` ask git who commits before they write, and say how to tell it.
-   A refused build still leaves its pages in `public/`: open, below.
-4. **The path pinned**, delivered: `dev/test/client-guide.test.js` runs the
-   guide's texts and the README's example, read from the files, through
-   their answers.
-
-## Jump: a font by its name
-
-For the designer who wants a free font, Inter say, and does not know what a
-`woff2` is: today they find the files, in the format each engine reads,
-write the `@font-face` and keep the licence, by hand. One command, the same
-in md2web and md2pdf, fetches it once from
-[Fontsource](https://fontsource.org/docs/api/font-id) (Google Fonts and
-other open fonts, each file pinned to a version) and puts it in the theme's
-or the template's folder, which keeps it for good: no network afterwards,
-the folder copied carries it, and a visitor never asks Google for it. The
-engine chooses the format (`woff2` for md2web, `ttf` for md2pdf); the
-designer never does. Every subset the font has is taken: a page loads only
-those it needs, a PDF embeds only the characters it prints. Each engine
-writes its command in its own language, the two alike by one spec
-([docs/font-add.md](docs/font-add.md)):
-past the font found, md2web keeps a file per subset, md2pdf merges them into
-one, as WeasyPrint mixes up the glyphs of a font split in two. In this order,
-each on its branch:
-
-1. **By its name**, delivered: `md2web font add Inter`
-   ([docs/cli.md](docs/cli.md), "Batch 8"), and `md2pdf font add Inter
-   --template poster`: the regular and the bold, upright and
-   italic, in the folder's `fonts/`, with the licence and the `@font-face` to
-   paste; a name Fontsource does not know, or a font whose licence does not
-   let it be embedded, refused in plain words. Of a font cut in subsets, the
-   engine preloads the latin file alone.
-2. **From an address**, delivered: the address fonts.google.com
-   gives (`…/css2?family=Inter:wght@400;700`) is read for the family and the
-   variants it chose, several `family=` being several fonts, each added; the
-   address itself is kept nowhere, and one of another host is refused.
-3. **The variants chosen in a list**, delivered: in a terminal,
-   for a name alone, the family's variants listed, numbered, upright then
-   italic, to pick by their numbers (Enter alone keeps the regular and the
-   bold); `--weights 300,700` and `--italic` / `--no-italic`, or an interface
-   (never asked, with `--json`), give them instead.
-
-Shared out: the main agent writes the spec, in md2web's `docs/` (Draft);
-then one subagent on Sonnet per engine and per step, from that spec; the
-main agent reviews.
-
-## Jump: tests a laptop runs
-
-For the developer on a laptop with little memory: `make -C dev unit` took
-a minute alone, several on a busy machine, so the loop of work was slow and
-two suites at once froze the machine; its memory, measured, was not the
-cause. Measured: most of the unit tests' time is spent
-in builds of a copied example whose image cache starts empty (a build with a
-warm cache is many times faster); the engine run as a process costs little
-beside that.
-The rules: [docs/tests.md](docs/tests.md) (Draft).
-
-1. **Unit tests in seconds**, delivered: the CLI's tests and the client's
-   guide are in `dev/test/process/`, run by `make -C dev integration` after
-   the examples, without the coverage; what they left uncovered (`action`,
-   `building`, `preview`, `publish`, `rehearse`, `validate`, `tools`) is
-   covered in unit with fakes, the coverage floor kept.
-2. **One cold build per file**, delivered: a test file that builds does it
-   once in its `before`, and its copies carry the warm `.cache/`.
-3. **A ceiling on parallel files**, measured: none is needed, Node's own
-   default is the fastest and stays far below a laptop's memory;
-   `TEST_CONCURRENCY` lowers it.
-4. **Which suite when**, delivered, in `.github/CONTRIBUTING.md`: `TESTS=`
-   while working, `make -C dev test` before a merge, the package in CI.
-
-Shared out: the main agent writes the rules (Draft) and measures before and
-after; one subagent on Sonnet, then the same for md2pdf, never at once.
-
-## Jump: tests from real cases
-
-For whoever reads or changes a test: they should say what a person does,
-not every path of the code. A coverage floor of 99 % (no one's decision:
-an agent set it at the figure it had reached) made each defensive branch a
-test: `font add` has some fifty tests for a dozen cases a designer meets.
-The angle: [docs/tests.md](docs/tests.md), "The angle of a test".
-
-1. **No floor**, delivered: `make unit` reports the coverage, read against Google's
-   benchmarks, and stops on none.
-2. **The largest test files rewritten from that angle**, delivered:
-   `font-add`, `theme`, `reader-read`; the cases a person meets and the guards against
-   harm kept, each named in a person's words.
-3. **The angle in `.github/CONTRIBUTING.md`**, delivered, where a contributor reads
-   how to test.
-
-Shared out: the main agent wrote the angle; one subagent on Sonnet per
-repository, md2web then md2pdf, one test file at a time; the main agent
-reviews what each removed.
-
-## Jump: a first public release
-
-For whoever gets the link of a release page and installs md2web from it, with
-no one to ask: the page says in a few lines what md2web is and does, then how
-to install it; the trials that led there stay in git.
-
-1. **The CI green**, delivered, as it is.
-2. **A release note read in a minute**, delivered: each version
-   of `CHANGELOG.md` opens on a short summary for whoever installs it; the
-   release page shows that summary and the install, never a list of
-   commits. A tag with no section of its own in the changelog is refused
-   before anything is built.
-3. **v0.1.0**, delivered: md2web's first release, and its `CHANGELOG.md`.
-4. **Public**, delivered, then tagged.
-
-Shared out: the main agent alone, a small jump in both repositories.
 
 ## 1. Protect the engine
 
@@ -400,7 +246,7 @@ One at a time, tests green, never a rewrite from scratch.
 
 ## 5. After publication
 
-The repository is public from its first release (above), with no audit first.
+The repository is public from its first release, with no audit first.
 
 - `.editorconfig`.
 - The private site consumes the generator; its signature feature moves to its

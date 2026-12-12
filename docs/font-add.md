@@ -1,6 +1,3 @@
-**Draft** — the spec of `font add`, for md2web and md2pdf; the ROADMAP's
-jump "a font by its name" says why and in what order.
-
 # A font by its name
 
 A designer wants a free font and should not have to know what a `woff2` is.
