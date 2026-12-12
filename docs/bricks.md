@@ -267,8 +267,8 @@ written with no indentation of its own, wherever it ends up.
 
 ### A brick inside another, two ways
 
-- `{{> name list}}`, alone on its line, puts the piece `name` once per item of
-  `list`, each item being that piece's values:
+- `{{> name list}}` puts the piece `name` once per item of `list`, where it is
+  written, each item being that piece's values:
 
   ```html
   <ul class="entries">

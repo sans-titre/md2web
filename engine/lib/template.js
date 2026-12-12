@@ -2,9 +2,10 @@
  * {{key.part}} with that part of it ({{image.src}}). A forgotten key fails
  * the build instead of shipping an empty hole.
  *
- * One brick inside another: {{> name list}}, alone on its line, puts the
- * piece name once per item of the value list, each item being that piece's
- * values (Mustache's sections, Handlebars' each). {{> name key="value"}} is
+ * One brick inside another: {{> name list}} puts the piece name once per item
+ * of the value list, each item being that piece's values (Mustache's sections,
+ * Handlebars' each), one under the other, at the indentation of the line it is
+ * written in, alone there or among other HTML. {{> name key="value"}} is
  * another thing, resolved once when the theme is loaded (./bricks.js). An
  * item of a list may carry, under the symbol AROUND, a function that wraps the
  * piece once it is written (an image that is a link, in a group: the engine's
@@ -26,6 +27,8 @@
  * A {{key}} in the middle of a line is put in as it is. */
 
 const EACH = /^([ \t]*)\{\{>\s*([\w-]+)\s+([\w.]+)\s*\}\}[ \t]*(\r?\n|$)/gm;
+const EACH_AMONG = /^.*\{\{>\s*[\w-]+\s+[\w.]+\s*\}\}.*$/gm;
+const EACH_CALL = /\{\{>\s*([\w-]+)\s+([\w.]+)\s*\}\}/g;
 const ATTRIBUTE = /(\s+)([\w:-]+)="([^"]*\{\{[\w.]+\}\}[^"]*)"/g;
 const LINE = /^.*\{\{[\w.]+\}\}.*(?:\r?\n|$)/gm;
 const STANDALONE = /^([ \t]*)\{\{([\w.]+)\}\}[ \t]*(\r?\n|$)/gm;
@@ -76,37 +79,48 @@ function render(template, values, piece) {
   };
   // Whether a text holds a {{key}} that is null, a value not there.
   const absent = (text) => [...text.matchAll(INLINE)].some(([, key]) => found(key) === null);
-  return template
-    .replace(EACH, (_line, indent, name, key, newline) => {
-      const items = found(key);
-      if (!Array.isArray(items))
-        throw new Error(`template: {{> ${name} ${key}}}, but ${key} is not a list`);
-      if (!piece) throw new Error(`template: {{> ${name} ${key}}}, but no piece to put in`);
-      const text = items
-        .map((item) => {
-          let html;
-          try {
-            html = render(piece(name), item, piece).trimEnd();
-          } catch (error) {
-            if (error instanceof MissingValue && !error.piece) error.piece = name;
-            throw error;
-          }
-          return item[AROUND] ? item[AROUND](html) : html;
-        })
-        .join("\n");
-      return line(text, indent, newline);
-    })
-    .replace(ATTRIBUTE, (_attribute, space, name, text) => {
-      if (absent(text)) return "";
-      const shown = text.replace(INLINE, (_m, key) => value(key)).trim();
-      return name === "class" && !shown ? "" : `${space}${name}="${shown}"`;
-    })
-    .replace(LINE, (whole) => (absent(whole) ? "" : whole))
-    .replace(STANDALONE, (_line, indent, key, newline) =>
-      // Blank lines around a multi-line value are not part of it.
-      line(value(key).replace(/^\n+/, "").trimEnd(), indent, newline),
-    )
-    .replace(INLINE, (_match, key) => value(key));
+  // The piece `name`, once per item of the list `key`.
+  const each = (name, key) => {
+    const items = found(key);
+    if (!Array.isArray(items))
+      throw new Error(`template: {{> ${name} ${key}}}, but ${key} is not a list`);
+    if (!piece) throw new Error(`template: {{> ${name} ${key}}}, but no piece to put in`);
+    return items
+      .map((item) => {
+        let html;
+        try {
+          html = render(piece(name), item, piece).trimEnd();
+        } catch (error) {
+          if (error instanceof MissingValue && !error.piece) error.piece = name;
+          throw error;
+        }
+        return item[AROUND] ? item[AROUND](html) : html;
+      })
+      .join("\n");
+  };
+  return (
+    template
+      .replace(EACH, (_line, indent, name, key, newline) => line(each(name, key), indent, newline))
+      .replace(ATTRIBUTE, (_attribute, space, name, text) => {
+        if (absent(text)) return "";
+        const shown = text.replace(INLINE, (_m, key) => value(key)).trim();
+        return name === "class" && !shown ? "" : `${space}${name}="${shown}"`;
+      })
+      .replace(LINE, (whole) => (absent(whole) ? "" : whole))
+      // After the lines a null takes away: the pieces make several lines of one,
+      // and it goes whole or not at all.
+      .replace(EACH_AMONG, (whole) => {
+        const [indent] = whole.match(/^[ \t]*/) ?? [""];
+        return whole.replace(EACH_CALL, (_call, name, key) =>
+          indented(each(name, key), indent).slice(indent.length),
+        );
+      })
+      .replace(STANDALONE, (_line, indent, key, newline) =>
+        // Blank lines around a multi-line value are not part of it.
+        line(value(key).replace(/^\n+/, "").trimEnd(), indent, newline),
+      )
+      .replace(INLINE, (_match, key) => value(key))
+  );
 }
 
 export { AROUND, indented, MissingValue, render };

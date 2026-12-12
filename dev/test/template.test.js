@@ -62,6 +62,27 @@ describe("render, a piece per item of a list", () => {
     );
   });
 
+  test("among other HTML on its line, the pieces go where they are written", () => {
+    assert.equal(
+      render("  <p>In: {{> item languages}}.</p>\n", { languages }, piece),
+      '  <p>In: <li><a href="/en">English</a></li>\n  <li><a href="/de">Deutsch</a></li>.</p>\n',
+    );
+  });
+
+  test("among other HTML, an empty list leaves its line", () => {
+    assert.equal(
+      render("<div>{{> item languages}}</div>\n", { languages: [] }, piece),
+      "<div></div>\n",
+    );
+  });
+
+  test("a null beside the pieces takes the whole line away, every piece with it", () => {
+    assert.equal(
+      render("<p>{{note}} {{> item languages}}</p>\n<hr>\n", { languages, note: null }, piece),
+      "<hr>\n",
+    );
+  });
+
   test("a value that is not a list fails, and so does a piece with no pieces to take it from", () => {
     refuses(() => render("{{> item languages}}", { languages: "English" }, piece));
     refuses(() => render("{{> item languages}}", { languages }));
