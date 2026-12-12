@@ -82,7 +82,49 @@ content/hello.md, line 11: "::: map" does not exist. Possible: hours, right.
 
 What each block is for, ask your designer once; md2web tells you the rest.
 
-## 5. Send it, keep a copy
+## 5. Add a language
+
+Your designer adds it to `site.json`, after the one your texts are in:
+
+```json
+"languages": { "en": "en_GB", "fr": "fr_FR" }
+```
+
+The first language is the one a text is written in with nothing said: put
+`fr` first, and your English texts are taken for French ones.
+
+In each page, a line of the header takes the language's letters, `title_fr`,
+and the text goes on under a line `+++ fr`:
+
+```markdown
+---
+title: Hello
+title_fr: Bonjour
+slug_fr: bonjour
+---
+
+My first page.
+
++++ fr
+
+Ma première page.
+```
+
+Every address now starts with its language, `/en/hello`, and the old ones lead
+there. `slug_fr` is the page's in French, `/fr/bonjour`; without it, the
+address keeps the file's name. The site's own words, in `content/site.md`, are
+translated the same way: `tagline_fr: …`, `footer_fr: …`.
+
+`md2web preview` lists what is left to translate, and shows it in the first
+language until then; a send waits for all of it:
+
+```
+content/site.md → fr: title, author, tagline, city, description, footer, llmsIntro
+```
+
+The menu that leads from one language to the other is your designer's.
+
+## 6. Send it, keep a copy
 
 - `md2web send` says what would change online, and sends nothing;
   `md2web send --go` sends it. Your designer sets up the address of your

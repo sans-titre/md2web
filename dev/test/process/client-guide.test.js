@@ -88,6 +88,28 @@ describe("the client's first page, as the guide writes it", () => {
   });
 });
 
+describe("a language added, as the guide writes it", () => {
+  const blocks = blocksOf("## 5. Add a language");
+  const of = (wanted) => blocks.find(({ lang }) => lang === wanted)?.text.trim() ?? "";
+
+  test("the page is in both languages, and what is left to translate is told", () => {
+    const settings = path.join(site, "site.json");
+    const before = fs.readFileSync(settings, "utf8");
+    const { languages } = JSON.parse(`{${of("json")}}`);
+    fs.writeFileSync(settings, JSON.stringify({ ...JSON.parse(before), languages }));
+    try {
+      const built = build(of("markdown"));
+      assert.equal(built.status, 0, built.said);
+      assert.ok(built.said.includes(of("")), built.said);
+      const shown = (file) => fs.readFileSync(path.join(site, "public", file), "utf8");
+      assert.match(shown("en/hello.html"), /<h1>Hello<\/h1>[\s\S]*<p>My first page\.<\/p>/);
+      assert.match(shown("fr/bonjour.html"), /<h1>Bonjour<\/h1>[\s\S]*<p>Ma première page\.<\/p>/);
+    } finally {
+      fs.writeFileSync(settings, before);
+    }
+  });
+});
+
 describe("a block the designer did not declare, as the guide writes it", () => {
   test("refused, with the blocks there are", () => {
     const [answer] = blocksOf("## 4. What your designer allows").map(({ text }) => text.trim());
