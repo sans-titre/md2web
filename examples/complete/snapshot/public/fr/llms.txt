@@ -1,8 +1,8 @@
 # Studio Quattro
 
-> Studio Quattro — un studio de design fictif, et le site d'exemple livré avec le moteur.
+> Studio Quattro — un studio de design fictif, et le site d’exemple livré avec le moteur.
 
-Un studio de design fictif, en anglais, allemand, français et italien. Chaque lien ci-dessous mène à la version Markdown d'une page de ce site.
+Un studio de design fictif, en anglais, allemand, français et italien. Chaque lien ci-dessous mène à la version Markdown d’une page de ce site.
 
 - [English](https://example.org/llms.txt)
 - [Deutsch](https://example.org/de/llms.txt)

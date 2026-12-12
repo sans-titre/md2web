@@ -84,6 +84,14 @@ describe("readEntry", () => {
     ]);
   });
 
+  test("a title is set in its language's typography, as the text is", () => {
+    const entry = read(
+      "night-lines",
+      nightLines.replace("Night Lines", 'The night\'s "lines"').replace("Nachtlinien", '"Nacht"'),
+    );
+    assert.deepEqual(entry.title, { en: "The night’s “lines”", de: "„Nacht“" });
+  });
+
   test("a title with no translation is the same in every language", () => {
     const plain = nightLines.replace("title_de: Nachtlinien\n", "");
     assert.equal(read("night-lines", plain).title, "Night Lines");
@@ -113,12 +121,12 @@ const plain =
   "---\ntitle: Night Lines\ntitle_de: Nachtlinien\nslug_de: nachtlinien\n---\n\nA text.\n";
 
 describe("readEntry, a header's values", () => {
-  test("a value is text as written: a number stays one, quotes stay", () => {
+  test("a value is text, never YAML: a number stays one, quotes are shown", () => {
     const text = nightLines
       .replace("title: Night Lines", 'title: "2046"')
       .replace("title_de: Nachtlinien", "title_de: 2046");
     const entry = read("night-lines", text);
-    assert.deepEqual(entry.title, { en: '"2046"', de: "2046" });
+    assert.deepEqual(entry.title, { en: "“2046”", de: "2046" });
   });
 });
 

@@ -67,7 +67,8 @@ people: claire-dubois, anna-berger
 ```
 
 - One `key: value` per line, and not YAML: the value is text, as written,
-  quotes included; its field's type says how it is read. The keys are the
+  quotes included; its field's type says how it is read, and a `text` is set
+  in its language's typography, as the text under the header is. The keys are the
   ones the page's brick declares (`brick.json`), and only those: any other
   line is refused with the form a line takes, so is a key given twice or
   left empty. Every declared key is required.
@@ -175,7 +176,7 @@ writes in the plain text editor of their system.
 
 | # | Question | Decision |
 |---|---|---|
-| A | The header's language | **Decided.** Not YAML: one rule, `key: value` on one line. The value is shown as written, quotes included; nothing is guessed, the field's type (date, image…) says how it is read. Anything else is refused with a message that shows a correct line. |
+| A | The header's language | **Decided.** Not YAML: one rule, `key: value` on one line. The value is text, quotes included, a `text` set in its language's typography; nothing is guessed, the field's type (date, image…) says how it is read. Anything else is refused with a message that shows a correct line. |
 | B | Translating the header | **Decided.** All the languages of a page stay in one file: one file per language would multiply the files of the tree the client opens, which `md2web.md` makes the site's structure, and spread a page over several places. The header keeps `key_xx`: one line per value, what a form maps to one field. |
 | C | Translating the text | **Decided.** Keep `+++ xx`. Inside a code block it is text shown as written, so a page can explain the syntax. |
 | D | A missing translation | **Decided.** A send is refused while a translation is missing, a field (`title_it`) or a text (`+++ it`), in plain words: *Night Lines: the Italian text is missing.* A preview builds anyway, the first language in place of what is missing, and says so beside the pages, never on them (an unknown designer's layout must not break, and a preview shows the page as it will be): a list in plain words after each preview, in the client's language (`engine/messages/`), each line naming the page, its file and what is missing, and the same list readable by an interface. The engine never writes into the client's files, and the designer writes nothing for it. A name the same in every language is written in each (`title_it: Anna Berger`), in `content/site.md` too (`footer_it: Studio Quattro © 2026`). |

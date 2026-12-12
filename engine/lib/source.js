@@ -27,7 +27,14 @@
  */
 
 import path from "node:path";
-import { codeLines, header, modifiers, modifierWords, readYear } from "../../reader/index.js";
+import {
+  codeLines,
+  header,
+  modifiers,
+  modifierWords,
+  readYear,
+  typeset,
+} from "../../reader/index.js";
 import { fail } from "./designer.js";
 import { readText } from "./files.js";
 import { languages, splitLanguages } from "./i18n.js";
@@ -38,15 +45,17 @@ import { SLUG } from "./urls.js";
 
 // A translated field from the frontmatter: "key" in the first language,
 // "key_de"… in the others. No variant → a plain string; a missing one shows
-// the first's (./i18n.js), and is a translation missing (readEntry).
+// the first's (./i18n.js), and is a translation missing (readEntry). Each is
+// set in its language's typography, as the text under the header is.
 function field(meta, key) {
   if (meta[key] === undefined) return undefined;
   const [first, ...others] = languages();
   const variants = others.filter((lang) => meta[`${key}_${lang}`] !== undefined);
-  if (!variants.length) return meta[key];
+  const set = (name, lang) => typeset(String(meta[name]), lang);
+  if (!variants.length) return set(key, first);
   return Object.fromEntries([
-    [first, meta[key]],
-    ...variants.map((lang) => [lang, meta[`${key}_${lang}`]]),
+    [first, set(key, first)],
+    ...variants.map((lang) => [lang, set(`${key}_${lang}`, lang)]),
   ]);
 }
 
