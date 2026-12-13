@@ -8,6 +8,8 @@ Each version opens on a short summary: the release page shows it.
 
 ## [Unreleased]
 
+## [0.3.0]
+
 A site is sent with `md2web` alone: the first `md2web send` asks where it goes,
 keeps it, and no file has to be written by hand.
 
