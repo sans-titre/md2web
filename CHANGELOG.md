@@ -4,11 +4,12 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-Each version opens on a short summary: the release page shows it.
+Each version opens on a short summary: the release page shows it. No dates here:
+a version's is its tag's, in git.
 
 ## [Unreleased]
 
-## [0.2.0] - 2026-12-13
+## [0.2.0]
 
 Tab completes `md2web` in bash and in zsh, and a site in two languages goes
 smoothly: the client's guide says how to add a language, and the language menu
@@ -42,7 +43,7 @@ fits anywhere in the designer's HTML.
   one, could stop on an error of Node; it now says so, and waits its turn.
 - **Fixed**: a build in French told some of its lines in English.
 
-## [0.1.1] - 2026-12-09
+## [0.1.1]
 
 `md2web check` works once md2web is installed: the package carries the W3C's
 validator, and installs the Java it runs on.
@@ -51,7 +52,7 @@ validator, and installs the Java it runs on.
   validator is now in the package, the same as the one a site is checked with
   in Docker; without Java, `check` says so, as it says any missing tool.
 
-## [0.1.0] - 2026-12-08
+## [0.1.0]
 
 md2web turns plain texts into a light website. The designer declares what a
 text may hold beyond plain writing and draws it in CSS; the client writes,
