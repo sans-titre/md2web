@@ -8,6 +8,23 @@ Each version opens on a short summary: the release page shows it.
 
 ## [Unreleased]
 
+A site is sent with `md2web` alone: the first `md2web send` asks where it goes,
+keeps it, and no file has to be written by hand.
+
+- **Added**: `md2web send` asks, at a terminal, for the address, the folder, the
+  login and the password it does not find in `deploy/.env`, and keeps them
+  there, readable by their owner alone. The first time it only says what it
+  would send and remove, `--go` or not.
+- **Added**: over sftp, a server met for the first time shows its key's
+  fingerprint and is trusted on a yes; one that shows another key later is sent
+  nothing, and why is told.
+- **Changed**: `make deploy production` reads the same `deploy/.env`, now with
+  `URL_production` and `TARGET_production`; `deploy/targets.mk` is no longer
+  read. A password is taken as it is typed: a `$$` written for make is now two
+  `$`.
+- **Fixed**: a password with a space, a quote or a `;` did not reach the host as
+  it was.
+
 ## [0.2.0]
 
 Tab completes `md2web` in bash and in zsh, and a site in two languages goes

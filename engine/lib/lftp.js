@@ -21,6 +21,9 @@ const NO_FOLDER = 3;
 // A word as lftp reads it.
 const quoted = (word) => `"${word.replace(/["\\]/g, "\\$&")}"`;
 
+/** @param {{ url: string }} host */
+const isSftp = ({ url }) => url.toLowerCase().startsWith("sftp://");
+
 // What both sessions start with: the settings, the login, the folder.
 /** @param {{ url: string, user: string, password: string, target: string, verifyCertificate: boolean }} host */
 function opening(host) {
@@ -31,14 +34,13 @@ function opening(host) {
     "set ftp:ssl-protect-data true",
     `set ssl:verify-certificate ${host.verifyCertificate ? "yes" : "no"}`,
     // ssh takes a password from a terminal only: sshpass hands it over, from
-    // the SSHPASS variable. The host's key is the one pinned in
-    // deploy/known_hosts: a throwaway container remembers no host, so trusting
-    // one on first contact would protect against nothing.
+    // the SSHPASS variable. The host's key is the one kept in
+    // deploy/known_hosts (./host.js), never one ssh takes on first contact.
     "set sftp:connect-program 'sshpass -e ssh -a -x -o StrictHostKeyChecking=yes -o UserKnownHostsFile=deploy/known_hosts'",
     "set net:max-retries 5",
     "set net:reconnect-interval-base 1",
     "set xfer:use-temp-file true",
-    `open -u ${host.user},${host.url.startsWith("sftp://") ? "" : host.password} ${host.url}`,
+    `open -u ${quoted(`${host.user},${isSftp(host) ? "" : host.password}`)} ${quoted(host.url)}`,
     `cd ${quoted(host.target)} || exit ${NO_FOLDER}`,
   ];
 }

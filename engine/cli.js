@@ -32,6 +32,7 @@ import { building } from "./lib/building.js";
 import { copy, restore } from "./lib/copy.js";
 import { fontAdd } from "./lib/font-add.js";
 import { helpOutcome, wrongUseOutcome } from "./lib/help.js";
+import { knownHost } from "./lib/host.js";
 import { systemLanguage } from "./lib/language.js";
 import { newSite } from "./lib/new-site.js";
 import { sitePaths } from "./lib/paths.js";
@@ -104,9 +105,10 @@ tellAs({ json });
 const ask = process.stdin.isTTY && !json ? terminalAsk : undefined;
 const paths = sitePaths(cwd);
 
-// Where a send goes is handed over in the environment (lib/publish.js); the
-// rehearsal's is the local server, which asks for nothing more.
-const address = name === "send" ? process.env.SEND_URL : undefined;
+// Where a send goes decides the tools it needs; when it is still to be asked,
+// the send looks for them itself (lib/publish.js). The rehearsal's is the
+// local server, which asks for nothing more.
+const address = name === "send" ? knownHost(paths).known.url : undefined;
 if (!check(name, { paths, address })) process.exit(2);
 
 // A preview that watches answers once it stops: the rest, at once.

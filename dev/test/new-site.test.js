@@ -42,11 +42,10 @@ function md2web({ checkout = true } = {}) {
     write(path.join(example, ".gitignore"), "/public/\n");
     write(path.join(example, "content", "home.md"), `---\ntitle: ${folder}\n---\n`);
     write(path.join(example, "theme", "style.css"), "body {}\n");
-    write(path.join(example, "deploy", "targets.example.mk"), "# where\n");
     // Not part of a new site: the example's own, or left by a build.
     write(path.join(example, "snapshot", "files.txt"), "index.html\n");
     write(path.join(example, "public", "index.html"), "<p>built</p>\n");
-    write(path.join(example, "deploy", "targets.mk"), "SECRET := x\n");
+    write(path.join(example, "deploy", ".env"), "SECRET=x\n");
   }
   write(path.join(root, "engine", "cli.js"), "// the engine\n");
   write(path.join(root, "reader", "index.js"), "// the reader\n");
@@ -55,7 +54,7 @@ function md2web({ checkout = true } = {}) {
 
 // The files `git ls-files` names in `folder`, for the paths asked: all but
 // what the example does not track.
-const UNTRACKED = ["public", "deploy/targets.mk"];
+const UNTRACKED = ["public", "deploy/.env"];
 /** @param {string} folder @param {string[]} paths @returns {string[]} */
 function tracked(folder, paths) {
   const all = fs
@@ -143,7 +142,6 @@ describe("a new site, with git told what to do (md2web's checkout)", () => {
       "Makefile",
       "build.js",
       "content/home.md",
-      "deploy/targets.example.mk",
       "site.json",
       "theme/style.css",
     ]);

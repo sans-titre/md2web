@@ -21,8 +21,10 @@
  *   planned     a dry run: what a send would send and remove, nothing done;
  *   other-site  the folder is another site's, nothing was sent; site is
  *               that site's address;
- *   no-access   the host turned the session down: the login, the host's key
- *               or the folder is not what it expects. Not the client's to fix;
+ *   no-access   the host turned the session down: the login or the folder is
+ *               not what it expects;
+ *   other-key   the server's key is not the one kept in deploy/known_hosts:
+ *               a host that changed it, or another server in its place;
  *   failed      anything else, the connection first: worth another try. */
 
 import { spawnSync } from "node:child_process";
@@ -39,6 +41,7 @@ import { progress, toolOutput } from "./tell.js";
  *   | { outcome: "planned", sent: number, removed: number, gone: string[] }
  *   | { outcome: "other-site", site: string }
  *   | { outcome: "no-access" }
+ *   | { outcome: "other-key" }
  *   | { outcome: "failed" }} Outcome
  */
 
@@ -47,10 +50,10 @@ const BEFORE = "before.json";
 const AFTER = "after.json";
 
 // What lftp says when it cannot enter the target folder, in its own words:
-// the login is refused (ftp, then ssh), the folder is not there, the host's
-// key is not the one pinned.
-const NO_ACCESS =
-  /^cd: .*(Login failed|Permission denied|Access failed|Host key verification failed)/m;
+// the login is refused (ftp, then ssh), the folder is not there; apart, the
+// server's key is not the one kept.
+const NO_ACCESS = /^cd: .*(Login failed|Permission denied|Access failed)/m;
+const OTHER_KEY = /^cd: .*Host key verification failed/m;
 
 // One session; → whether it went to its end, and what lftp said of a failure.
 function lftp(script, host, verbose) {
@@ -67,7 +70,11 @@ function lftp(script, host, verbose) {
 
 /** @returns {Outcome} */
 const turnedDown = (session) => ({
-  outcome: NO_ACCESS.test(session.stderr) ? "no-access" : "failed",
+  outcome: OTHER_KEY.test(session.stderr)
+    ? "other-key"
+    : NO_ACCESS.test(session.stderr)
+      ? "no-access"
+      : "failed",
 });
 
 /**

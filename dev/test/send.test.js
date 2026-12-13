@@ -198,7 +198,7 @@ process.exit(stops === "halfway" ? 1 : 0);
     [
       "a host whose key is not the one pinned",
       "at the door|cd: Fatal error: Host key verification failed.",
-      { outcome: "no-access" },
+      { outcome: "other-key" },
     ],
   ];
 

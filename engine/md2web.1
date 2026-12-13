@@ -82,6 +82,8 @@ What sending the site to its host would change: how many files would be sent
 and removed.
 Nothing is sent without
 .BR \-\-go .
+The first time, at a terminal, it asks where the site goes and keeps it in
+.IR deploy/.env .
 .TP
 .BI copy " folder"
 The content kept as a .zip in
@@ -146,7 +148,12 @@ Set: the engine of a checkout's install runs on this machine, never in Docker.
 .BR SEND_URL ", " SEND_TARGET ", " SEND_USER ", " SEND_PASSWORD
 Where
 .B send
-goes, and as whom: never on the command line.
+goes, and as whom, instead of what
+.I deploy/.env
+says: never on the command line.
+.TP
+.B SEND_KEY
+The fingerprint of the server's key, accepted beforehand over sftp.
 .SH EXIT STATUS
 .TP
 .B 0

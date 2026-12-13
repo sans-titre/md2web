@@ -17,7 +17,7 @@
 .PHONY: new-site
 
 # What a new site is made of, as git tracks it in the example.
-NEW_SITE_FILES := build.js Makefile site.json .gitignore content theme deploy/targets.example.mk
+NEW_SITE_FILES := build.js Makefile site.json .gitignore content theme
 # The folders a site holds as subtrees, each pulled from the branch of its
 # history alone, <folder>-split (engine/make/subtree.mk keeps them up to date).
 # Not dev/: it tests the engine, and stays in md2web.

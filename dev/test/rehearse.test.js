@@ -43,7 +43,7 @@ describe("rehearse", () => {
     assert.equal(more.length, 1);
     assert.match(more[0], /^put ".*\/en\.html" -o "en\.html"$/m);
     for (const session of [look, ...more]) {
-      assert.match(session, /^open -u deploy,deploy ftp:\/\/localhost:2121$/m);
+      assert.match(session, /^open -u "deploy,deploy" "ftp:\/\/localhost:2121"$/m);
       assert.match(session, /^set ssl:verify-certificate no$/m);
       assert.match(session, /^cd "\/" /m);
     }
@@ -59,7 +59,7 @@ describe("rehearse", () => {
   test("the ports are the ones asked for: the FTP server's to send, the Apache's to tell", () => {
     const seen = capture();
     assert.equal(rehearse({ paths: site.paths, port: "8080", ftpPort: "2222", verbose: false }), 0);
-    assert.match(lftp.sessions()[0], /^open -u deploy,deploy ftp:\/\/localhost:2222$/m);
+    assert.match(lftp.sessions()[0], /^open -u "deploy,deploy" "ftp:\/\/localhost:2222"$/m);
     assert.deepEqual(seen.json().at(-1)?.values, { url: "http://localhost:8080" });
   });
 

@@ -279,7 +279,7 @@ flowchart LR
     Publish["publish.js"] --> Action
     Action --> Send["send.js"]
     Rehearse -->|"ftp://localhost, own login<br>certificate not verified"| Send
-    Publish -->|"SEND_URL, SEND_TARGET<br>SEND_USER, SEND_PASSWORD"| Send
+    Publish -->|"address, folder<br>login, password"| Send
     Send --> Lftp["lftp.js"]
     Lftp --> Local["local Apache"]
     Lftp --> Host[("The host")]

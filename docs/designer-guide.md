@@ -156,8 +156,9 @@ everything the tools print, Node's stack included.
 ## 9. Before it goes online
 
 `site.json`: the site's address (`"url"`), its languages, the first being
-the one it is written in first. Where it is sent: `deploy/targets.mk`,
-copied from `deploy/targets.example.mk`, and its login in `deploy/.env`;
-neither is ever committed. `make deploy production` says what a send would
-change; `GO=1` sends it. `make deploy local` first rehearses the send to an
+the one it is written in first. `md2web send` says what a send would
+change, `md2web send --go` sends it (`make deploy production`, and `GO=1`, from
+a checkout). The first one asks where the site goes and keeps it in
+`deploy/.env`, never committed: do it on the client's computer, and they are
+asked nothing. `make deploy local` first rehearses the send to an
 Apache of your machine, which answers on port 8001.

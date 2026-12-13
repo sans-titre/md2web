@@ -128,8 +128,9 @@ your designer put that menu.
 ## 6. Send it, keep a copy
 
 - `md2web send` says what would change online, and sends nothing;
-  `md2web send --go` sends it. Your designer sets up the address of your
-  host once.
+  `md2web send --go` sends it. The first time, it asks where your site goes:
+  the address, the folder, the login and the password your host gave you. It
+  keeps them in `deploy/.env`, for you alone, and asks no more.
 - `md2web copy <folder>` keeps a copy of your texts and images, as one
   `.zip`; `md2web restore <file.zip>` brings them back.
 

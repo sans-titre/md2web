@@ -51,8 +51,9 @@ const NO_SITE = ["new"];
 const GIT = ["git"];
 
 // sftp is lftp delegating to ssh, which takes a password only from a terminal,
-// hence sshpass (engine/docker/Dockerfile.build).
-const SFTP = ["ssh", "sshpass"];
+// hence sshpass (engine/docker/Dockerfile.build); the two others are the
+// server's key (./host.js).
+const SFTP = ["ssh", "ssh-keygen", "ssh-keyscan", "sshpass"];
 
 // The tools `command` needs. address: where it sends, when it sends;
 // checkout: whether the engine is md2web's checkout, which the machine says by
@@ -63,7 +64,7 @@ function needs(command, { address = "", checkout = isCheckout() } = {}) {
   return [
     ...(NEEDS[command] ?? []),
     ...(command === "new" && checkout ? GIT : []),
-    ...(sends && address.startsWith("sftp://") ? SFTP : []),
+    ...(sends && address.toLowerCase().startsWith("sftp://") ? SFTP : []),
   ];
 }
 
@@ -102,7 +103,7 @@ function missing(
 // Whether `command` can run; if it cannot, the line that says which tools are
 // missing, in the site's language (tools-missing; the system's for a command
 // that has no site), and nothing else.
-// paths: the site's (./paths.js); address: where a send goes (SEND_URL).
+// paths: the site's (./paths.js); address: where a send goes (./host.js).
 /** @param {string} command @param {{ paths: import("./paths.js").SitePaths, address?: string }} options */
 // The commands that read no site.json: new makes one, stop and status read
 // the preview's state, check the built pages (and says when there are none).

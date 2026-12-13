@@ -48,9 +48,8 @@ const DEFAULT_EXAMPLE = "linden";
 // What a site is made of, its own: what an installed engine builds.
 const OWN_FILES = ["site.json", ".gitignore", "content", "theme"];
 // What a site that holds its engine adds: its build, which imports the engine,
-// its Makefile, which includes the engine's, and the model of its host's
-// settings, which make reads.
-const ENGINE_FILES = ["build.js", "Makefile", "deploy/targets.example.mk"];
+// and its Makefile, which includes the engine's.
+const ENGINE_FILES = ["build.js", "Makefile"];
 // What a new site is made of in the checkout, as git tracks it in the example.
 const FILES = [...OWN_FILES, ...ENGINE_FILES];
 // The folders a site holds as subtrees, each from the branch of its history

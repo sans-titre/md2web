@@ -46,4 +46,12 @@ describe("a question put at the terminal", () => {
     setImmediate(() => input.write("2\n"));
     assert.equal(await second, "2");
   });
+
+  test("a password is taken without being shown", async () => {
+    const { input, output, shown } = terminal();
+    const asked = terminalAsk("Password: ", { input, output, hidden: true });
+    setImmediate(() => input.write("s3cret#$\n"));
+    assert.equal(await asked, "s3cret#$");
+    assert.equal(shown(), "Password: \n");
+  });
 });

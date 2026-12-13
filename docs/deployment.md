@@ -146,11 +146,21 @@ which `make deploy` calls.
   A dry run says how many files would be sent and removed, and which would be
   removed. Before that, a line as each wait starts: the build, the
   connection, the files going.
-- **Where it goes** reaches the CLI in its environment (`SEND_URL`,
-  `SEND_TARGET`, `SEND_USER`, `SEND_PASSWORD`):
-  make exports them to the recipe and Docker takes them from there, so no
-  credential is on a command line. lftp's output is not shown, so no login is
-  printed either.
+- **Where it goes** is in the site's `deploy/.env`, the one place, read by the
+  CLI (`engine/lib/host.js`) whether it is typed or `make` calls it:
+  `URL_production`, `TARGET_production` (the folder there), `USER_production`,
+  `PASSWORD_production`, each value the rest of its line as it is typed. What
+  is missing is asked at a terminal, the password hidden, and kept once the
+  host has let the site in, the file its owner's alone. A host just given is
+  only looked at, `--go` or not: what its folder holds is shown before a first
+  send removes it. An interface that keeps them itself hands them over in the
+  environment (`SEND_URL`, `SEND_TARGET`, `SEND_USER`, `SEND_PASSWORD`), and the
+  file is then not read. No credential is on a command line, and lftp's output
+  is not shown.
+- **The server's key**, over sftp, is in `deploy/known_hosts`. A server never
+  met shows its key's fingerprint, to compare with the one the host publishes,
+  and it is kept on a yes only (an interface hands the fingerprint back in
+  `SEND_KEY`). A server that shows another key later is sent nothing.
 
 After a rebuild with no change, the mirror sent everything again; the plan
 sends only the changed files, and logging in is most of what a small update

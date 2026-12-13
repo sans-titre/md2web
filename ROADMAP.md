@@ -10,33 +10,6 @@ ecosystem) and `md2web.md` (the client, the designer, the bricks), in
 `../../00-foundations/`. Where this file or
 `docs/` says otherwise, the foundations win and the doc is fixed.
 
-## Jump: a client sends their site with md2web alone
-
-For the client whose site holds no engine, md2web installed, with neither
-`make` nor Docker: today their `send` has no host unless four variables are
-typed in the environment. The real case: a small site on a shared host, sent
-over sftp or ftp.
-
-1. **The host in `deploy/.env`**, the file `make` reads already, with its
-   names: `USER_production` and `PASSWORD_production`, and beside them
-   `URL_production` and `TARGET_production`. `md2web send` looks for
-   everything there. At a terminal it asks for what is missing, once, the
-   password not shown as it is typed, and writes it there, the file readable
-   by its owner alone, out of git and of `md2web copy`. A designer can do it
-   beforehand; an interface gives the same answers with no question.
-2. **The server's key**: over sftp, the first contact shows its fingerprint and
-   where to check it, and goes on only on a yes; another key later stops the
-   send, in plain words.
-3. **`send` says, `send --go` sends**, as today; with no `--go`, its last line
-   says how to send.
-4. **The guides**: the client's "Send it" and the designer's hour say these
-   commands, no more `make`.
-
-Proven by a whole send, from the installed package, to a local server over
-ftp and over sftp; nothing goes to a real host.
-
-Shared out: the main agent alone, passwords and hosts being at stake.
-
 ## 1. Protect the engine
 
 The net is in place: `make lint`, `make test`, the CI, the snapshot of the
@@ -82,10 +55,6 @@ its old address).
 Later:
 
 - An SPDX header (`GPL-3.0-or-later`) on every file, as md2pdf's carry.
-- Installed, the settings of a send (`SEND_URL`…) are typed in the
-  environment: `deploy/targets.mk` and `deploy/.env` are make's, and the pinned
-  host key is still made by hand. A file the CLI reads itself, with `make
-  deploy trust` below.
 - Installed, `md2web rehearse` finds no local server (the local Apache lives in
   Docker) and tells it as "stop it (make docker remove)": say so in plain words.
 - The designer's first hour ([docs/designer-guide.md](docs/designer-guide.md))
@@ -93,9 +62,6 @@ Later:
   `md2web preview`.
 - `md2web --version`'s id is `git rev-parse --short`, which grows with a
   repository's size: a fixed `--short=N` if an interface compares the ids.
-- `send` alone ends on "Nothing was sent" without saying how to send: `make`
-  adds its own "add GO=1" line. Once batch 6 makes `make` a line calling
-  `md2web`, the plan's line names `--go` (or `GO=1`) itself.
 - A push that redates main (safe-push) leaves `engine-split` and
   `reader-split` behind: `make subtree split` then refuses, and the two are
   made again from nothing. Make it say so, or do it.
@@ -126,28 +92,6 @@ Later:
   1 000 / 8 306"), the address and the time it took at the end; the counts
   read from lftp's output as it comes, `V=1` keeping the raw one. As rsync's
   `--info=progress2` or a host's CLI does.
-- `make deploy trust`, after Léa's site is online: the first contact
-  with a host over sftp, made once, as ssh's own "yes/no" or a CI's
-  `ssh-keyscan` step. Today it is two commands in a comment of
-  `targets.example.mk`, missed when that file is renamed, and a send
-  without `deploy/known_hosts` is told as a host refusing the connection.
-  What it does:
-  - reads the address from `deploy/targets.mk`; over ftp, says there is
-    no key to pin, and stops;
-  - asks the server for its key (ed25519), and shows its fingerprint
-    (`SHA256:…`) and where to check it: the host's client area, or a
-    connection from another network;
-  - writes `deploy/known_hosts` only on an answer of yes; it writes
-    nothing on the host, so no `GO=1`;
-  - the file already there with the same key: says so, changes nothing;
-    with another key: refuses, shows both, and replaces it only on an
-    explicit yes (a host moved, or someone in between);
-  - a send without the file is refused in plain words, naming the
-    command: "the host's key is not pinned: make deploy trust".
-  Its words are the client's (`engine/messages/`), its doc
-  `docs/deployment.md`, and the comment of `targets.example.mk` points to
-  it. Tested: the file written on yes only, the same key, another key, a
-  send without the file.
 - A font named in the CSS (`font-family: 'Inter'`) with no `@font-face`:
   the browser takes another, and nothing says so.
 - A theme's own `frame` brick that takes the place of the engine's needs

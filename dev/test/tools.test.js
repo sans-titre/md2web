@@ -58,8 +58,10 @@ describe("what each command needs", () => {
   });
 
   test("a send over sftp needs ssh and sshpass too, a rehearsal and an ftp send do not", () => {
-    assert.deepEqual(needs("send", { address: "sftp://ftp.example.org" }).slice(-2), [
+    assert.deepEqual(needs("send", { address: "sftp://ftp.example.org" }).slice(-4), [
       "ssh",
+      "ssh-keygen",
+      "ssh-keyscan",
       "sshpass",
     ]);
     assert.deepEqual(needs("send", { address: "ftps://ftp.example.org" }), needs("send"));
@@ -102,6 +104,8 @@ describe("what a machine lacks", () => {
     const where = machineWith([...IMAGES, "lftp"]);
     assert.deepEqual(missing("send", { where, node: NODE, address: "sftp://ftp.example.org" }), [
       "ssh",
+      "ssh-keygen",
+      "ssh-keyscan",
       "sshpass",
     ]);
     assert.deepEqual(missing("send", { where, node: NODE, address: "ftp://ftp.example.org" }), []);
