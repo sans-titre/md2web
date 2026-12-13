@@ -44,4 +44,4 @@ clean:
 # summary.md is gitignored. It holds for a text that opens on a sentence
 # standing alone: the site's writing convention to keep.
 summary: build
-	$(DOCKER_RUN) -e W3C_IGNORE='$(W3C_IGNORE)' $(BUILD_IMAGE) node engine/cli.js check --summary $(if $(V),--verbose)
+	$(DOCKER_RUN) $(BUILD_IMAGE) node engine/cli.js check --summary $(if $(V),--verbose)

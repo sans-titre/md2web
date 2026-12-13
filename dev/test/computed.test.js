@@ -3,7 +3,7 @@ import { describe, test } from "node:test";
 import { createComputed } from "../../engine/lib/computed.js";
 import { refuses } from "./support.js";
 
-// The bricks of a theme: a project takes a value build.js computes, a text
+// The bricks of a theme: a project takes a value the theme computes, a text
 // none; strip is a brick a text names, no page's.
 const FIELDS = {
   project: { title: "text", year: "date", age: "computed" },
@@ -16,7 +16,7 @@ const plug = (functions) => createComputed(functions, BRICKS, fieldsOf);
 const age = { project: (values) => ({ age: 2026 - values.year }) };
 
 describe("createComputed", () => {
-  test("a brick is handed what build.js computes, beside what the engine hands it", () => {
+  test("a brick is handed what the theme computes, beside what the engine hands it", () => {
     const values = { title: "Signs", year: 2024 };
     assert.deepEqual(plug(age)("project", values, {}, "en"), { ...values, age: 2 });
   });
@@ -68,7 +68,7 @@ describe("createComputed", () => {
   });
 });
 
-describe("createComputed, a build.js it refuses", () => {
+describe("createComputed, what it refuses", () => {
   /** @type {[string, any, RegExp][]} */
   const MISTAKES = [
     ["a computed field with no function for its brick", {}, /project[^\n]*"age"[^\n]*no function/],
@@ -77,14 +77,16 @@ describe("createComputed, a build.js it refuses", () => {
     ["a function that is not one", { project: { age: 1 } }, /project/],
   ];
   for (const [name, functions, message] of MISTAKES) {
-    test(`${name} is refused, naming build.js`, () =>
+    test(`${name} is refused, naming theme/computed.js`, () =>
       refuses(() => plug(functions), {
-        message: new RegExp(`^build\\.js: [^\\n]*${message.source}`),
+        message: new RegExp(`^theme/computed\\.js: [^\\n]*${message.source}`),
       }));
   }
 
   test("something other than an object is refused", () => {
-    refuses(() => createComputed(() => ({}), BRICKS, fieldsOf), { message: /^build\.js: / });
+    refuses(() => createComputed(() => ({}), BRICKS, fieldsOf), {
+      message: /^theme\/computed\.js: /,
+    });
   });
 
   /** @type {[string, any, RegExp][]} */
@@ -94,9 +96,11 @@ describe("createComputed, a build.js it refuses", () => {
     ["something other than an object", "two", /returns an object/],
   ];
   for (const [name, made, message] of RETURNS) {
-    test(`a function returning ${name} is refused, naming build.js and the brick`, () =>
+    test(`a function returning ${name} is refused, naming theme/computed.js and the brick`, () =>
       refuses(() => plug({ project: () => made })("project", {}, {}, "en"), {
-        message: new RegExp(`^build\\.js: the function for project [^\\n]*${message.source}`),
+        message: new RegExp(
+          `^theme/computed\\.js: the function for project [^\\n]*${message.source}`,
+        ),
       }));
   }
 });

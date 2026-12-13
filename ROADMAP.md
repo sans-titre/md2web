@@ -145,9 +145,6 @@ Later:
   last, with no word about the first.
 - A refusal finds its line by the first line holding what was written: two
   equal lines (two `####` of the same title) are told once, at the first's.
-- What a site leaves out of the W3C's check (`W3C_IGNORE`) is read from the
-  environment, which `make` must hand over in batch 6; in `site.json`,
-  `md2web check` alone would know it.
 - The process tests could take their `.cache/` from the examples' own, which
   `make integration` has just built: no cold build left in a file.
 - `engine/lib/tools.js`: the type comment of `check` sits above `SITELESS`, so
@@ -205,8 +202,6 @@ One at a time, tests green, never a rewrite from scratch.
 The repository is public from its first release, with no audit first.
 
 - `.editorconfig`.
-- The private site consumes the generator; its signature feature moves to its
-  theme.
 
 ## Decisions still open
 

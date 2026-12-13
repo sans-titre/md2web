@@ -18,6 +18,10 @@ keeps it, and no file has to be written by hand.
 - **Added**: over sftp, a server met for the first time shows its key's
   fingerprint and is trusted on a yes; one that shows another key later is sent
   nothing, and why is told.
+- **Added**: a theme computes values of its own in `theme/computed.js`, for the
+  fields its bricks declare `computed`: no `build.js`, nor a copy of the engine.
+- **Changed**: what the W3C's validator does not know yet is left out by
+  `"w3cIgnore"` in `site.json`, no longer by `W3C_IGNORE` in the environment.
 - **Changed**: `make deploy production` reads the same `deploy/.env`, now with
   `URL_production` and `TARGET_production`; `deploy/targets.mk` is no longer
   read. A password is taken as it is typed: a `$$` written for make is now two

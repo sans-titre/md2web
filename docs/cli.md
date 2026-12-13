@@ -61,8 +61,8 @@ md2web check
   Installed, it copies an example the package ships, its own files only: the
   installed engine builds the site, which holds none and needs no git
   ([architecture.md](architecture.md), "The installed engine").
-- `build`: today `make build`, `node build.js`. A site's own `build.js` (BL's
-  `computed`) stays the site's: `md2web build` runs it when there is one.
+- `build`: today `make build`, `node build.js`. What a theme computes is in its
+  `theme/computed.js`; a site's own `build.js` is run when there is one.
 - `check`: what `make validate` does, the W3C validator on every page. It
   needs Java and the validator on the machine; in Docker, the build image
   carries them; installed, the package carries the same validator and

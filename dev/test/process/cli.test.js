@@ -526,6 +526,31 @@ site.verify();
     assert.ok(fs.existsSync(path.join(own, "public", "sitemap.xml")));
   });
 
+  test("a theme's computed.js gives its bricks the values they declare computed, with no build.js", () => {
+    const own = copySite();
+    fs.rmSync(path.join(own, "build.js"), { force: true });
+    const brick = path.join(own, "theme", "bricks", "project");
+    const fields = path.join(brick, "brick.json");
+    const declared = JSON.parse(fs.readFileSync(fields, "utf8"));
+    fs.writeFileSync(fields, JSON.stringify({ ...declared, letters: "computed" }));
+    fs.appendFileSync(path.join(brick, "project.html"), "<p>{{letters}} letters</p>\n");
+    const computed = path.join(own, "theme", "computed.js");
+
+    const missing = run(own, [CLI, "build"]);
+    assert.equal(missing.status, 1);
+    assert.match(missing.stderr, /^theme\/computed\.js: .* declares "letters" computed/m);
+
+    fs.writeFileSync(
+      computed,
+      "export default { project: (values) => ({ letters: values.title.length }) };\n",
+    );
+    const built = run(own, [CLI, "build"]);
+    assert.equal(built.status, 0, built.stderr);
+    const pages = fs.globSync("public/**/*.html", { cwd: own });
+    const texts = pages.map((page) => fs.readFileSync(path.join(own, page), "utf8"));
+    assert.ok(texts.some((text) => /<p>\d+ letters<\/p>/.test(text)));
+  });
+
   test("a build.js of the site that breaks is status 1, its error on stderr", () => {
     const own = copySite();
     fs.writeFileSync(path.join(own, "build.js"), 'throw new Error("this site does not build");\n');

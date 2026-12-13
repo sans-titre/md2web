@@ -45,9 +45,8 @@ built.
   site yet to give it a language: it speaks the system's, as the help does. git
   shows what it prints with `--verbose` only.
 - **Build** (`node engine/cli.js build`, what `make build` does): the site
-  built into `public/`, by its own `build.js` when it has one (the `computed`
-  values of a site are written there) and by the engine's (`engine/build.js`,
-  the same four steps) when not, as lenient as a preview. What the build says
+  built into `public/`, by the engine's `build.js`, which takes the values the
+  theme computes from its `theme/computed.js`, or by its own when it has one, as lenient as a preview. What the build says
   of its own progress (`✓ /about`, `Done: 41 files`) is shown, since this is
   the designer's and the developer's command; `--verbose` adds the stack of a
   designer's error. It ends on one line, `build-done`. One build of a site
@@ -59,8 +58,8 @@ built.
   Each error is a line, `public/about/index.html, line 12:` and what the
   validator says in its own words (English); no error ends on one line,
   `check-done`, the pages counted. A site whose CSS the validator does not know
-  yet leaves those messages out with `W3C_IGNORE`, a regular expression found
-  in a message, in the environment. `--summary` (what `make summary` does)
+  yet leaves those messages out with `"w3cIgnore"` in `site.json`, a regular
+  expression found in a message. `--summary` (what `make summary` does)
   writes `summary.md` too, the line each page says about itself, read back from
   the built pages: one more look, which never fails, even when the check found
   errors; it ends on `summary-written`.

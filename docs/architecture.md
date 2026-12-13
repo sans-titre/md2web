@@ -12,8 +12,8 @@ first comment; this page only shows how they join.
 (`"home"`, `"pages"`), or with none the engine's bricks and what `content/`
 holds, what they say is `content/`: `tree.js` reads the one and the
 other, and writes each page from the brick that is named for it. The one
-plug on the engine is `site.write({ <brick>: (values, page, lang) => ({ … })
-})`: the values a page's brick declares `computed`, which the site computes
+plug on the engine is the theme's `theme/computed.js`: the values a page's
+brick declares `computed`, which the theme computes, handed to `site.write()`
 (`computed.js`, [bricks.md](bricks.md)).
 
 ```mermaid
@@ -341,8 +341,7 @@ The `.deb` is the engine, as the binary of Hugo or Zola is: one engine on the
 machine, upgraded by `apt`, builds every site it is typed in. A site made by an
 installed md2web holds only what is its own, `content/`, `theme/`,
 `site.json`, and its `deploy/` once it is sent: no engine, no git subtree, no
-git. A site that holds its own `engine/` (the way above, its `build.js`
-plugging its own computed fields) keeps it. Eleventy and Astro go the other
+git. A site that holds its own `engine/` (the way above) keeps it. Eleventy and Astro go the other
 way, each site pinning its engine in its `package.json` at the price of Node
 and npm on the machine: the package takes the first for whoever installs it,
 and the subtrees keep the second for md2web's own sites.

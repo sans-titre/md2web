@@ -30,6 +30,7 @@ function sitePaths(root) {
     SITE_TEXT: path.join(CONTENT, "site.md"), // the client's words for the whole site (./content.js)
     THEME, // the theme: style.css, fonts, and if it wants them theme.json and bricks/
     THEME_SETTINGS: path.join(THEME, "theme.json"), // what holds for the whole theme, optional (./theme-settings.js)
+    COMPUTED: path.join(THEME, "computed.js"), // the values the theme computes itself, optional (./computed.js)
     BRICKS: path.join(THEME, "bricks"), // the theme's pieces of HTML, one folder each, optional (./bricks.js)
     OUTPUT: path.join(ROOT, "public"),
     CACHE, // converted images and videos, kept between builds

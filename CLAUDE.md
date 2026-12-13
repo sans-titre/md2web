@@ -40,7 +40,7 @@ installed engine"); `make -C dev package` and `test-deb` check it.
 
 - Something enters the engine only if a plain site with nothing to do with
   BL would need it: it is sized on Quattro and Linden. What only BL needs
-  goes in BL's `build.js` (the `computed` plug) or its theme. Nothing of the
+  goes in BL's theme (`theme/computed.js`, its bricks). Nothing of the
   private site (names, words, addresses, data) ever enters this repository.
 - A build is four steps, always in this order: Prepare, Read, Write, Verify.
   New code fits one of them; ask before adding a fifth.

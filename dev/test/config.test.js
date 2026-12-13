@@ -78,6 +78,7 @@ const REFUSED = [
   ["a locale that is not a locale", { languages: { en: "en-GB" } }],
   ["a defaultLanguage, which the order of the languages says", { defaultLanguage: "en" }],
   ["a missingAlt that is neither error nor warning", { missingAlt: "ignore" }],
+  ["a w3cIgnore that is no text", { w3cIgnore: true }],
   ["a page weight limit of 0", { pageWeightLimitKB: 0 }],
   ["a page weight limit that is not a number", { pageWeightLimitKB: "512" }],
 ];

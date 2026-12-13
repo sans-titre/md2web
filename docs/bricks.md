@@ -53,7 +53,7 @@ the header").
 | `entries` | a line of the header named after a folder of `content/`, its entries' file names without `.md`: `people: anna-berger, luca-moretti` | a list of those entries, in that order |
 | `inverse` | nothing: the other end of an `entries` | a list of the entries of the folder it is named after that name this page |
 | `folder` | nothing | a list of every entry of the folder it is named after, in that folder's order |
-| `computed` | nothing: the site's `build.js` computes it | the value `build.js` returns (below) |
+| `computed` | nothing: `theme/computed.js` computes it | the value it returns (below) |
 | `images` | for a brick a text names with `:::`: the image lines between the fences | a list of images |
 | `lines` | the same, lines of text | a list of `{ text }`, each line's inline Markdown |
 | `pairs` | the same, `label: value` lines | a list of `{ label, value }`, each half inline Markdown |
@@ -114,18 +114,19 @@ theme's CSS makes of it, which a file cannot carry.
 ### A value the site computes: `computed`
 
 A field of type `computed` is the one plug on the engine: a value no client
-writes, that the site's `build.js` computes, handed to `site.write()` by
-brick. Only a page's bricks take it (those of `pages`, the `frame` and
-`notFound`), not the ones a text names.
+writes, that the theme computes, in `theme/computed.js`, one function a brick.
+Only a page's bricks take it (those of `pages`, the `frame` and `notFound`),
+not the ones a text names.
 
 ```json
 { "title": "text", "year": "date", "age": "computed" }
 ```
 
 ```js
-site.write({
+// theme/computed.js
+export default {
   project: (values, page, lang) => ({ age: `${2026 - values.year}` }),
-});
+};
 ```
 
 The function is called once per page made of that brick, per language:
@@ -134,11 +135,11 @@ the frame, `page` and `site`), `page` the page's read data (`null` for the
 404), `lang` the language being written; both are copies, the engine's data
 stays as it is. It returns values, never HTML: every key the brick declares
 `computed`, and no other. A string returned is text, escaped (`&`, `<`, `>`,
-`"`) where it goes, in a list or an object too. `build.js` is refused, in
+`"`) where it goes, in a list or an object too. The file is refused, in
 plain English, when a brick declares a computed field with no function for
 it, when a function names a brick that declares none, or when what a
-function returns has a key too many or one missing. `site.write()` with
-nothing stays valid for a theme that computes nothing.
+function returns has a key too many or one missing. A theme that
+computes nothing has no such file.
 
 ### The image, its parts
 

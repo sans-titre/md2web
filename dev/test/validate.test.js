@@ -57,7 +57,7 @@ beforeEach(() => {
 afterEach(() => {
   mock.restoreAll();
   tellAs({ json: false });
-  for (const name of ["VNU_ARGS", "VNU_SAYS", "VNU_STATUS", "W3C_IGNORE"]) delete process.env[name];
+  for (const name of ["VNU_ARGS", "VNU_SAYS", "VNU_STATUS"]) delete process.env[name];
 });
 
 describe("validate", () => {
@@ -140,9 +140,13 @@ describe("validate", () => {
     );
   });
 
-  test("what to leave out, W3C_IGNORE, is handed to the validator as a filter that finds it inside a message", () => {
+  test("what to leave out, w3cIgnore in site.json, is handed to the validator as a filter that finds it inside a message", () => {
     capture();
-    process.env.W3C_IGNORE = "Unknown property|Bad value";
+    const settings = JSON.parse(fs.readFileSync(site.paths.SITE, "utf8"));
+    fs.writeFileSync(
+      site.paths.SITE,
+      JSON.stringify({ ...settings, w3cIgnore: "Unknown property|Bad value" }),
+    );
     validate({ paths: site.paths, verbose: false });
     assert.deepEqual(given()?.slice(3, 5), ["--filterpattern", ".*(Unknown property|Bad value).*"]);
   });

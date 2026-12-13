@@ -175,9 +175,9 @@ link").
 ## `build.js`
 
 A site's `build.js` is four lines: `engine.prepare()`, `site.read()`,
-`site.write()` and `site.verify()`; `site.write()` may be handed the values
-the site computes, the third argument of each function being the language
-being written ([bricks.md](bricks.md), `computed`). What its pages are made of is
+`site.write()` and `site.verify()`, and a site with none is built by the
+engine's, the same; `site.write()` may be handed the values the theme
+computes, the third argument of each function being the language being written ([bricks.md](bricks.md), `computed`). What its pages are made of is
 `theme/theme.json` (`"home"`, `"pages"`, `"notFound"`: [bricks.md](bricks.md)), what they
 say is `content/`.
 

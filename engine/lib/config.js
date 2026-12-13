@@ -109,6 +109,12 @@ function readConfig({ SITE }) {
     fail("site-weight-limit");
   }
 
+  // "w3cIgnore": what the W3C's validator does not know yet in the theme's CSS,
+  // a regular expression found in its messages, which "check" leaves out
+  // (./validate.js).
+  if (site.w3cIgnore !== undefined && (typeof site.w3cIgnore !== "string" || !site.w3cIgnore))
+    fail("site-w3c-ignore");
+
   return {
     site,
     base: site.url.replace(/\/$/, ""),

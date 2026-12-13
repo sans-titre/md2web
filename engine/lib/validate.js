@@ -8,7 +8,7 @@
  * refusal "html-invalid", the page, the line and what the validator says in
  * its own words (English, which is the validator's, not the engine's). A site
  * that writes CSS the validator does not know yet leaves those messages out
- * with W3C_IGNORE, in the environment: a regular expression found in a
+ * with "w3cIgnore" in its site.json: a regular expression found in a
  * message. vnu wants the pattern to match a whole message, so the filter is
  * ".*( … ).*", which finds it inside.
  *
@@ -23,6 +23,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { firstLanguage } from "./config.js";
+import { readJson } from "./files.js";
 import { Refusal, say, speak, telling } from "./refusal.js";
 import { summarize } from "./summary.js";
 import { notDone, progress, refused, done as told } from "./tell.js";
@@ -45,6 +46,10 @@ function pagesOf({ ROOT, OUTPUT }) {
 // out.
 /** @param {string | undefined} pattern @returns {string[]} */
 const ignoring = (pattern) => (pattern ? ["--filterpattern", `.*(${pattern}).*`] : []);
+
+// What the site leaves out; nothing for built pages alone, with no site.json.
+/** @param {import("./paths.js").SitePaths} paths @returns {string | undefined} */
+const leftOut = ({ SITE }) => (fs.existsSync(SITE) ? readJson(SITE).w3cIgnore : undefined);
 
 /** @typedef {{ type: string, url?: string, lastLine?: number, message: string }} Message */
 
@@ -90,7 +95,7 @@ function validate({ paths, verbose, summary = false }) {
   progress("check-start");
   const run = spawnSync(
     "vnu",
-    ["--errors-only", "--format", "json", ...ignoring(process.env.W3C_IGNORE), ...pages],
+    ["--errors-only", "--format", "json", ...ignoring(leftOut(paths)), ...pages],
     { cwd: paths.ROOT, encoding: "utf8", maxBuffer: MAX_OUTPUT },
   );
   if (verbose) process.stderr.write(`${run.stdout ?? ""}${run.stderr ?? ""}`);
