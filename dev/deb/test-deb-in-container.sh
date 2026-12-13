@@ -70,7 +70,16 @@ bash -c '
 source /usr/share/bash-completion/bash_completion
 if declare -F _comp_load > /dev/null; then _comp_load md2web; else __load_completion md2web; fi
 complete -p md2web' | grep -q _md2web
-echo "✓ Tab completes md2web in bash and in zsh"
+# The system's list is the one a ~/.zshrc that calls compinit again finds: the
+# cache zsh keeps of it is not made again at the next shell.
+cat > /root/.zshrc <<'ZSHRC'
+autoload -Uz compinit && compinit
+ZSHRC
+zsh -i -c 'whence -w _md2web' 2> /dev/null | grep -q function
+touch -d '2001-01-01' /root/.zcompdump
+zsh -i -c true 2> /dev/null
+[ "$(date -r /root/.zcompdump +%Y)" = 2001 ]
+echo "✓ Tab completes md2web in bash and in zsh, the zsh cache kept"
 
 # A new site from a shipped example, with no engine, no git, no Makefile in it.
 WORK=$(mktemp -d)

@@ -6,8 +6,8 @@
 # (md2web.bash).
 #
 # The package puts it in /usr/share/zsh/vendor-completions/, which Debian's zsh
-# reads; make install, in ~/.local/share/zsh/site-functions/, which ~/.zshrc
-# adds to fpath.
+# reads by itself. Nowhere else: a folder added in ~/.zshrc slows every shell
+# down (engine/make/cli.mk).
 
 _md2web() {
   local curcontext=$curcontext state line

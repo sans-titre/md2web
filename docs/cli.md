@@ -110,14 +110,16 @@ As built today.
   make keeps up for `make site` and readies for it (`make cli-engine`): no
   image of its own, no logic of make's written twice.
 - `make install` links it as `~/.local/bin/md2web` (the XDG place for a
-  person's commands), puts `md2web(1)` in `~/.local/share/man` and links the
-  completions below; `make uninstall` takes them all away: the developer's
+  person's commands), puts `md2web(1)` in `~/.local/share/man` and links
+  bash's completion; `make uninstall` takes them all away: the developer's
   way, links into a checkout.
 - Tab completes the command in bash and in zsh: `engine/completion/`, a file
   per shell, written by hand as the `man` page is, and held to `args.js` by a
   test, so an option added to the engine and forgotten there is told. The
-  package puts each where its shell looks by itself; after `make install`, zsh
-  needs a line in `~/.zshrc`, which `make install` says.
+  package puts each in the system's folder, where its shell looks by itself.
+  `make install` links bash's alone: a folder of one's own needs a line in
+  `~/.zshrc`, and zsh, whose completions Ubuntu has already listed without it,
+  then makes its cache again at every shell.
 - The `.deb` is the person's: `/usr/bin/md2web` runs the site's own `engine/`
   when the folder holds one, the installed engine when not, by the Node the
   package carries, with `md2web(1)` and the tools it calls (vips, avifenc,
