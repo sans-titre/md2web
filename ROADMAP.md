@@ -10,21 +10,6 @@ ecosystem) and `md2web.md` (the client, the designer, the bricks), in
 `../../00-foundations/`. Where this file or
 `docs/` says otherwise, the foundations win and the doc is fixed.
 
-## Jump: what an installed md2web trips on
-
-For whoever installs the package and follows the README and the guide, on a
-site made from Linden.
-
-1. **A language menu in the engine's frame**: a site in several languages
-   leads from one to the other with no theme of its own; a site of one
-   language shows none.
-2. **`send` with no settings** says in plain words what is missing and where it
-   is given, never a Node stack.
-3. **No `footer:`**: its line goes, never the word "undefined".
-4. **A `--port` that is no port** is told as a wrong use.
-
-Shared out: the main agent alone, small fixes.
-
 ## 1. Protect the engine
 
 The net is in place: `make lint`, `make test`, the CI, the snapshot of the
@@ -71,22 +56,16 @@ Later:
 
 - An SPDX header (`GPL-3.0-or-later`) on every file, as md2pdf's carry.
 - Installed, the settings of a send (`SEND_URL`…) are typed in the
-  environment, and a send without them ends on a Node stack: `deploy/targets.mk`
-  and `deploy/.env` are make's, and the pinned host key is still made by hand.
-  A file the CLI reads itself, with `make deploy trust` below.
+  environment: `deploy/targets.mk` and `deploy/.env` are make's, and the pinned
+  host key is still made by hand. A file the CLI reads itself, with `make
+  deploy trust` below.
 - Installed, `md2web rehearse` finds no local server (the local Apache lives in
   Docker) and tells it as "stop it (make docker remove)": say so in plain words.
-- Outside a site's folder, `md2web build` and the others end on "Invalid JSON in
-  …/site.json: ENOENT", where `engine/md2web` said "run it in a site's folder":
-  the CLI tells it in plain words, as whoever installs the package will meet it
-  first.
 - The designer's first hour ([docs/designer-guide.md](docs/designer-guide.md))
   starts from `make new-site`: an installed one starts from `md2web new` then
   `md2web preview`.
 - `md2web --version`'s id is `git rev-parse --short`, which grows with a
   repository's size: a fixed `--short=N` if an interface compares the ids.
-- A `--port` that is not a number is told as a server that does not start
-  (`preview-not-started`), not as a wrong use.
 - `send` alone ends on "Nothing was sent" without saying how to send: `make`
   adds its own "add GO=1" line. Once batch 6 makes `make` a line calling
   `md2web`, the plan's line names `--go` (or `GO=1`) itself.
@@ -144,13 +123,9 @@ Later:
   send without the file.
 - A font named in the CSS (`font-family: 'Inter'`) with no `@font-face`:
   the browser takes another, and nothing says so.
-- The engine's frame has no language menu: a site in several languages with
-  no theme of its own cannot switch language. A theme's own `frame` brick
-  then needs `frame-nav`, `frame-link` and `frame-footer-links` copied, each
-  told missing one at a time ("theme/bricks/: no frame-nav.html").
-- A site with no `footer:` in `content/site.md` shows the word "undefined" in
-  the engine's frame: the footer is not a required word, and an absent one
-  is written as text. Leave the line out, or refuse the site.
+- A theme's own `frame` brick that takes the place of the engine's needs
+  `frame-nav`, `frame-link` and `frame-footer-links` copied, each told missing
+  one at a time ("theme/bricks/: no frame-nav.html").
 - The engine has no `video` brick: a video address in a text of a site with
   none of its own is told as a brick missing.
 - A list's own text has no Markdown copy, no line in `llms.txt` and does not
@@ -158,9 +133,6 @@ Later:
 - `llms.txt` and `sitemap.xml` of a site with no `theme.json` list its pages by
   file name, not in the order of its `navigation:`: Linden's Services comes
   after its legal notice.
-
-- A build run while `make site watch` rebuilds stops on an image: both
-  write the same `.cache/avif/` files.
 - An image beside the text (Léa's `droite`, coded in her first minutes):
   either one generic brick any site takes at once, or nothing; to discuss.
 - A `theme.json` with no `imageWidths` takes the engine's (800 and 1600), as
@@ -205,8 +177,6 @@ Later:
 - What a site leaves out of the W3C's check (`W3C_IGNORE`) is read from the
   environment, which `make` must hand over in batch 6; in `site.json`,
   `md2web check` alone would know it.
-- `summary.md` reads a page's body without undoing its entities: a first
-  sentence with an `&` is told as the site's description, "no body of its own".
 - The process tests could take their `.cache/` from the examples' own, which
   `make integration` has just built: no cold build left in a file.
 - `engine/lib/tools.js`: the type comment of `check` sits above `SITELESS`, so

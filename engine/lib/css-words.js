@@ -20,7 +20,16 @@ import { stripCss } from "./strip.js";
 // The classes the engine writes itself, which are no word for a client: the
 // ones its bricks put in (engine/bricks/), the kinds of page it gives the
 // <body> (./document.js), and the "page-<name>" and "in-<folder>" that follow.
-const ENGINE_CLASSES = ["site-name", "entries", "home", "page", "list", "entry", "not-found"];
+const ENGINE_CLASSES = [
+  "site-name",
+  "entries",
+  "languages",
+  "home",
+  "page",
+  "list",
+  "entry",
+  "not-found",
+];
 const ENGINE_PREFIXES = /^(?:page|in)-/;
 
 // @import "x.css", @import 'x.css', @import url(x.css), @import url("x.css"):

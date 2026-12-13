@@ -142,11 +142,26 @@ describe("a page", () => {
       "footerNavigation",
       "lang",
       "languages",
+      "languagesMenu",
       "nav",
       "navigation",
       "navigationMenu",
     ]);
     assert.deepEqual(Object.keys(seen[0].site).sort(), ["footer", "title"]);
+  });
+
+  test("a site with no footer: the line of its frame goes, never the word undefined", () => {
+    const { footer } = config.site;
+    BRICKS.frame = "<footer>\n  <p>{{site.footer}}</p>\n</footer>";
+    Reflect.deleteProperty(config.site, "footer");
+    try {
+      const { pages } = setup();
+      pages.page([projects], { title: "Projects", content: () => "" });
+      assert.match(written(pages.finish())["en/projects.html"], /<footer>\s+<\/footer>/);
+    } finally {
+      config.site.footer = footer;
+      BRICKS.frame = FRAME;
+    }
   });
 
   test("stops a frame that asks for a value of the head, which is the engine's", () => {

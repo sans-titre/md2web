@@ -34,6 +34,9 @@ const OPTIONS = /** @type {const} */ ({
 /** @type {Record<string, string[]>} */
 const CHOICES = { from: Object.keys(EXAMPLES) };
 
+// The options that take a port.
+const PORTS = ["port", "ftp-port"];
+
 // The options every command takes. --help and --version are asked, not given.
 const EVERY_COMMAND = ["json", "verbose"];
 
@@ -107,6 +110,10 @@ function weightsOf(value) {
   return weights.every((weight) => weight >= 1 && weight <= 1000) ? weights : undefined;
 }
 
+// A port: a whole number a machine has, 0 being any free one.
+/** @param {string} value */
+const isPort = (value) => /^\d{1,5}$/.test(value) && Number(value) <= 65535;
+
 /** @param {string[]} args the command line, without node and the script @returns {Asked | Wrong | Run} */
 function parseArguments(args) {
   const { tokens } = parseArgs({
@@ -163,6 +170,8 @@ function parseArguments(args) {
         known: known.join(", "),
         command,
       };
+    if (PORTS.includes(name) && !isPort(value))
+      return { wrong: "option-bad-port", argument: rawName, value, command };
     asked[name] = value;
   }
 

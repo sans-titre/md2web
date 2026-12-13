@@ -64,7 +64,7 @@ describe("cssWords", () => {
   });
 
   test("the classes the engine writes itself are no word", () => {
-    const own = ".site-name, .entries, .home, .page, .list, .entry, .not-found { }";
+    const own = ".site-name, .entries, .languages, .home, .page, .list, .entry, .not-found { }";
     const prefixed = ".page-contact, .in-gallery, .page-, .in-x { }";
     assert.deepEqual(cssWords([`${own} ${prefixed} .hours { }`]), ["hours"]);
   });

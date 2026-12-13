@@ -101,7 +101,8 @@ built.
   why: a translation missing (a field, a text, a word of `content/site.md`), a
   link to a draft, any refusal; the drafts are left out. Where
   it goes is handed over in the environment (`SEND_URL`, `SEND_TARGET`,
-  `SEND_USER`, `SEND_PASSWORD`), never on the command line. `send` alone is a
+  `SEND_USER`, `SEND_PASSWORD`), never on the command line; one missing is named
+  (`send-no-host`) and nothing is built. `send` alone is a
   dry run: it says how many files it would send and remove, and lists the
   removed ones, writing nothing ([`deployment.md`](deployment.md)); only
   `--go` sends, so that a word typed out of habit never puts a site online.

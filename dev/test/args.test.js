@@ -245,6 +245,14 @@ describe("a wrong use", () => {
       { wrong: "unknown-option", argument: "--nope", command: "font add" },
     ],
     [
+      ["preview", "--port", "abc"],
+      { wrong: "option-bad-port", argument: "--port", value: "abc", command: "preview" },
+    ],
+    [
+      ["rehearse", "--ftp-port=70000"],
+      { wrong: "option-bad-port", argument: "--ftp-port", value: "70000", command: "rehearse" },
+    ],
+    [
       ["font", "add", "Inter", "--weights"],
       { wrong: "option-no-value", argument: "--weights", command: "font add" },
     ],

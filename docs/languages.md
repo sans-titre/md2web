@@ -233,6 +233,9 @@ the theme has no text for shows nothing at that place. Add the text.
 | `{{href}}` | the same page in that language |
 | `{{current}}` | `true` on the language of the page, else not there: `aria-current="{{current}}"` goes |
 
+The engine's own frame has this menu, the names written in full, in the footer
+of a site in several languages: a theme with no frame of its own has nothing
+to write. In a theme's,
 `skeleton.html` places the menu with `{{> language page.languages}}`: the piece
 `language.html` once per language. The piece is optional, but asking for it
 without it stops the build.

@@ -89,7 +89,12 @@ function createPages({ paths, config, theme, send = false }) {
       link.title = escapeAttr(link.title);
     return {
       ...values,
-      site: { ...words, title: escapeAttr(words.title), footer: escapeAttr(words.footer) },
+      site: {
+        ...words,
+        title: escapeAttr(words.title),
+        // None when the client gives none: its line goes.
+        footer: words.footer === null ? null : escapeAttr(words.footer),
+      },
     };
   };
   // Links as a list of one menu, or of none when there are no links: what a
@@ -262,6 +267,7 @@ function createPages({ paths, config, theme, send = false }) {
         const name = escapeAttr(title || siteTitle);
         const navigation = linksFor(navLinks, section);
         const footerNavigation = linksFor(footerLinks, section);
+        const inLanguages = languagesOf(urls, lang);
         const head = {
           page: {
             lang,
@@ -316,9 +322,14 @@ function createPages({ paths, config, theme, send = false }) {
                   footerMenu: menuOf(footerNavigation),
                   content: main,
                   // A list: the page in each language, {{> language page.languages}}.
-                  languages: languagesOf(urls, lang),
+                  languages: inLanguages,
+                  // The same as a menu, of none on a site of one language.
+                  languagesMenu: menuOf(prefixed() ? inLanguages : []),
                 },
-                site: { title: siteTitle, footer: textIn(site.footer, lang) },
+                site: {
+                  title: siteTitle,
+                  footer: site.footer === undefined ? null : textIn(site.footer, lang),
+                },
               },
               lang,
             ),

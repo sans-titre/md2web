@@ -834,13 +834,14 @@ describe("the engine's bricks", () => {
     title,
     current,
   });
-  const frame = (links, footer = []) =>
+  const frame = (links, footer = [], languages = /** @type {object[]} */ ([])) =>
     inGerman(() =>
       own().render("frame", {
         site: { title: "A site", footer: "A site © 2026" },
         page: {
           navigationMenu: links.length ? [{ links }] : [],
           footerMenu: footer.length ? [{ links: footer }] : [],
+          languagesMenu: languages.length ? [{ links: languages }] : [],
           content: "<article></article>",
         },
       }),
@@ -881,6 +882,22 @@ describe("the engine's bricks", () => {
 
     assert.doesNotMatch(html, /<nav>/);
     assert.doesNotMatch(html, /<footer>[\s\S]*<ul>/);
+  });
+
+  test("the frame of a site in several languages leads to the page in each, the one being read marked", () => {
+    const html = frame(
+      [],
+      [],
+      [
+        { code: "en", name: "English", href: "/en/about", current: null },
+        { code: "de", name: "Deutsch", href: "/de/ueber-uns", current: "true" },
+      ],
+    );
+
+    assert.match(
+      html,
+      /<footer>\n {2}<p>.*<\/p>\n {2}<ul class="languages">\n {4}<li><a href="\/en\/about" hreflang="en" lang="en">English<\/a><\/li>\n {4}<li><a href="\/de\/ueber-uns" hreflang="de" lang="de" aria-current="true">Deutsch<\/a><\/li>\n {2}<\/ul>\n<\/footer>/,
+    );
   });
 
   test("the page is an article: its title in an h1, then its text", () => {

@@ -100,10 +100,11 @@ header {
 .site-name { font-weight: 700; text-decoration: none; }
 
 /* The links of the nav and of the footer are plain, so that the page being
-   shown, which the engine marks, is the one underlined. */
+   shown, and its language on a site in several, which the engine marks, are
+   the ones underlined. */
 nav ul, footer ul { display: flex; flex-wrap: wrap; gap: var(--space-m); list-style: none; }
 nav a, footer a { text-decoration: none; }
-[aria-current="page"] { text-decoration: underline; text-underline-offset: 0.2em; }
+[aria-current] { text-decoration: underline; text-underline-offset: 0.2em; }
 
 footer {
   display: flex;

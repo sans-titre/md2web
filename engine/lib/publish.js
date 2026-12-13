@@ -10,7 +10,7 @@
  * one site from replacing another.
  *
  * → 0 online, 1 not done: the build stopped (a refusal, or the engine's own
- * error), or the site was not sent. */
+ * error), the host is not said, or the site was not sent. */
 
 import { build } from "./action.js";
 import { firstLanguage } from "./config.js";
@@ -22,11 +22,16 @@ import { notDone, done as told } from "./tell.js";
 // Where the site goes. Whoever calls hands it over in the environment (make
 // reads it from deploy/), so that no credential is ever on a command line.
 // The host's certificate is always checked: only the local server's is not
-// (./preview.js).
+// (./preview.js). → the host, or null once what is missing is told.
 function host() {
   const { SEND_URL, SEND_TARGET, SEND_USER, SEND_PASSWORD } = process.env;
-  if (!SEND_URL || !SEND_TARGET || !SEND_USER)
-    throw new Error("send: SEND_URL, SEND_TARGET and SEND_USER say where the site goes");
+  if (!SEND_URL || !SEND_TARGET || !SEND_USER) {
+    const missing = Object.entries({ SEND_URL, SEND_TARGET, SEND_USER })
+      .filter(([, given]) => !given)
+      .map(([name]) => name);
+    notDone("send-no-host", { missing: missing.join(", ") });
+    return null;
+  }
   return {
     url: SEND_URL,
     target: SEND_TARGET,
@@ -42,6 +47,7 @@ function host() {
 function publish({ paths, verbose, go = false }) {
   speak(firstLanguage(paths));
   const to = host();
+  if (!to) return 1;
   if (!build(verbose, paths, true)) return 1;
 
   const done = send(to, { paths, verbose, dryRun: !go, progress: true });

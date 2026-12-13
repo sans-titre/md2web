@@ -16,6 +16,14 @@ fits anywhere in the designer's HTML.
   of `new --from`, the folders and the `.zip` a command takes; in zsh, with a
   line on each. The package installs it, nothing to set up.
 - **Added**: "Add a language" in the client's guide.
+- **Added**: the engine's frame leads from one language to the other, in its
+  footer, on a site that has several.
+- **Fixed**: `md2web send` with no host given ended on an error of Node; it says
+  which settings are missing and what each one is.
+- **Fixed**: a site with no `footer:` showed the word "undefined" at the foot
+  of its pages.
+- **Fixed**: a `--port` that is not a port is told as such, before anything is
+  built.
 - **Fixed**: a list's piece sharing its line with other HTML
   (`<div>{{> language page.languages}}</div>`) went out as it was written; it
   is now put in there.

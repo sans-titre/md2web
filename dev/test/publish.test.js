@@ -3,7 +3,7 @@ import { after, afterEach, beforeEach, describe, mock, test } from "node:test";
 import { inventory, writeManifest } from "../../engine/lib/plan.js";
 import { publish } from "../../engine/lib/publish.js";
 import { tellAs } from "../../engine/lib/tell.js";
-import { actionSite, capture, refuses, removeFolders, withLftp } from "./support.js";
+import { actionSite, capture, removeFolders, withLftp } from "./support.js";
 
 // A send, with a build.js that builds nothing and an lftp that is played
 // (support.js): what is under test is what publish asks of them and says.
@@ -145,12 +145,17 @@ describe("publish", () => {
     assert.equal(lftp.sessions().length, 0);
   });
 
-  test("the host is asked for before anything is built: without it, nothing starts", () => {
-    capture();
+  test("the host is asked for before anything is built: without it, what is missing is told and nothing starts", () => {
     for (const name of ["SEND_URL", "SEND_TARGET", "SEND_USER"]) {
+      const seen = capture();
       Object.assign(process.env, HOST);
       delete process.env[name];
-      refuses(() => publish({ paths: site.paths, verbose: false }), { message: /SEND_URL/ });
+      assert.equal(publish({ paths: site.paths, verbose: false }), 1);
+      assert.deepEqual(
+        seen.json().map(({ id, values }) => ({ id, values })),
+        [{ id: "send-no-host", values: { missing: name } }],
+      );
+      mock.restoreAll();
     }
     assert.deepEqual(site.started(), []);
   });

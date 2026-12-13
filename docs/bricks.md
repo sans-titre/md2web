@@ -177,7 +177,9 @@ link `url`, `title` (the page's, in the language of the page) and `current`
 (`page` on the page shown, as `aria-current` takes it, none otherwise):
 `{{> link page.navigation}}` puts a piece in once per link. The same two as
 menus, `page.navigationMenu` and `page.footerMenu`, each a list of one
-`{ links }`, or of none when the site has no such link: a piece that holds
+`{ links }`, or of none when the site has no such link, and
+`page.languagesMenu`, the links of `page.languages`, none on a site of one
+language: a piece that holds
 the `<nav>` or the `<ul>` is put in for a menu that exists and for no other,
 as `thumbnails` is for a picture. `page.nav` is the nav's links as HTML, one
 `<a>` per line, for a frame that writes it so.
@@ -213,7 +215,7 @@ theme's CSS makes it one.
 
 | Brick | Writes | Takes |
 |---|---|---|
-| `frame` | `<header>` (`<a class="site-name" href="/">`, `<nav><ul>` of the client's links), `<main>`, `<footer>` (the site's footer, then a `<ul>` of the client's footer links, if it gives some) | `page`, `site` |
+| `frame` | `<header>` (`<a class="site-name" href="/">`, `<nav><ul>` of the client's links), `<main>`, `<footer>` (the site's footer, then a `<ul>` of the client's footer links, if it gives some, then `<ul class="languages">`, the page in each language of a site in several) | `page`, `site` |
 | `page` | `<article>`, the title in `<h1>`, the text: the home, a file of `content/`, an entry | `title`, `text` |
 | `list` | a folder's page: the title, its own text if its file beside the folder holds one, then `<ul class="entries">` | `title`, `text`, `entries` |
 | `list-entry`, `list-entry-image` | one entry: `<li><a href><img alt=""><span>title</span></a></li>`, the `<img>` only if it has a picture | one entry |
@@ -447,7 +449,7 @@ client's language, listing the words the theme names. The CSS read is
 a template's ([reader.md](reader.md), `classesIn`): comments and strings
 blanked, a selector is the text before a `{`, a name counts as a whole word
 wherever it stands in one, so `.hours-note` is no `.hours`. The classes the
-engine writes itself are never words: `site-name`, `entries`, the body's kinds
+engine writes itself are never words: `site-name`, `entries`, `languages`, the body's kinds
 (`home`, `page`, `list`, `entry`, `not-found`), and any `page-*` or `in-*`. The
 words are one list for both uses.
 

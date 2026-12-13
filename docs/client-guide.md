@@ -122,7 +122,8 @@ language until then; a send waits for all of it:
 content/site.md → fr: title, author, tagline, city, description, footer, llmsIntro
 ```
 
-The menu that leads from one language to the other is your designer's.
+Each page then leads to itself in the other language, at its foot, or where
+your designer put that menu.
 
 ## 6. Send it, keep a copy
 
