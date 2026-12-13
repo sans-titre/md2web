@@ -10,6 +10,21 @@ ecosystem) and `md2web.md` (the client, the designer, the bricks), in
 `../../00-foundations/`. Where this file or
 `docs/` says otherwise, the foundations win and the doc is fixed.
 
+## Jump: what an installed md2web trips on
+
+For whoever installs the package and follows the README and the guide, on a
+site made from Linden.
+
+1. **A language menu in the engine's frame**: a site in several languages
+   leads from one to the other with no theme of its own; a site of one
+   language shows none.
+2. **`send` with no settings** says in plain words what is missing and where it
+   is given, never a Node stack.
+3. **No `footer:`**: its line goes, never the word "undefined".
+4. **A `--port` that is no port** is told as a wrong use.
+
+Shared out: the main agent alone, small fixes.
+
 ## 1. Protect the engine
 
 The net is in place: `make lint`, `make test`, the CI, the snapshot of the
