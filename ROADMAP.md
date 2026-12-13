@@ -57,9 +57,6 @@ Later:
 - An SPDX header (`GPL-3.0-or-later`) on every file, as md2pdf's carry.
 - Installed, `md2web rehearse` finds no local server (the local Apache lives in
   Docker) and tells it as "stop it (make docker remove)": say so in plain words.
-- The designer's first hour ([docs/designer-guide.md](docs/designer-guide.md))
-  starts from `make new-site`: an installed one starts from `md2web new` then
-  `md2web preview`.
 - `md2web --version`'s id is `git rev-parse --short`, which grows with a
   repository's size: a fixed `--short=N` if an interface compares the ids.
 - A push that redates main (safe-push) leaves `engine-split` and

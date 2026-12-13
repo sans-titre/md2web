@@ -9,46 +9,38 @@ detail is [bricks.md](bricks.md).
 
 ## 1. Make your site
 
-You need Linux, Docker, make and git (or, without Docker, a recent Node,
-vips, avifenc and curl: [below](#without-docker)). Clone md2web, which holds
-example sites of three sizes ([examples/](../examples/README.md)), and make
-yours from the one closest to it: `blank`, a home and a style sheet;
-`minimal`, Linden, a few pages in one language, a list of pieces with their
-pictures; `complete`, Quattro, several languages, folders of entries and
-bricks of its own. The first two are CSS alone: start from Linden.
+You need Debian or Ubuntu and md2web, from its package
+([the README](../README.md)). Make your site from the example closest to it:
 
 ```sh
-git clone <md2web's address> md2web
-cd md2web
-make new-site FROM=minimal TO=../my-site
-cd ../my-site
+md2web new my-site
+cd my-site
 ```
 
-Your folder holds Linden's theme and texts, as an example to change, a
-`site.json` with an id of its own, and the engine. It is a git repository
-of its own: commit as you go.
+That is Linden, a few pages in one language and a list of pieces with their
+pictures. `--from blank` gives a home and a style sheet, `--from quattro`
+several languages, folders of entries and bricks of its own. The first two are
+CSS alone: start from Linden.
+
+Your folder holds Linden's theme and texts, as an example to change, and a
+`site.json` with an id of its own; nothing of the engine. Keep it in git, if
+you use it: `git init`, then commit as you go.
 
 ## 2. See it, change it, see it again
 
 ```sh
-make site watch
+md2web preview --watch
 ```
 
 Open <http://localhost:8000>. Change `theme/style.css`, save, reload the
 page: you see your change a second or two later. A text of `content/`
 works the same way. Ctrl+C stops watching; the preview stays up until
-`make site down`. `make site status` says whether it runs. The preview
+`md2web stop`. `md2web status` says whether it runs. The preview
 answers on your machine only.
 
 What you see is the site as it will be online: the preview answers its
 addresses the way the host does (no extension, `/` to the reader's language,
 a 404 in each language), and nothing is added to the pages for it.
-
-### Without Docker
-
-`NATIVE=1 make site watch` runs the same on your machine, with its own Node,
-vips and avifenc. If one is missing, the command stops at once and names
-what to install.
 
 ## 3. Whose file is it
 
@@ -56,8 +48,7 @@ what to install.
 |---|---|---|
 | `content/` | the client's | the texts, their images, `site.md`: the site's title, footer, description, the nav's links |
 | `theme/` | yours | the look: a style sheet, its fonts, a favicon, a share card; shared by copying the folder |
-| `site.json`, `build.js`, `deploy/` | yours, this site only | its id, address, languages; where it is sent |
-| `engine/`, `reader/`, `Makefile` | the engine's | never edited here |
+| `site.json`, `deploy/` | yours, this site only | its id, address, languages; where it is sent |
 
 Never copy `site.json`'s `"id"` to another site: it is how a host tells two
 sites apart.
@@ -73,7 +64,8 @@ At its top, the site's values, named by their role: `--color-text`,
 
 Every page is the same frame: a `<header>` (the site's name, `.site-name`,
 and the nav, a `<ul>`), a `<main>` holding an `<article>` (the title in an
-`<h1>`, then the text) and a `<footer>` (a `<p>`, then a `<ul>` of links).
+`<h1>`, then the text) and a `<footer>` (a `<p>`, then a `<ul>` of links, and
+on a site in several languages a `<ul class="languages">`).
 A folder's page lists its entries in a `<ul class="entries">`, each a link
 holding a picture and a title, and an image alone on its line is a
 `<figure>`. The HTML says what a thing is, never how it looks: a list of
@@ -99,8 +91,7 @@ several words goes in quotes: `md2web font add "Source Serif 4"`). In a
 terminal it lists the font's variants first and asks which to keep (Enter alone
 keeps the regular and the bold); give instead, in quotes, the address
 fonts.google.com gives, and it takes the variants you chose there. The folder then carries the font: no network
-afterwards, and your visitors never ask Google for it. `md2web` is what
-`make install` links, or the `.deb` installs.
+afterwards, and your visitors never ask Google for it.
 By hand: put its file in `theme/fonts/` and write its `@font-face` with
 `src: url('/fonts/<file>')`. The pages preload it; nothing else to declare.
 A font cut in subsets, as the command writes it, is preloaded by its latin
@@ -137,7 +128,8 @@ follows them.
 
 A theme may write its own HTML: a brick is a folder of `theme/bricks/`, and
 one with the name of an engine's brick replaces it; a `theme/theme.json` says
-which brick makes which page and the words the theme writes in each language.
+which brick makes which page and the words the theme writes in each language,
+and a `theme/computed.js` the values it computes.
 Quattro does so, for its four languages and its folders linked to each other.
 It is the high limit, not a place to start:
 [bricks.md](bricks.md).
@@ -150,15 +142,21 @@ It says, in one sentence, which file to fix and why:
 theme/style.css: a @font-face names /fonts/Inter-Regular.woff2, and theme/fonts/ has no Inter-Regular.woff2
 ```
 
-Fix it and save: the preview builds again. `make site watch V=1` shows
-everything the tools print, Node's stack included.
+Fix it and save: the preview builds again. `md2web preview --watch
+--verbose` shows everything the tools print, Node's stack included.
 
 ## 9. Before it goes online
 
 `site.json`: the site's address (`"url"`), its languages, the first being
-the one it is written in first. `md2web send` says what a send would
-change, `md2web send --go` sends it (`make deploy production`, and `GO=1`, from
-a checkout). The first one asks where the site goes and keeps it in
+the one it is written in first.
+
+```sh
+md2web check        # every page, by the W3C's validator
+md2web send         # what a send would change, nothing sent
+md2web send --go    # sends
+```
+
+The first `md2web send` asks where the site goes and keeps it in
 `deploy/.env`, never committed: do it on the client's computer, and they are
-asked nothing. `make deploy local` first rehearses the send to an
-Apache of your machine, which answers on port 8001.
+asked nothing. What else the host's folder holds is removed by the first send,
+and listed before it.
