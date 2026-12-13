@@ -17,12 +17,13 @@ For the client whose site holds no engine, md2web installed, with neither
 typed in the environment. The real case: a small site on a shared host, sent
 over sftp or ftp.
 
-1. **The host asked once**: the first `md2web send` at a terminal asks for the
-   address, the folder, the login and the password (not shown as it is
-   typed), and keeps them in the site's `deploy/`, readable by that person
-   alone, out of git and of `md2web copy`. A designer can do it beforehand;
-   the client then only sends. An interface gives the same answers with no
-   question.
+1. **The host in `deploy/.env`**, the file `make` reads already, with its
+   names: `USER_production` and `PASSWORD_production`, and beside them
+   `URL_production` and `TARGET_production`. `md2web send` looks for
+   everything there. At a terminal it asks for what is missing, once, the
+   password not shown as it is typed, and writes it there, the file readable
+   by its owner alone, out of git and of `md2web copy`. A designer can do it
+   beforehand; an interface gives the same answers with no question.
 2. **The server's key**: over sftp, the first contact shows its fingerprint and
    where to check it, and goes on only on a yes; another key later stops the
    send, in plain words.
