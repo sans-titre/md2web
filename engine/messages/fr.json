@@ -33,7 +33,7 @@
   "send-done": "Site envoyé : {{url}}",
   "send-nothing": "Le site en ligne est déjà à jour.",
   "send-failed": "Le site n'a pas pu être envoyé ; vérifiez la connexion et réessayez.",
-  "send-no-host": "Rien n'a été envoyé : où va le site n'est pas dit. Il manque : {{missing}}. Tapez md2web send dans un terminal, qui le demande, ou écrivez-le dans deploy/.env.",
+  "send-no-host": "Rien n'a été envoyé : où va le site n'est pas dit. Il manque : {{missing}}. Répondez quand md2web send le demande, ou écrivez-le dans deploy/.env.",
   "send-bad-address": "Rien n'a été envoyé : « {{address}} » n'est pas l'adresse d'un hébergeur. Elle commence par sftp:// ou ftp://, comme sftp://ftp.example.org ; corrigez-la dans deploy/.env.",
   "send-ask": "Où va votre site ? Votre hébergeur vous a donné ces informations.",
   "send-ask-url": "Adresse, qui commence par sftp:// ou ftp:// (sftp://ftp.example.org) : ",
