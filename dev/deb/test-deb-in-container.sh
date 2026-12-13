@@ -138,6 +138,8 @@ fails curl -fsS "http://localhost:$PORT/" > /dev/null 2>&1
 [ ! -e .cache/preview.json ]
 echo "✓ md2web preview answers on its port, by the bundled Node, then stops"
 
+bash /tmp/test-send.sh
+
 # A site with its own engine/ is built by its own: its --version is its own (no
 # package file beside it, no git), and its build.js runs.
 cd "$WORK"

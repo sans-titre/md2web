@@ -14,6 +14,8 @@ for IMAGE in debian:bookworm ubuntu:24.04; do
     -v "$PWD/$DEB":/tmp/md2web.deb:ro \
     -v "$PWD/dev/deb/node.sha256":/tmp/node.sha256:ro \
     -v "$PWD/dev/deb/tab.zsh":/tmp/tab.zsh:ro \
+    -v "$PWD/dev/deb/answers.zsh":/tmp/answers.zsh:ro \
+    -v "$PWD/dev/deb/test-send.sh":/tmp/test-send.sh:ro \
     -v "$PWD/dev/deb/test-deb-in-container.sh":/tmp/test.sh:ro \
     "$IMAGE" \
     bash /tmp/test.sh
