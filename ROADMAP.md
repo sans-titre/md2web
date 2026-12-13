@@ -10,6 +10,34 @@ ecosystem) and `md2web.md` (the client, the designer, the bricks), in
 `../../00-foundations/`. Where this file or
 `docs/` says otherwise, the foundations win and the doc is fixed.
 
+## Jump: a client sends their site with md2web alone
+
+For the client whose site holds no engine, md2web installed, with neither
+`make` nor Docker: today their `send` has no host unless four variables are
+typed in the environment. The real case: a small site on a shared host, sent
+over sftp or ftp.
+
+1. **The host asked once**: the first `md2web send` at a terminal asks for the
+   address, the folder, the login and the password (not shown as it is
+   typed), and keeps them in the site's `deploy/`, readable by that person
+   alone, out of git and of `md2web copy`. A designer can do it beforehand;
+   the client then only sends. An interface gives the same answers with no
+   question.
+2. **The server's key**: over sftp, the first contact shows its fingerprint and
+   where to check it, and goes on only on a yes; another key later stops the
+   send, in plain words.
+3. **`send` says, `send --go` sends**, as today; with no `--go`, its last line
+   says how to send.
+4. **`make deploy production` calls the same**: one place for the host, for the
+   sites that hold their engine too.
+5. **The guides**: the client's "Send it" and the designer's hour say these
+   commands, no more `make`.
+
+Proven by a whole send, from the installed package, to a local server over
+ftp and over sftp; nothing goes to a real host.
+
+Shared out: the main agent alone, passwords and hosts being at stake.
+
 ## 1. Protect the engine
 
 The net is in place: `make lint`, `make test`, the CI, the snapshot of the
