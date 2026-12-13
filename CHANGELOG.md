@@ -8,6 +8,8 @@ Each version opens on a short summary: the release page shows it.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-13
+
 Tab completes `md2web` in bash and in zsh, and a site in two languages goes
 smoothly: the client's guide says how to add a language, and the language menu
 fits anywhere in the designer's HTML.
