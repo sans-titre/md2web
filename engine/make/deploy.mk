@@ -62,8 +62,9 @@ deploy-local: $$(build_image_unless_native)
 	$(apache_up)
 	$(call cli,rehearse --port $(REHEARSAL_PORT) --ftp-port $(FTP_PORT))
 
-# A terminal on both ends: -it, so that the CLI can ask. make -n shows it.
-on_terminal = $$([ -t 0 ] && [ -t 1 ] && echo -it)
+# Someone at a terminal: -it, so that the CLI can ask. Looked for on stderr,
+# where it asks: stdout, inside $$(…), is never a terminal.
+on_terminal = $$([ -t 0 ] && [ -t 2 ] && echo -it)
 
 # The CLI builds the site, sends it and says so, in the site's language; V=1
 # adds what the tools print. --name: Docker refuses a second container of the
