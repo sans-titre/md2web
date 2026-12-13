@@ -28,9 +28,7 @@ over sftp or ftp.
    send, in plain words.
 3. **`send` says, `send --go` sends**, as today; with no `--go`, its last line
    says how to send.
-4. **`make deploy production` calls the same**: one place for the host, for the
-   sites that hold their engine too.
-5. **The guides**: the client's "Send it" and the designer's hour say these
+4. **The guides**: the client's "Send it" and the designer's hour say these
    commands, no more `make`.
 
 Proven by a whole send, from the installed package, to a local server over
