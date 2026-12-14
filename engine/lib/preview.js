@@ -172,7 +172,7 @@ async function serving({ paths, port = DEFAULT_PORT }) {
 
   const started = await start(paths.OUTPUT, port);
   if (started === "busy") {
-    notDone("preview-port-busy", { port });
+    notDone("preview-port-busy", { port, next: String(Number(port) + 1) });
     return null;
   }
   if (started === "failed") {

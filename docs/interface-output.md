@@ -57,7 +57,7 @@ build starts, the connection, what is sent):
 | `new` | `new-done`, with the folder in `values.folder` | `new-exists` (`values.folder`), `new-in-site`, `new-no-identity`, `new-failed` |
 | `build` | `build-done` | a refused build ends on its refusals |
 | `check` | `check-done`, with the pages counted in `values.count`; `--summary` adds `summary-written` (`values.count`, `values.flagged`), after a check that found errors too | `check-no-site`, `check-failed`; errors found end on `html-invalid` refusals, one per error: `file` the page, `values.line` and `values.message` |
-| `preview` | `preview-ready`, with the address in `values.url` (the port it got, when 0 was asked for); `--watch` adds `preview-watching` once the server is up and ends on `preview-watch-stopped` at Ctrl+C | `preview-port-busy` (`values.port`), `preview-not-started`; a refused build ends on its refusals |
+| `preview` | `preview-ready`, with the address in `values.url` (the port it got, when 0 was asked for); `--watch` adds `preview-watching` once the server is up and ends on `preview-watch-stopped` at Ctrl+C | `preview-port-busy` (`values.port`, and `values.next`, the port to try), `preview-not-started`; a refused build ends on its refusals |
 | `stop` | `preview-stopped`, or `preview-none` when none ran | |
 | `status` | `preview-running` with the address, or `preview-none` | |
 | `rehearse` | `rehearsal-ready`, with the address of the local Apache | `rehearsal-not-sent`, `send-other-site` |

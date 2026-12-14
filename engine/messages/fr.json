@@ -49,7 +49,7 @@
   "send-no-access": "L'hébergeur refuse la connexion, ou le dossier du site n'y est pas. Vérifiez l'identifiant, le mot de passe et le dossier : ceux déjà retenus sont dans deploy/.env.",
   "send-other-site": "Ce dossier de l'hébergeur contient un autre site, {{site}} : rien n'a été envoyé.",
   "preview-ready": "Aperçu prêt : {{url}}",
-  "preview-port-busy": "L'aperçu n'a pas pu démarrer : un autre programme utilise déjà le port {{port}}. Arrêtez-le, ou choisissez un autre port.",
+  "preview-port-busy": "L'aperçu n'a pas pu démarrer : un autre programme utilise déjà le port {{port}}. Arrêtez-le, ou choisissez un autre port : md2web preview --port {{next}}.",
   "preview-not-started": "L'aperçu n'a pas pu démarrer ; réessayez.",
   "rehearsal-ready": "Répétition prête : {{url}}",
   "rehearsal-not-sent": "Le serveur local n'a pas reçu le site ; arrêtez-le (make docker remove) et refaites la répétition.",

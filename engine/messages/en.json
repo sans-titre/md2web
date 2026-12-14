@@ -49,7 +49,7 @@
   "send-no-access": "The host refused the connection, or the site's folder is not there. Check the login, the password and the folder: the ones already kept are in deploy/.env.",
   "send-other-site": "This folder of the host holds another site, {{site}}: nothing was sent.",
   "preview-ready": "Preview ready: {{url}}",
-  "preview-port-busy": "The preview could not start: another program already uses port {{port}}. Stop it, or choose another port.",
+  "preview-port-busy": "The preview could not start: another program already uses port {{port}}. Stop it, or choose another port: md2web preview --port {{next}}.",
   "preview-not-started": "The preview could not start; try again.",
   "rehearsal-ready": "Rehearsal ready: {{url}}",
   "rehearsal-not-sent": "The local server did not take the site; stop it (make docker remove) and run the rehearsal again.",

@@ -164,7 +164,7 @@ describe("the preview: start, look, stop", () => {
     const { port } = /** @type {import("node:net").AddressInfo} */ (held.address());
     try {
       assert.equal(await preview({ paths: site.paths, port: String(port), verbose: false }), 1);
-      assert.deepEqual(told(seen).at(-1)?.values, { port: String(port) });
+      assert.deepEqual(told(seen).at(-1)?.values, { port: String(port), next: String(port + 1) });
       assert.equal(told(seen).at(-1)?.id, "preview-port-busy");
       assert.equal(fs.existsSync(stateFile(site)), false);
     } finally {
