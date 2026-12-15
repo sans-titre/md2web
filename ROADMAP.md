@@ -69,6 +69,15 @@ Later:
 - An image inside a block that takes lines (`::: contact`) is refused as
   "must be alone on its line", though it is: say that the block takes no
   image. "A note written twice" points at the first one, not the repeat.
+- A brick cannot leave out a heading whose list is empty: BL's object
+  writes "Part of" over an empty list when no project names it, and hides
+  both in CSS. A part written only when its list has items.
+- A video cannot be in a group (`::: carousel` refuses it, "a video goes
+  alone on its line"): BL's object made of a video cannot open on it,
+  beside its text, as the others open on their pictures. The refusal is one
+  line; the group's piece, one for every item and with no condition, cannot
+  write a facade for one item and a picture for another: the same lack as
+  the empty list's heading above, one mechanism for both.
 - `markdown.test.js` proves again what `reader-read.test.js` proves (caption
   quotes, `{…}` after a space, a block of pairs): one claim, one level.
 - From the first release: each bug reported gets its test, in a folder of
