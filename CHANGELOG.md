@@ -8,6 +8,11 @@ Each version opens on a short summary: the release page shows it.
 
 ## [Unreleased]
 
+## [0.4.0]
+
+A brick writes a part only when it has something to show: a heading leaves
+with its empty list, and a group takes a video beside its pictures.
+
 - **Changed**: `md2web preview`, when its port is taken, says the command that
   chooses another.
 - **Added**: a brick writes a part under a condition, with Mustache's
