@@ -69,6 +69,9 @@ Later:
 - An image inside a block that takes lines (`::: contact`) is refused as
   "must be alone on its line", though it is: say that the block takes no
   image. "A note written twice" points at the first one, not the repeat.
+- A brick cannot leave out a heading whose list is empty: BL's object
+  writes "Part of" over an empty list when no project names it, and hides
+  both in CSS. A part written only when its list has items.
 - `markdown.test.js` proves again what `reader-read.test.js` proves (caption
   quotes, `{…}` after a space, a block of pairs): one claim, one level.
 - From the first release: each bug reported gets its test, in a folder of
