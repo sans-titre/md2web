@@ -10,19 +10,6 @@ ecosystem) and `md2web.md` (the client, the designer, the bricks), in
 `../../00-foundations/`. Where this file or
 `docs/` says otherwise, the foundations win and the doc is fixed.
 
-## Current chantier: sections in the bricks
-
-For BL, and Quattro's `inverse` lists: a brick writes a part only under a
-condition, with Mustache's sections, `{{#key}}…{{/key}}` when the value is
-there and not empty, `{{^key}}…{{/key}}` when it is not. A condition only:
-a list is still gone over by `{{> piece list}}`. It delivers:
-
-- BL's object leaves out "Part of" and its list when no project names it,
-  in its HTML, not hidden in CSS;
-- a video in a group (`::: carousel`), its item handed `video`, null for an
-  image, the group's piece writing a facade for one and a picture for the
-  other; the page carries the video brick's CSS and JavaScript then.
-
 ## 1. Protect the engine
 
 The net is in place: `make lint`, `make test`, the CI, the snapshot of the
@@ -122,6 +109,8 @@ Later:
 - An entry whose brick takes no date is handed `year` as an empty text, so a
   piece that writes it (Quattro's `list-entry`) leaves an empty
   `<span class="year">` in the people's list: a section, `{{#year}}`.
+- BL's object and carousel take the sections (`{{#projets}}`, `{{#video}}`)
+  once an installed release carries them: its theme, not the engine.
 - An entry's `thumbnails`, a list of one or none for a piece to put in the
   picture only when there is one: a section does it, an entry with none
   handed `image` as null.
