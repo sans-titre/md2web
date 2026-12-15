@@ -26,9 +26,24 @@
  * page does. (Mustache does the same for a partial on a line of its own.)
  * A {{key}} in the middle of a line is put in as it is.
  *
+ * A part written under a condition: {{#key}}…{{/key}} keeps it when the value
+ * is there and not empty (a list of none, an empty text, false and null being
+ * empty), {{^key}}…{{/key}} when it is empty (Mustache's sections and inverted
+ * sections). A condition only, the values inside staying the brick's: a list
+ * is gone over by {{> name list}}. A tag alone on its line takes the line
+ * away with it, as Mustache's do. Sections nest; one left open fails when the
+ * theme is loaded (unclosedSection, ./bricks.js).
+ *
  * What is put in is never read again as a template: a text that writes
  * {{title}}, to speak of templates, shows it. */
 
+// A section's tag alone on its line: the tag, its line gone.
+const SECTION_LINE = /^[ \t]*(\{\{[#^/][\w.]+\}\})[ \t]*(?:\r?\n|$)/gm;
+// The innermost section: its tag, its key, then what it holds, which opens
+// no other section, up to its closing tag.
+const SECTION = /\{\{([#^])([\w.]+)\}\}((?:(?!\{\{[#^])[\s\S])*?)\{\{\/\2\}\}/;
+// Any section's tag, left once every section is resolved: one not closed.
+const SECTION_TAG = /\{\{[#^/][\w.]+\}\}/;
 const EACH = /^([ \t]*)\{\{>\s*([\w-]+)\s+([\w.]+)\s*\}\}[ \t]*(\r?\n|$)/gm;
 const EACH_AMONG = /^.*\{\{>\s*[\w-]+\s+[\w.]+\s*\}\}.*$/gm;
 const EACH_CALL = /\{\{>\s*([\w-]+)\s+([\w.]+)\s*\}\}/g;
@@ -62,6 +77,16 @@ class MissingValue extends Error {
     /** @type {string | undefined} */
     this.piece = undefined;
   }
+}
+
+// template with its sections resolved, the innermost first: each one's part
+// kept when keep(sign, key) says so, else taken away.
+/** @param {string} template @param {(sign: string, key: string) => boolean} keep */
+function sections(template, keep) {
+  let kept = template.replace(SECTION_LINE, "$1");
+  while (SECTION.test(kept))
+    kept = kept.replace(SECTION, (_whole, sign, key, inside) => (keep(sign, key) ? inside : ""));
+  return kept;
 }
 
 // piece: name → the text of that piece, for a {{> name list}}.
@@ -109,7 +134,13 @@ function render(template, values, piece) {
       })
       .join("\n");
   };
-  return template
+  // The value of a section: kept when there and not empty.
+  const shown = (key) => {
+    const at = found(key);
+    if (at === undefined) throw new MissingValue(key, Object.keys(values));
+    return Array.isArray(at) ? at.length > 0 : at != null && at !== false && at !== "";
+  };
+  return sections(template, (sign, key) => shown(key) === (sign === "#"))
     .replace(EACH, (_line, indent, name, key, newline) => line(each(name, key), indent, newline))
     .replace(EACH_AMONG, (whole) => {
       const [indent] = whole.match(/^[ \t]*/) ?? [""];
@@ -134,4 +165,11 @@ function render(template, values, piece) {
     .replace(HELD, (_mark, at) => held[Number(at)]);
 }
 
-export { AROUND, indented, MissingValue, render };
+// The first section tag of a template that is not closed, or opened in
+// another's place (no section left once each is resolved): → the tag, or "".
+/** @param {string} template */
+function unclosedSection(template) {
+  return sections(template, () => false).match(SECTION_TAG)?.[0] ?? "";
+}
+
+export { AROUND, indented, MissingValue, render, unclosedSection };

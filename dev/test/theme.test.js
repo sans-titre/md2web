@@ -639,6 +639,7 @@ describe("the bricks a text names: layouts, fences, modifiers", () => {
     assert.deepEqual(strip, {
       kind: "group",
       template: "<div>\n  {{> strip-item images}}\n</div>",
+      videos: false,
     });
     assert.equal(contact.kind, "block");
     assert.equal(facts.kind, "pairs");
@@ -656,6 +657,28 @@ describe("the bricks a text names: layouts, fences, modifiers", () => {
           /^theme\/bricks\/wide\/wide\.html: \{\{source\}\} is not a value the engine fills in \(image\.src/,
       },
     );
+  });
+
+  test("a group whose piece names a video takes one: a section on it, its values checked", () => {
+    const reel = {
+      "bricks/reel/reel.html": "<div>\n  {{> reel-item images}}\n</div>",
+      "bricks/reel/brick.json": syntax({ images: "images" }),
+    };
+    const { imageLayouts } = theme({
+      ...reel,
+      "bricks/reel/reel-item.html":
+        '{{#video}}<a href="{{video.href}}">{{/video}}<img src="{{image.src}}">{{#video}}</a>{{/video}}',
+    });
+    assert.equal(imageLayouts.reel.videos, true);
+    refuses(() => theme({ ...reel, "bricks/reel/reel-item.html": "{{#film}}x{{/film}}" }), {
+      message: /^theme\/bricks\/reel\/reel-item\.html: \{\{film\}\} is not a value/,
+    });
+  });
+
+  test("a section left open is refused when the theme is loaded, naming its file and tag", () => {
+    refuses(() => theme({ "bricks/landing/landing.html": "{{#text}}<p>{{text}}</p>" }), {
+      message: /^theme\/bricks\/landing\/landing\.html: the section \{\{#text\}\} is not closed/,
+    });
   });
 
   test("an image folder with no image.html is refused: it replaces the engine's, which an image needs", () => {

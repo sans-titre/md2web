@@ -15,6 +15,7 @@ import { currentLanguage, forLanguage, textIn } from "./i18n.js";
 import { escapeAttr } from "./markdown.js";
 import { ENGINE_BRICKS } from "./paths.js";
 import { stripCss, stripHtml, stripJs } from "./strip.js";
+import { unclosedSection } from "./template.js";
 
 // {{> name key="value" …}}: the piece name.html, written in place. It
 // sees the same values as the brick that calls it, and each key="value"
@@ -77,13 +78,19 @@ const IMAGE_PARTS = [
 const MODIFIED = ["class", "style"];
 const IMAGE_VALUES = [...IMAGE_PARTS.map((part) => `image.${part}`), ...MODIFIED, "caption"];
 const VIDEO_VALUES = [...IMAGE_VALUES, "video.href", "video.embed"];
+// A piece that names a video's values, or a section on it: {{video.href}},
+// {{#video}}, {{^video}}.
+const NAMES_VIDEO = /\{\{[#^]?video[.}]/;
 
 // A word of the theme, {{words.name}}, is no value: the brick has it once
-// read for a language, and the theme checks its name (WORD, loadBricks).
+// read for a language, and the theme checks its name (WORD, loadBricks). A
+// section's key ({{#video}}) may be a value whose parts are known
+// (video.href).
 function checkValues(template, label, known) {
-  for (const [, key] of template.matchAll(/\{\{([\w.]+)\}\}/g)) {
+  for (const [, key] of template.matchAll(/\{\{[#^/]?([\w.]+)\}\}/g)) {
     if (key.startsWith("words.")) continue;
-    if (!known.includes(key)) fail("theme-value-unknown", { label, key, known: known.join(", ") });
+    if (!known.some((value) => value === key || value.startsWith(`${key}.`)))
+      fail("theme-value-unknown", { label, key, known: known.join(", ") });
   }
 }
 
@@ -188,6 +195,9 @@ function loadBricks({ BRICKS }, fontUrls, frame, words = {}, engineWords = {}) {
       for (const file of fs.readdirSync(dir).filter((f) => f.endsWith(".html"))) {
         const name = path.basename(file, ".html");
         const label = `${shown}/${folder}/${file}`;
+        const source = stripHtml(readText(path.join(dir, file)));
+        const tag = unclosedSection(source);
+        if (tag) fail("theme-section-unclosed", { label, tag });
         const known = pieces.get(name);
         if (known && !(known.engine && !engine))
           fail("theme-piece-twice", { label, name, other: known.label });
@@ -195,7 +205,7 @@ function loadBricks({ BRICKS }, fontUrls, frame, words = {}, engineWords = {}) {
           label,
           folder,
           engine,
-          source: stripHtml(readText(path.join(dir, file))),
+          source,
         });
       }
     }
@@ -262,16 +272,20 @@ function loadBricks({ BRICKS }, fontUrls, frame, words = {}, engineWords = {}) {
     const calls = [...template.matchAll(EACH_CALL)];
     if (listed.length && !calls.some(([, , list]) => list === listed[0][0]))
       fail("theme-list-unused", { file: main.label, list: listed[0][0], label });
+    // A group takes a video when its piece names it ({{#video}}…): the
+    // piece then writes a facade for a video and a picture for an image.
+    let videos = false;
     for (const [call, piece, list] of calls) {
       if (!listed.length || list !== listed[0][0])
         fail("theme-list-unknown", { file: main.label, call, list });
       const item = pieces.get(piece);
       if (!item) fail("theme-list-piece-missing", { file: main.label, call, piece });
       /** @type {Record<string, string[]>} */
-      const itemValues = { group: IMAGE_VALUES, block: ["text"], pairs: ["label", "value"] };
+      const itemValues = { group: VIDEO_VALUES, block: ["text"], pairs: ["label", "value"] };
       checkValues(written(piece), item.label, itemValues[kind]);
+      if (kind === "group" && NAMES_VIDEO.test(written(piece))) videos = true;
     }
-    layouts[name] = { kind, template };
+    layouts[name] = { kind, template, videos };
   }
   if (layouts.image.kind !== "layout") fail("theme-image-list");
   checkModifiers(modifiers, layouts);

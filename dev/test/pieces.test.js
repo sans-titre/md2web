@@ -163,8 +163,16 @@ describe("listItem", () => {
     assert.equal(item.image.fit, fit);
   });
 
-  test("the first image of a group counts, the preview of a video does not", () => {
-    const group = { brick: "strip", values: { images: [{ image: picture }] } };
+  test("the first image of a group counts, the preview of a video does not, alone or in it", () => {
+    const group = {
+      brick: "strip",
+      values: {
+        images: [
+          { image: { ...picture, src: "/w.avif" }, video: {} },
+          { image: picture, video: null },
+        ],
+      },
+    };
     const video = { brick: "video", values: { image: { ...picture, src: "/v.avif" }, video: {} } };
     assert.equal(inGerman(() => listItem(texted(video, group), 0)).image.src, picture.src);
     assert.deepEqual(inGerman(() => listItem(texted(video), 0)).thumbnails, []);

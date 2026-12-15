@@ -25,7 +25,7 @@ import { fail } from "./designer.js";
  */
 
 /** @typedef {{ on: string[], value?: string, layout: boolean }} Modifier */
-/** @typedef {{ layouts: Record<string, { kind: string }>, modifiers: Record<string, Modifier> }} Declaration */
+/** @typedef {{ layouts: Record<string, { kind: string, videos?: boolean }>, modifiers: Record<string, Modifier> }} Declaration */
 
 // paths: the site's (./paths.js). layouts: the theme's bricks a text names, of
 // which Read needs the kind; modifiers: its modifiers, where each applies
@@ -35,7 +35,7 @@ import { fail } from "./designer.js";
 // send: built to be sent, which refuses what a preview only lists (a
 // translation missing) and leaves the drafts out.
 /**
- * @param {{ paths: import("./paths.js").SitePaths, imageWidths: number[], layouts: Record<string, { kind: string }>, modifiers?: Record<string, Modifier>, words?: string[], fit?: string, send?: boolean }} options
+ * @param {{ paths: import("./paths.js").SitePaths, imageWidths: number[], layouts: Record<string, { kind: string, videos?: boolean }>, modifiers?: Record<string, Modifier>, words?: string[], fit?: string, send?: boolean }} options
  * @returns {BuildContext}
  */
 function createBuildContext({

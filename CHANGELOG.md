@@ -10,6 +10,10 @@ Each version opens on a short summary: the release page shows it.
 
 - **Changed**: `md2web preview`, when its port is taken, says the command that
   chooses another.
+- **Added**: a brick writes a part under a condition, with Mustache's
+  sections (`{{#key}}…{{/key}}`, `{{^key}}…{{/key}}`): a heading leaves with
+  its empty list.
+- **Added**: a video in a group whose piece names it (`{{#video}}`).
 
 ## [0.3.0]
 

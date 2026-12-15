@@ -19,7 +19,7 @@
   "image-is-working-file": "{{file}}: {{src}} is the working file of a design application, which the site does not take: export the image as JPEG or PNG.",
   "image-is-document": "{{file}}: {{src}} is a document, not an image: export the page you want as JPEG or PNG.",
   "video-link": "{{file}}: the video {{src}} cannot be a link.",
-  "video-in-group": "{{file}}: the video {{src}} cannot be in a group; a video goes alone on its line.",
+  "video-in-group": "{{file}}: the video {{src}} cannot be in this group ({{group}}); a video goes alone on its line here.",
   "video-unreachable": "{{file}}: the video {{url}} cannot be reached on {{host}} ({{why}}); check the address and the connection.",
   "language-unknown": "{{file}}: \"+++ {{lang}}\" is not a language of the site. Possible: {{known}}.",
   "language-only-one": "{{file}}: \"+++ {{lang}}\": this site is written in {{first}} only.",

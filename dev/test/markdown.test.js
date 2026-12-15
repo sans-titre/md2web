@@ -29,6 +29,9 @@ const figure =
   '<figure><img src="{{image.src}}" alt="{{image.alt}}" class="img {{class}}" style="{{style}}" loading="{{image.loading}}" fetchpriority="{{image.priority}}">\n<figcaption>{{caption}}</figcaption>\n</figure>';
 const PIECES = {
   "strip-item": '<img src="{{image.src}}" loading="{{image.loading}}">',
+  // A group that takes videos: a facade for one, a picture for an image.
+  "reel-item":
+    '{{#video}}<a href="{{video.href}}"><img src="{{image.src}}"></a>{{/video}}{{^video}}<img src="{{image.src}}">{{/video}}',
   "contact-line": "{{text}}<br>",
   fact: "<dt>{{label}}</dt><dd>{{value}}</dd>",
   // The engine's block (engine/bricks/block/block.html).
@@ -43,6 +46,7 @@ const THEME = {
       kind: "group",
       template: '<div data-count="{{images.length}}">\n  {{> strip-item images}}\n</div>',
     },
+    reel: { kind: "group", template: "<div>\n  {{> reel-item images}}\n</div>", videos: true },
     contact: {
       kind: "block",
       template: "<address>\n  {{> contact-line lines}}\n</address>",
@@ -416,8 +420,20 @@ describe("markdown, a video", () => {
     refuses(() => html(`![](${url}){wide}`));
   });
 
-  test("a video cannot be in a group", () => {
-    refuses(() => html(`::: strip\n![](${url})\n:::`));
+  test("a video in a group whose piece names none is refused, naming the group", () => {
+    refuses(() => html(`::: strip\n![](${url})\n:::`), { message: /strip/ });
+  });
+
+  test("a video in a group whose piece names one: its facade, beside an image", () => {
+    const uses = new Set();
+    const page = html(`::: reel\n![](${url})\n![Un pain](bread.png)\n:::`, photo, uses);
+    assert.match(
+      page,
+      new RegExp(
+        `^<div>\n {2}<a href="${url}"><img src="[^"]+${key}[^"]+"></a>\n {2}<img src="[^"]+bread[^"]+">\n</div>$`,
+      ),
+    );
+    assert.ok(uses.has("video"), "the page carries the video brick's CSS and script");
   });
 });
 

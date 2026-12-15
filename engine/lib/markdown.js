@@ -143,6 +143,7 @@ function imageValues(info, { alt, classes, style, caption, lead, fit }) {
     class: classes.join(" "),
     style,
     caption: caption || null,
+    video: null,
   };
 }
 
@@ -163,14 +164,18 @@ const declaredIn = (classes, ctx) =>
 // values that brick is handed (the image, its modifiers, its caption; a
 // video's two more), the modifiers it uses and the link it leads to, if it is
 // one. → { brick, values, modifiers, href }. inGroup: it is one of a group's,
-// laid out by the group's own piece. A video address in place of a file: the
+// laid out by the group's own piece; group: that group's brick, which takes a
+// video if its piece names one. A video address in place of a file: the
 // video's facade (./video.js, theme/bricks/video/video.html), its preview
-// linking to the video until the theme's script swaps in the player.
-function resolveImage({ image, lead, inGroup }, ctx) {
+// linking to the video until the theme's script swaps in the player. An
+// image's video is null, for a group's piece to tell one from the other
+// ({{#video}}, ./template.js).
+function resolveImage({ image, lead, inGroup }, ctx, group = "") {
   const { alt, src, srcRaw, caption, href, mods } = image;
   const here = where(ctx, srcRaw);
   if (isVideo(src)) {
-    if (inGroup) refuse("video-in-group", { ...here, src });
+    if (inGroup && !ctx.build.theme.layouts[group]?.videos)
+      refuse("video-in-group", { ...here, src, group });
     if (href) refuse("video-link", { ...here, src });
     const { classes, style } = modifiers(mods, ctx.build.theme.declaration, here, "video");
     const video = prepareVideo(ctx.build, { url: src, prefix: ctx.prefix, where: here });
@@ -237,8 +242,9 @@ function figure(item, ctx) {
   return block;
 }
 
-// A group: a brick with its images, and where each leads, each filled as its
-// own image is prepared, so that every one that cannot be is told.
+// A group: a brick with its images and videos, and where each leads, each
+// filled as its own image is prepared, so that every one that cannot be is
+// told.
 function group({ brick, images, values, modifiers: own }, ctx) {
   const block = {
     brick,
@@ -249,10 +255,11 @@ function group({ brick, images, values, modifiers: own }, ctx) {
   const used = new Array(images.length);
   for (const [k, item] of images.entries()) {
     listed(ctx, () => {
-      const resolved = resolveImage(item, ctx);
+      const resolved = resolveImage(item, ctx, brick);
       block.values.images[k] = resolved.values;
       block.links[k] = resolved.href;
-      used[k] = resolved.modifiers;
+      // A video brings the video brick's CSS and script to the page.
+      used[k] = [...resolved.modifiers, ...(resolved.values.video ? [resolved.brick] : [])];
       block.modifiers = [...new Set([...own, ...used.flat()])];
     });
   }

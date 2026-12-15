@@ -15,13 +15,13 @@ const SUMMARY_MAX = 200;
 const EAGER_THUMBNAILS = 3;
 
 // The first image of a text, in the language being written: an image alone on
-// its line, or the first of a group, a video's preview not being an image of
-// the text. Its parts as they are once prepared (./markdown.js), none until
+// its line, or the first of a group that is no video, a video's preview not
+// being an image of the text. Its parts as they are once prepared (./markdown.js), none until
 // then. → the image's parts, or undefined.
 function firstImage(description) {
   for (const block of valueIn(description ?? {}, currentLanguage()) ?? []) {
     const { image, images, video } = block.values ?? {};
-    const found = video ? undefined : (image ?? images?.[0]?.image);
+    const found = video ? undefined : (image ?? images?.find((item) => !item.video)?.image);
     if (found) return found;
   }
   return undefined;

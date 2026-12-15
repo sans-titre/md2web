@@ -208,9 +208,9 @@ prepares them its own way and every refusal can be told at once. md2web lists
 what each text names while it reads it (its images, its videos, its header's
 thumbnail), and once every text is read prepares the whole list in one pass:
 the file found, cut, put under `/medias/`, each block then filled with its
-brick and values. A refusal there (a file missing, a video in a group) is
-noted and the pass goes on, so a text with three missing images says the
-three, as a header's lines are told. Astro does the same: it collects every
+brick and values. A refusal there (a file missing, a video in a group that
+takes none) is noted and the pass goes on, so a text with three missing
+images says the three, as a header's lines are told. Astro does the same: it collects every
 image a build uses and optimizes them together at the end.
 
 ## Where its edge is

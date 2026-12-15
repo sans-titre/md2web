@@ -268,6 +268,27 @@ A `{{key}}` alone on its line takes the line's indentation, each line of its
 value indented by it, and the line goes if the value is empty: a value is
 written with no indentation of its own, wherever it ends up.
 
+### A part written under a condition
+
+Mustache's sections: `{{#key}}…{{/key}}` writes its part when the value is
+there and not empty, `{{^key}}…{{/key}}` when it is empty, a list of none, an
+empty text, `false` and null being empty. A heading over a list goes with the
+list:
+
+```html
+{{#projects}}
+<h2>{{words.partOf}}</h2>
+<ul>
+  {{> item projects}}
+</ul>
+{{/projects}}
+```
+
+A condition only, the values inside staying the brick's: a list is gone over
+by `{{> name list}}`. A tag alone on its line takes its line away. Sections
+nest; one left open is refused when the theme is loaded, and a section's key
+is checked as a `{{key}}` is.
+
 ### A brick inside another, two ways
 
 - `{{> name list}}` puts the piece `name` once per item of `list`, where it is
@@ -405,7 +426,7 @@ sharing it. Its `brick.json` says how a text names it:
 | Its folder | A text names it with | It is handed |
 |---|---|---|
 | `image/`, `video/`, by those names | an image alone on its line; a video address | the image, `class`, `style`, `caption` (a video: `video.href`, `video.embed` too) |
-| `"images": "images"` | `::: strip`, image lines, `:::` | `images`, a list, each item an image as above; `{{images.length}}` is how many; `class`, `style` |
+| `"images": "images"` | `::: strip`, image lines, `:::` | `images`, a list, each item an image or a video as above, an image's `video` being null; `{{images.length}}` is how many; `class`, `style` |
 | `"lines": "lines"` | `::: contact`, lines of text, `:::` | `lines`, a list of `{ text }`; and `year`, with `"year": "date"`; `class`, `style` |
 | `"pairs": "pairs"` | `::: facts`, `label: value` lines, `:::` | `pairs`, a list of `{ label, value }`; and `year`, with `"year": "date"`; `class`, `style` |
 | `"on": ["image"]` and a `<name>.html` | `{wide}` after one image: a layout, its HTML in place of the image's | the image, `class`, `style`, `caption` |
@@ -476,7 +497,10 @@ line of pairs is cut at its first colon followed by a space, the French
 ` : ` too; a line with none is refused, at its line. In the Markdown copy, a
 block of lines or of pairs opens under its name, as a heading. An image that is a link
 has the engine's `<a>` around the whole brick, or around its own piece in a
-group. A video goes alone on its line, not in a group. `image` is required.
+group. A video goes in a group whose piece names it, a section telling it
+from an image (`{{#video}}` its facade, `{{^video}}` its picture), and its
+page then carries the `video` brick's CSS and JavaScript; in any other group
+it is refused. `image` is required.
 
 ## CSS and JavaScript
 

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { render } from "../../engine/lib/template.js";
+import { render, unclosedSection } from "../../engine/lib/template.js";
 import { refuses } from "./support.js";
 
 describe("render", () => {
@@ -160,5 +160,59 @@ describe("render, a value that is not there", () => {
       render('<img\n  src="a.avif"\n  style="{{style}}">', { style: null }),
       '<img\n  src="a.avif">',
     );
+  });
+});
+
+describe("render, a section", () => {
+  const part = "<h2>Part of</h2>\n<ul>\n  {{> item projects}}\n</ul>";
+  const object = `<article>{{title}}</article>\n{{#projects}}\n${part}\n{{/projects}}\n<footer></footer>`;
+  const item = () => "<li>{{name}}</li>";
+
+  test("a list with items keeps its part, the tags' lines gone", () => {
+    assert.equal(
+      render(object, { title: "Zebra", projects: [{ name: "Lab" }] }, item),
+      "<article>Zebra</article>\n<h2>Part of</h2>\n<ul>\n  <li>Lab</li>\n</ul>\n<footer></footer>",
+    );
+  });
+
+  test("an empty list, an empty text, false and null take the part away", () => {
+    const told = "<article>Zebra</article>\n<footer></footer>";
+    for (const projects of [[], "", false, null])
+      assert.equal(render(object, { title: "Zebra", projects }, item), told);
+  });
+
+  test("an inverted section writes its part when the value is empty", () => {
+    const piece =
+      '{{#video}}\n<a href="{{video.href}}">▶</a>\n{{/video}}\n{{^video}}\n<img src="{{src}}">\n{{/video}}';
+    assert.equal(
+      render(piece, { video: { href: "https://example.org/v" }, src: "a" }),
+      '<a href="https://example.org/v">▶</a>\n',
+    );
+    assert.equal(render(piece, { video: null, src: "a.avif" }), '<img src="a.avif">\n');
+  });
+
+  test("sections nest, and stand in the middle of a line too", () => {
+    const nested = "{{#a}}A{{#b}}B{{/b}}{{^b}}-{{/b}}{{/a}}";
+    assert.equal(render(nested, { a: 1, b: 1 }), "AB");
+    assert.equal(render(nested, { a: 1, b: "" }), "A-");
+    assert.equal(render(nested, { a: "", b: 1 }), "");
+    assert.equal(render("<p>{{#a}}<b>{{a}}</b>{{/a}}</p>", { a: "x" }), "<p><b>x</b></p>");
+  });
+
+  test("a section on a value the brick is not given fails, as a {{key}} does", () => {
+    refuses(() => render("{{#nothing}}x{{/nothing}}", {}), { message: /\{\{nothing\}\}/ });
+  });
+
+  test("what is put in is not read as a section", () => {
+    assert.equal(render("{{text}}", { text: "{{#a}}x{{/a}}" }), "{{#a}}x{{/a}}");
+  });
+});
+
+describe("unclosedSection", () => {
+  test("names the tag of a section left open, or closed in another's place", () => {
+    assert.equal(unclosedSection("{{#a}}x{{/a}} {{^b}}y{{/b}}"), "");
+    assert.equal(unclosedSection("{{#a}}x"), "{{#a}}");
+    assert.equal(unclosedSection("x{{/a}}"), "{{/a}}");
+    assert.equal(unclosedSection("{{#a}}{{#b}}x{{/a}}{{/b}}"), "{{#a}}");
   });
 });

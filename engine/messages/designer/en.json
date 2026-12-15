@@ -57,6 +57,7 @@
   "theme-entry-list-field": "{{label}}: \"{{key}}\" is {{type}}, what a text gives between \":::\" fences",
   "theme-entry-field-twice": "{{label}}: more than one \"{{type}}\" field",
   "theme-piece-missing": "{{label}}: {{call}}, but theme/bricks/ has no {{name}}.html",
+  "theme-section-unclosed": "{{label}}: the section {{tag}} is not closed, or closed outside the section around it; it closes with its own key, the slash in place of its sign",
   "theme-piece-nested": "{{label}}: a piece written in place does not call another",
   "theme-parameter-missing": "{{label}}: {{call}}, but {{name}}.html has no {{{{key}}}}",
   "theme-value-unknown": "{{label}}: {{{{key}}}} is not a value the engine fills in ({{known}}); a partial's parameter left out?",

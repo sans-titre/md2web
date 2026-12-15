@@ -19,7 +19,7 @@
   "image-is-working-file": "{{file}} : {{src}} est le fichier de travail d'un logiciel de création, que le site ne prend pas : exportez l'image en JPEG ou en PNG.",
   "image-is-document": "{{file}} : {{src}} est un document, pas une image : exportez la page voulue en JPEG ou en PNG.",
   "video-link": "{{file}} : la vidéo {{src}} ne peut pas être un lien.",
-  "video-in-group": "{{file}} : la vidéo {{src}} ne peut pas être dans un groupe ; une vidéo se met seule sur sa ligne.",
+  "video-in-group": "{{file}} : la vidéo {{src}} ne peut pas être dans ce groupe ({{group}}) ; ici, une vidéo se met seule sur sa ligne.",
   "video-unreachable": "{{file}} : impossible de joindre la vidéo {{url}} sur {{host}} ({{why}}) ; vérifiez l'adresse et la connexion.",
   "language-unknown": "{{file}} : « +++ {{lang}} » n'est pas une langue du site. Existants : {{known}}.",
   "language-only-one": "{{file}} : « +++ {{lang}} » : ce site n'est écrit qu'en {{first}}.",
